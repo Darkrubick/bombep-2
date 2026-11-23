@@ -1,0 +1,21 @@
+<section class="pagina">
+  <div class="tabs">
+    <button (click)="tab.set('pendientes')">Pendientes</button>
+    <button (click)="tab.set('historial')">Historial</button>
+    <button (click)="tab.set('justificaciones')">Justificaciones</button>
+  </div>
+  @if (tab() === 'pendientes') { <app-aprobacion></app-aprobacion> }
+  @if (tab() === 'historial') { <app-asistencia></app-asistencia> }
+  @if (tab() === 'justificaciones') {
+    @for (j of justificaciones(); track j.id) {
+      <div class="item">
+        <strong>{{ j.codigoEstudiante }}</strong> - {{ j.estado }}
+        <p>{{ j.motivo }}</p>
+        @if (j.estado === 'PENDIENTE') {
+          <button (click)="aceptar(j.id)">Aceptar</button>
+          <button (click)="rechazar(j.id)">Rechazar</button>
+        }
+      </div>
+    }
+  }
+</section>

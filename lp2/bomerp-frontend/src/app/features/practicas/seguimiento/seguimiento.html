@@ -1,0 +1,29 @@
+<section class="catalogo">
+  <header class="cabecera"><span>GESTION DE PRACTICAS / SEGUIMIENTO</span><h1>Seguimiento de practicas</h1><p>{{ esAdmin ? 'Registra y consulta el avance de cada estudiante.' : 'Consulta el avance de cada estudiante.' }}</p></header>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (mensaje()) { <p class="mensaje" role="status">{{ mensaje() }}</p> }
+  <div class="contenido">
+  @if (esAdmin) {
+  <form (ngSubmit)="guardar()">
+    <span class="seccion-numero">01 / REGISTRO</span>
+    <h2>{{ id === null ? 'Nuevo seguimiento' : 'Editar seguimiento' }}</h2>
+    <label>Estudiante
+      <select name="estudianteId" (change)="seleccionarEstudiante($any($event.target).value)" required>
+        <option value="">Seleccione...</option>
+        @for (e of estudiantes(); track e.id) {
+          <option [value]="e.id">{{ e.codigo }} - {{ e.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label>Fecha <input type="date" name="fecha" [(ngModel)]="datos.fecha" required></label>
+    <label>Estado <select name="estado" [(ngModel)]="datos.estado"><option value="PENDIENTE">Pendiente</option><option value="EN_PROGRESO">En progreso</option><option value="COMPLETADO">Completado</option></select></label>
+    <label>Observaciones <textarea name="observaciones" [(ngModel)]="datos.observaciones" maxlength="1000"></textarea></label>
+    <div><button [disabled]="guardando()">Guardar</button> @if (id !== null) { <button type="button" (click)="cancelar()">Cancelar</button> }</div>
+  </form>
+  }
+  <section class="registros"><span class="seccion-numero">02 / HISTORIAL</span><h2>Seguimientos registrados</h2>
+  @for (r of registros(); track r.id) {
+    <article><strong>{{ r.estudiante }}</strong> ({{ r.codigo }})<p>{{ r.fecha | date:'dd/MM/yyyy' }} - {{ r.estado }}</p><p>{{ r.observaciones }}</p>@if (esAdmin) { <button type="button" (click)="editar(r)">Editar</button> <button type="button" (click)="eliminar(r)">Eliminar</button> }</article>
+  } @empty { <p>No hay seguimientos registrados.</p> }
+  </section></div>
+</section>

@@ -1,0 +1,69 @@
+<section class="reporte">
+  <header class="cabecera">
+    <div>
+      <h2>Reporte de asistencias por estudiante</h2>
+      <p>Resumen de asistencias registradas agrupadas por estudiante.</p>
+    </div>
+    <div class="acciones">
+      <input type="search" placeholder="Buscar por código o nombre"
+             [ngModel]="filtro()" (ngModelChange)="filtro.set($event)" />
+      <button type="button" class="link" (click)="cargar()">↻ Recargar</button>
+      <button type="button" class="primario" (click)="exportarCsv()" [disabled]="filtradas().length === 0">
+        Exportar CSV
+      </button>
+    </div>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  <div class="metricas">
+    <article class="metrica"><span class="num">{{ datos().length }}</span><small>Estudiantes</small></article>
+    <article class="metrica"><span class="num">{{ promedio() }}%</span><small>Asistencia promedio</small></article>
+  </div>
+
+  @if (cargando()) {
+    <p class="vacio">Cargando…</p>
+  } @else if (filtradas().length === 0) {
+    <p class="vacio">No hay datos de asistencia.</p>
+  } @else {
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Estudiante</th>
+            <th class="num">Total</th>
+            <th class="num">Presente</th>
+            <th class="num">Tardanza</th>
+            <th class="num">Ausente</th>
+            <th class="num">Aprobadas</th>
+            <th class="num">Pendientes</th>
+            <th class="num">Rechazadas</th>
+            <th>% Asistencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (f of filtradas(); track f.codigo) {
+            <tr>
+              <td><strong>{{ f.codigo }}</strong></td>
+              <td>{{ f.estudiante }}</td>
+              <td class="num">{{ f.total }}</td>
+              <td class="num">{{ f.presente }}</td>
+              <td class="num">{{ f.tardanza }}</td>
+              <td class="num">{{ f.ausente }}</td>
+              <td class="num">{{ f.aprobadas }}</td>
+              <td class="num">{{ f.pendientes }}</td>
+              <td class="num">{{ f.rechazadas }}</td>
+              <td class="pct">
+                <div class="barra" [class]="nivel(f.porcentajeAsistencia)">
+                  <span class="relleno" [style.width.%]="f.porcentajeAsistencia"></span>
+                  <span class="texto">{{ f.porcentajeAsistencia }}%</span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,50 @@
+<section class="usuarios">
+  <header class="cabecera">
+    <div><h2>Modalidades de Práctica</h2><p>Gestión de modalidades.</p></div>
+    <div class="acciones">
+      <input type="search" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)" placeholder="Buscar..." />
+      <button type="button" class="primario" (click)="abrirNuevo()">+ Nueva modalidad</button>
+    </div>
+  </header>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (cargando()) { <p class="vacio">Cargando…</p> }
+  @else if (filtradas().length === 0) { <p class="vacio">No hay modalidades registradas.</p> }
+  @else {
+    <div class="tabla-scroll">
+    <table class="tabla">
+      <thead><tr><th>Nombre</th><th>Descripción</th><th>Horas mínimas</th><th>Estado</th><th class="acc">Acciones</th></tr></thead>
+      <tbody>
+        @for (m of filtradas(); track m.id) {
+          <tr>
+            <td><strong>{{ m.nombre }}</strong></td>
+            <td>{{ m.descripcion || '—' }}</td>
+            <td>{{ m.horasMinimasRequeridas }}</td>
+            <td><span class="badge" [class.activo]="m.estado==='ACTIVO'" [class.inactivo]="m.estado!=='ACTIVO'">{{ m.estado === 'ACTIVO' ? m.estado : 'No disponible' }}</span></td>
+            <td class="acc">
+              <button type="button" class="link" (click)="abrirEditar(m)">Editar</button>
+              <button type="button" class="link peligro" (click)="eliminar(m)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+  @if (modalAbierto()) {
+    <div class="modal" (click)="cerrar()">
+      <form class="dialogo" (click)="$event.stopPropagation()" (ngSubmit)="guardar()">
+        <h3>{{ editandoId() == null ? 'Nueva modalidad' : 'Editar modalidad' }}</h3>
+        <div class="campos">
+          <label>Nombre <input name="nombre" [(ngModel)]="form.nombre" required maxlength="100" /></label>
+          <label>Descripción <textarea name="descripcion" [(ngModel)]="form.descripcion" maxlength="500"></textarea></label>
+          <label>Horas mínimas <input type="number" name="horas" [(ngModel)]="form.horasMinimasRequeridas" min="0" /></label>
+          <label>Estado <select name="estado" [(ngModel)]="form.estado"><option value="ACTIVO">ACTIVO</option><option value="INACTIVO">INACTIVO</option></select></label>
+        </div>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

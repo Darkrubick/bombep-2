@@ -1,0 +1,61 @@
+<section class="carreras-page">
+  <div class="encabezado">
+    <div>
+      <h2>Catálogo de Carreras</h2>
+      <p>Gestión de Prácticas Preprofesionales - UPeU</p>
+    </div>
+
+    <a class="boton" routerLink="/catalogo/carreras/nueva">
+      + Nueva carrera
+    </a>
+  </div>
+
+  @if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p>Cargando carreras...</p>
+  } @else {
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Carrera profesional</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (carrera of carreras(); track carrera.id) {
+            <tr>
+              <td>{{ carrera.codigo }}</td>
+              <td>{{ carrera.nombre }}</td>
+              <td>{{ carrera.descripcion || 'Sin descripción' }}</td>
+              <td>
+                <span class="estado">{{ carrera.estado === 'ACTIVO' ? carrera.estado : 'No disponible' }}</span>
+              </td>
+              <td class="acciones">
+                <a [routerLink]="['/catalogo/carreras', carrera.id, 'editar']">
+                  Editar
+                </a>
+                <button type="button" (click)="eliminar(carrera)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="vacio">
+                No hay carreras registradas.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

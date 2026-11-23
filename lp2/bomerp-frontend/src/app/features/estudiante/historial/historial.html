@@ -1,0 +1,39 @@
+<section class="historial">
+  <header class="cabecera">
+    <h2>Mi historial de asistencias</h2>
+    <p>Todas tus asistencias registradas y su estado de aprobación.</p>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (cargando()) {
+    <p class="vacio">Cargando…</p>
+  } @else if (datos().length === 0) {
+    <p class="vacio">Aún no has registrado asistencias.</p>
+  } @else {
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <thead>
+          <tr><th>Fecha</th><th>Estado</th><th>Aprobación</th><th>Revisado por</th><th>Foto</th></tr>
+        </thead>
+        <tbody>
+          @for (a of datos(); track a.id) {
+            <tr>
+              <td>{{ a.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td><span class="badge e-{{ a.estado.toLowerCase() }}">{{ a.estado }}</span></td>
+              <td><span class="badge a-{{ a.estadoAprobacion.toLowerCase() }}">{{ a.estadoAprobacion }}</span></td>
+              <td>{{ a.revisadoPor ?? '—' }}</td>
+              <td><button type="button" class="link" (click)="verFoto(a.id)">Ver</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (fotoModal()) {
+    <div class="modal" (click)="cerrarFoto()">
+      <img [src]="fotoModal()" (click)="$event.stopPropagation()">
+    </div>
+  }
+</section>

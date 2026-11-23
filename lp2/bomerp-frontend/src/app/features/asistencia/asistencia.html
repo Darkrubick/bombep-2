@@ -1,0 +1,84 @@
+<section class="supervision">
+  <header class="cabecera">
+    <div>
+      <h2>Supervisión de asistencias</h2>
+      <p>Historial completo de asistencias registradas por los estudiantes.</p>
+    </div>
+    <button type="button" class="link" (click)="cargar()">↻ Recargar</button>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  <div class="metricas">
+    <article class="metrica"><span class="num">{{ resumen().total }}</span><small>Total</small></article>
+    <article class="metrica hoy"><span class="num">{{ resumen().hoy }}</span><small>Hoy</small></article>
+    <article class="metrica pend"><span class="num">{{ resumen().pendientes }}</span><small>Pendientes</small></article>
+    <article class="metrica apr"><span class="num">{{ resumen().aprobadas }}</span><small>Aprobadas</small></article>
+    <article class="metrica rech"><span class="num">{{ resumen().rechazadas }}</span><small>Rechazadas</small></article>
+  </div>
+
+  <div class="filtros">
+    <input type="search" placeholder="Buscar por código o estudiante"
+           [ngModel]="filtroTexto()" (ngModelChange)="filtroTexto.set($event)" />
+    <select [ngModel]="filtroEstado()" (ngModelChange)="filtroEstado.set($event)">
+      <option value="">Todos los estados</option>
+      <option value="PRESENTE">Presente</option>
+      <option value="TARDANZA">Tardanza</option>
+      <option value="AUSENTE">Ausente</option>
+    </select>
+    <select [ngModel]="filtroAprobacion()" (ngModelChange)="filtroAprobacion.set($event)">
+      <option value="">Todas las aprobaciones</option>
+      <option value="PENDIENTE">Pendiente</option>
+      <option value="APROBADA">Aprobada</option>
+      <option value="RECHAZADA">Rechazada</option>
+    </select>
+    <label>Desde <input type="date" [ngModel]="filtroDesde()" (ngModelChange)="filtroDesde.set($event)" /></label>
+    <label>Hasta <input type="date" [ngModel]="filtroHasta()" (ngModelChange)="filtroHasta.set($event)" /></label>
+    <button type="button" class="link" (click)="limpiarFiltros()">Limpiar</button>
+  </div>
+
+  @if (cargando()) {
+    <p class="vacio">Cargando…</p>
+  } @else if (filtrados().length === 0) {
+    <p class="vacio">No hay asistencias que coincidan con los filtros.</p>
+  } @else {
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Código</th>
+            <th>Estudiante</th>
+            <th>Estado</th>
+            <th>Aprobación</th>
+            <th>Revisado por</th>
+            <th>Foto</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of filtrados(); track r.id) {
+            <tr>
+              <td>{{ r.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td><strong>{{ r.codigo }}</strong></td>
+              <td>{{ r.estudiante }}</td>
+              <td>
+                <span class="badge estado-{{ r.estado.toLowerCase() }}">{{ r.estado }}</span>
+              </td>
+              <td>
+                <span class="badge aprob-{{ r.estadoAprobacion.toLowerCase() }}">{{ r.estadoAprobacion }}</span>
+              </td>
+              <td>{{ r.revisadoPor ?? '—' }}</td>
+              <td><button type="button" class="link" (click)="verFoto(r.id)">Ver</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (fotoModal()) {
+    <div class="modal" (click)="cerrarFoto()">
+      <img [src]="fotoModal()" alt="Foto de asistencia" (click)="$event.stopPropagation()">
+    </div>
+  }
+</section>

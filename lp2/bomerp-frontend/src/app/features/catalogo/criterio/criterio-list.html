@@ -1,0 +1,60 @@
+<section class="usuarios">
+  <header class="cabecera">
+    <div><h2>Criterios de Evaluación</h2><p>Gestión de criterios.</p></div>
+    <div class="acciones">
+      <input type="search" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)" placeholder="Buscar..." />
+      <button type="button" class="primario" (click)="abrirNuevo()">+ Nuevo criterio</button>
+    </div>
+  </header>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (cargando()) { <p class="vacio">Cargando…</p> }
+  @else if (filtrados().length === 0) { <p class="vacio">No hay criterios registrados.</p> }
+  @else {
+    <div class="tabla-scroll">
+    <table class="tabla">
+      <thead><tr><th>Criterio</th><th>Modalidad</th><th>Evaluador</th><th>Puntaje máx</th><th>Peso %</th><th>Estado</th><th class="acc">Acciones</th></tr></thead>
+      <tbody>
+        @for (c of filtrados(); track c.id) {
+          <tr>
+            <td><strong>{{ c.nombreCriterio }}</strong></td>
+            <td>{{ c.modalidadNombre || '—' }}</td>
+            <td>{{ c.evaluadorRol }}</td>
+            <td>{{ c.puntajeMaximo }}</td>
+            <td>{{ c.pesoPorcentual }}</td>
+            <td><span class="badge" [class.activo]="c.estado==='ACTIVO'">{{ c.estado }}</span></td>
+            <td class="acc">
+              <button type="button" class="link" (click)="abrirEditar(c)">Editar</button>
+              <button type="button" class="link peligro" (click)="eliminar(c)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+  @if (modalAbierto()) {
+    <div class="modal" (click)="cerrar()">
+      <form class="dialogo" (click)="$event.stopPropagation()" (ngSubmit)="guardar()">
+        <h3>{{ editandoId() == null ? 'Nuevo criterio' : 'Editar criterio' }}</h3>
+        <div class="campos">
+          <label>Modalidad
+            <select name="modalidadId" [(ngModel)]="form.modalidadId">
+              <option [ngValue]="null">— Sin asignar —</option>
+              @for (m of modalidades(); track m.id) { <option [ngValue]="m.id">{{ m.nombre }}</option> }
+            </select>
+          </label>
+          <label>Nombre criterio <input name="nombreCriterio" [(ngModel)]="form.nombreCriterio" required maxlength="150" /></label>
+          <label>Descripción <textarea name="descripcion" [(ngModel)]="form.descripcion" maxlength="500"></textarea></label>
+          <label>Evaluador <select name="evaluadorRol" [(ngModel)]="form.evaluadorRol"><option value="DOCENTE">DOCENTE</option><option value="SUPERVISOR_EMPRESA">SUPERVISOR_EMPRESA</option></select></label>
+          <label>Puntaje máximo <input type="number" name="puntaje" [(ngModel)]="form.puntajeMaximo" min="0" step="0.01" /></label>
+          <label>Peso porcentual <input type="number" name="peso" [(ngModel)]="form.pesoPorcentual" min="0" step="0.01" /></label>
+          <label>Estado <select name="estado" [(ngModel)]="form.estado"><option value="ACTIVO">ACTIVO</option><option value="INACTIVO">INACTIVO</option></select></label>
+        </div>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

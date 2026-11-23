@@ -1,0 +1,47 @@
+<section class="expediente">
+  <header><h2>Expedientes de práctica</h2></header>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  @if (mensaje()) { <p class="ok">{{ mensaje() }}</p> }
+  <button type="button" class="primario" (click)="abrirNuevo()">+ Nuevo expediente</button>
+  @if (cargando()) { <p>Cargando…</p> } @else {
+    <table class="tabla">
+      <thead><tr><th>Código</th><th>Práctica</th><th>Estado</th><th>Items</th><th>Acciones</th></tr></thead>
+      <tbody>
+        @for (r of registros(); track r.id) {
+          <tr>
+            <td>{{ r.codigoExpediente }}</td>
+            <td>{{ r.practicaId }}</td>
+            <td>{{ r.estado }}</td>
+            <td>{{ r.itemsAprobados }}/{{ r.totalItems }}</td>
+            <td><button type="button" class="link" (click)="activar(r)">Activar práctica</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @if (modalAbierto()) {
+    <div class="modal">
+      <form class="dialogo" (ngSubmit)="guardar()">
+        <h3>Nuevo expediente</h3>
+        <label>Práctica ID <input type="number" [(ngModel)]="practicaId" required /></label>
+        <label>Código <input [(ngModel)]="codigoExpediente" /></label>
+        <h4>Detalles</h4>
+        <div class="fila">
+          <input type="number" placeholder="Tipo doc ID" [(ngModel)]="nuevoDetalle.tipoDocumentoId" />
+          <input type="number" placeholder="Peso %" [(ngModel)]="nuevoDetalle.pesoPorcentual" />
+          <input placeholder="Estado item" [(ngModel)]="nuevoDetalle.estadoItem" />
+          <button type="button" (click)="agregarDetalle()">Agregar</button>
+        </div>
+        <ul>
+          @for (d of detalles; track $index) {
+            <li>{{ d.tipoDocumentoId }} - {{ d.pesoPorcentual }}% ({{ d.estadoItem }}) <button type="button" (click)="quitarDetalle($index)">x</button></li>
+          }
+        </ul>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">Guardar</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

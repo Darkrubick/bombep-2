@@ -1,0 +1,56 @@
+<section class="justif">
+  <header class="cabecera">
+    <h2>Justificaciones de inasistencia</h2>
+    <p>Envía una justificación cuando no puedas asistir. El docente la revisará.</p>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (mensaje()) { <p class="ok">{{ mensaje() }}</p> }
+
+  <section class="form-card">
+    <h3>Nueva justificación</h3>
+    <form #form (ngSubmit)="enviar(form)">
+      <label>Fecha
+        <input type="date" name="fecha" [(ngModel)]="fecha" required />
+      </label>
+      <label>Motivo (máx 500 caracteres)
+        <textarea name="motivo" [(ngModel)]="motivo" rows="3" maxlength="500" required
+                  placeholder="Describe brevemente el motivo"></textarea>
+      </label>
+      <label>Archivo adjunto (opcional, máx 10 MB)
+        <input type="file" (change)="seleccionar($event)" />
+      </label>
+      <button type="submit" class="primario" [disabled]="enviando()">
+        {{ enviando() ? 'Enviando…' : 'Enviar justificación' }}
+      </button>
+    </form>
+  </section>
+
+  <div class="seccion-titulo"><h2>Mis justificaciones</h2></div>
+
+  @if (cargando()) {
+    <p class="vacio">Cargando…</p>
+  } @else if (datos().length === 0) {
+    <p class="vacio">Aún no has enviado justificaciones.</p>
+  } @else {
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <thead>
+          <tr><th>Fecha</th><th>Motivo</th><th>Estado</th><th>Revisado por</th><th>Comentario</th><th>Enviada</th></tr>
+        </thead>
+        <tbody>
+          @for (j of datos(); track j.id) {
+            <tr>
+              <td>{{ j.fecha | date:'dd/MM/yyyy' }}</td>
+              <td class="motivo">{{ j.motivo }}</td>
+              <td><span class="badge e-{{ j.estado.toLowerCase() }}">{{ j.estado }}</span></td>
+              <td>{{ j.revisadoPor ?? '—' }}</td>
+              <td>{{ j.comentario ?? '—' }}</td>
+              <td>{{ j.fechaRegistro | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

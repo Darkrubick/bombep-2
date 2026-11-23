@@ -1,0 +1,14 @@
+<section class="pagina">
+  <h2>Mis Evaluaciones</h2>
+  @if (cargando()) { <p>Cargando…</p> } @else {
+    <table>
+      <thead><tr><th>Criterio</th><th>Evaluador</th><th>Puntaje</th><th>Comentarios</th></tr></thead>
+      <tbody>
+        @for (e of evaluaciones(); track e.id) {
+          <tr><td>{{ e.criterioNombre }}</td><td>{{ e.evaluadorRol }}</td><td>{{ e.puntajeObtenido }}</td><td>{{ e.comentarios }}</td></tr>
+        }
+      </tbody>
+    </table>
+    <button [disabled]="!constanciaHabilitada()" (click)="imprimir()">Descargar/Imprimir Constancia</button>
+  }
+</section>

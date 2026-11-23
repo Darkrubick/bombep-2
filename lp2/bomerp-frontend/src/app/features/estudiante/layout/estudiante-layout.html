@@ -1,0 +1,52 @@
+<mat-toolbar class="header">
+  <a routerLink="/estudiante" class="home-link">
+    <img class="logo" src="/assets/logo-bomerp.svg" alt="BomERP Gestión de Prácticas">
+  </a>
+  <div class="system-name"><strong>Portal del Estudiante</strong><span>Prácticas preprofesionales</span></div>
+  <div class="user">
+    <span class="user-avatar">{{ inicial }}</span>
+    <span class="user-details"><strong>{{ nombre }}</strong><small>{{ codigo }}</small></span>
+    <button type="button" class="logout" (click)="cerrarSesion()" [disabled]="cerrandoSesion()">
+      {{ cerrandoSesion() ? 'Cerrando…' : 'Cerrar sesión' }}
+    </button>
+  </div>
+</mat-toolbar>
+
+<div class="body">
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">PE</span>
+      <span><strong>Portal estudiante</strong><small>{{ codigo }}</small></span>
+    </div>
+    <div class="menu-title">MI PRÁCTICA</div>
+    <a routerLink="/estudiante" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+      <span>Inicio</span>
+    </a>
+    <a routerLink="/estudiante/mi-practica" routerLinkActive="active">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+      <span>Mi Práctica</span>
+    </a>
+    <a routerLink="/estudiante/mis-asistencias" routerLinkActive="active">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 5 2 2 4-4"/></svg></span>
+      <span>Mis Asistencias</span>
+    </a>
+    <a routerLink="/estudiante/justificaciones" routerLinkActive="active">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span>
+      <span>Justificaciones</span>
+    </a>
+
+    <a routerLink="/estudiante/documentacion" routerLinkActive="active">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span>
+      <span>Documentación</span>
+    </a>
+    <a routerLink="/estudiante/evaluaciones" routerLinkActive="active">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
+      <span>Mis Evaluaciones</span>
+    </a>
+  </nav>
+  <main class="content">
+    @if (errorSesion()) { <p class="session-error">{{ errorSesion() }}</p> }
+    <router-outlet />
+  </main>
+</div>

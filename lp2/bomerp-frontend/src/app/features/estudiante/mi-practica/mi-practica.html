@@ -1,0 +1,21 @@
+<section class="pagina">
+  <h2>Mi Práctica</h2>
+  @if (cargando()) { <p>Cargando…</p> }
+  @else if (!practica()) {
+    <div class="vacio">Aún no tienes una práctica asignada en el periodo actual.</div>
+  } @else {
+    <div class="tarjeta">
+      <h3>{{ practica().estudianteNombre }}</h3>
+      <p><strong>Carrera:</strong> {{ practica().carreraNombre }}</p>
+      <p><strong>Empresa:</strong> {{ practica().empresaNombre }}</p>
+      <p><strong>Docente tutor:</strong> {{ practica().docenteNombre }}</p>
+      <p><strong>Supervisor:</strong> {{ practica().supervisor }}</p>
+      <p><strong>Estado:</strong> {{ practica().estado }}</p>
+      <p><strong>Periodo de fechas:</strong> {{ practica().fechaInicio }} - {{ practica().fechaFin }}</p>
+      <div class="progreso">
+        <span>Horas: {{ practica().horasAcumuladas || 0 }} / {{ practica().horasRequeridas || 0 }}</span>
+        <div class="barra"><div class="relleno" [style.width.%]="progreso()"></div></div>
+      </div>
+    </div>
+  }
+</section>

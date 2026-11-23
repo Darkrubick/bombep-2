@@ -1,0 +1,54 @@
+<section class="usuarios">
+  <header class="cabecera">
+    <div><h2>Periodos Académicos</h2><p>Gestión de periodos académicos.</p></div>
+    <div class="acciones">
+      <input type="search" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)" placeholder="Buscar..." />
+      <button type="button" class="primario" (click)="abrirNuevo()">+ Nuevo periodo</button>
+    </div>
+  </header>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (cargando()) { <p class="vacio">Cargando…</p> }
+  @else if (filtrados().length === 0) { <p class="vacio">No hay periodos registrados.</p> }
+  @else {
+    <div class="tabla-scroll">
+    <table class="tabla">
+      <thead><tr><th>Código</th><th>Nombre</th><th>Inicio</th><th>Fin</th><th>Actual</th><th>Estado</th><th class="acc">Acciones</th></tr></thead>
+      <tbody>
+        @for (p of filtrados(); track p.id) {
+          <tr>
+            <td><strong>{{ p.codigo }}</strong></td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.fechaInicio }}</td>
+            <td>{{ p.fechaFin }}</td>
+            <td>{{ p.esActual ? 'Sí' : 'No' }}</td>
+            <td><span class="badge" [class.activo]="!noDisponible(p)" [class.inactivo]="noDisponible(p)">{{ noDisponible(p) ? 'No disponible' : p.estado }}</span></td>
+            <td class="acc">
+              <button type="button" class="link" (click)="abrirEditar(p)">Editar</button>
+              <button type="button" class="link peligro" (click)="eliminar(p)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+  @if (modalAbierto()) {
+    <div class="modal" (click)="cerrar()">
+      <form class="dialogo" (click)="$event.stopPropagation()" (ngSubmit)="guardar()">
+        <h3>{{ editandoId() == null ? 'Nuevo periodo' : 'Editar periodo' }}</h3>
+        <div class="campos">
+          @if (editandoId() == null) { <p class="nota">El código se generará automáticamente.</p> }
+          <label>Nombre <input name="nombre" [(ngModel)]="form.nombre" required maxlength="150" /></label>
+          <label>Fecha inicio <input type="date" name="fechaInicio" [(ngModel)]="form.fechaInicio" required /></label>
+          <label>Fecha fin <input type="date" name="fechaFin" [(ngModel)]="form.fechaFin" required /></label>
+          <label>Es actual <input type="checkbox" name="esActual" [(ngModel)]="form.esActual" /></label>
+          <label>Estado <select name="estado" [(ngModel)]="form.estado"><option value="ACTIVO">ACTIVO</option><option value="CERRADO">CERRADO</option></select></label>
+        </div>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

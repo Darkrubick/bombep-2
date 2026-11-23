@@ -1,0 +1,14 @@
+:host { display: block; color: #203a54; }
+.confirmacion { padding: 28px; background: #fff; }
+.simbolo { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: #fceced; color: #ae3940; }
+.simbolo svg { width: 24px; height: 24px; }
+.etiqueta { display: block; margin-top: 20px; color: #71849a; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+h2[mat-dialog-title] { margin: 7px 0 8px; padding: 0; color: #163957; font-size: 22px; line-height: 1.25; letter-spacing: -.02em; }
+mat-dialog-content { padding: 0; color: #5e7288; font-size: 14px; line-height: 1.5; }
+p { margin: 0 0 12px; }.registro { padding: 12px 14px; border: 1px solid #e2eaf2; border-radius: 8px; background: #f6f9fc; color: #29455f; font-weight: 600; overflow-wrap: anywhere; }.detalle { margin: 12px 0 0; }
+mat-dialog-actions { display: flex; gap: 10px; padding: 24px 0 0; margin: 0; }
+button { min-height: 42px; padding: 10px 16px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cancelar { border: 1px solid #cedae6; background: white; color: #37536e; }.cancelar:hover { background: #f2f6fa; }
+.eliminar { border: 1px solid #b73d42; background: #b73d42; color: white; }.eliminar:hover { background: #982e34; }
+button:focus-visible { outline: 3px solid #a9caec; outline-offset: 2px; }
+@media (max-width: 480px) { .confirmacion { padding: 22px; } mat-dialog-actions button { flex: 1; } }

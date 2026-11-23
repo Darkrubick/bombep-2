@@ -1,0 +1,16 @@
+<section class="confirmacion">
+  <div class="simbolo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V4h6v3m3 0-.8 12H6.8L6 7m4 3v6m4-6v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <span class="etiqueta">CONFIRMAR ACCIÓN</span>
+  <h2 mat-dialog-title>¿Eliminar {{ datos.tipo }}?</h2>
+  <mat-dialog-content>
+    <p>Estás a punto de eliminar este registro:</p>
+    <div class="registro">{{ datos.nombre }}</div>
+    <p class="detalle">Confirma si deseas continuar.</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button type="button" class="cancelar" [mat-dialog-close]="false">Cancelar</button>
+    <button type="button" class="eliminar" [mat-dialog-close]="true">Sí, eliminar</button>
+  </mat-dialog-actions>
+</section>

@@ -1,0 +1,62 @@
+<section class="usuarios">
+  <header class="cabecera">
+    <div><h2>Supervisores de Empresa</h2><p>Gestión de supervisores.</p></div>
+    <div class="acciones">
+      <input type="search" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)" placeholder="Buscar..." />
+      <button type="button" class="primario" (click)="abrirNuevo()">+ Nuevo supervisor</button>
+    </div>
+  </header>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (cargando()) { <p class="vacio">Cargando…</p> }
+  @else if (filtrados().length === 0) { <p class="vacio">No hay supervisores registrados.</p> }
+  @else {
+    <div class="tabla-scroll">
+    <table class="tabla">
+      <thead><tr><th>Nombre</th><th>Empresa</th><th>Cargo</th><th>Correo</th><th>Estado</th><th class="acc">Acciones</th></tr></thead>
+      <tbody>
+        @for (s of filtrados(); track s.id) {
+          <tr>
+            <td><strong>{{ s.nombres }} {{ s.apellidos }}</strong></td>
+            <td>{{ s.empresaNombre || '—' }}</td>
+            <td>{{ s.cargo || '—' }}</td>
+            <td>{{ s.correoCorporativo }}</td>
+            <td><span class="badge" [class.activo]="s.estado==='ACTIVO'">{{ s.estado }}</span></td>
+            <td class="acc">
+              <button type="button" class="link" (click)="abrirEditar(s)">Editar</button>
+              <button type="button" class="link peligro" (click)="eliminar(s)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+  @if (modalAbierto()) {
+    <div class="modal" (click)="cerrar()">
+      <form class="dialogo" (click)="$event.stopPropagation()" (ngSubmit)="guardar()">
+        <h3>{{ editandoId() == null ? 'Nuevo supervisor' : 'Editar supervisor' }}</h3>
+        <div class="campos">
+          <label>Empresa
+            <select name="empresaId" [(ngModel)]="form.empresaId">
+              <option [ngValue]="null">— Sin asignar —</option>
+              @for (e of empresas(); track e.id) { <option [ngValue]="e.id">{{ e.nombre }}</option> }
+            </select>
+          </label>
+          <label>Nombres <input name="nombres" [(ngModel)]="form.nombres" required maxlength="150" /></label>
+          <label>Apellidos <input name="apellidos" [(ngModel)]="form.apellidos" maxlength="150" /></label>
+          <label>Cargo <input name="cargo" [(ngModel)]="form.cargo" maxlength="100" /></label>
+          <label>Correo corporativo <input type="email" name="correo" [(ngModel)]="form.correoCorporativo" required maxlength="120" /></label>
+          <label>Teléfono <input name="telefono" [(ngModel)]="form.telefono" maxlength="30" /></label>
+          <label>Estado <select name="estado" [(ngModel)]="form.estado"><option value="ACTIVO">ACTIVO</option><option value="INACTIVO">INACTIVO</option></select></label>
+          @if (editandoId() == null) {
+            <label>Contraseña inicial <input type="password" name="password" [(ngModel)]="form.password" minlength="6" /></label>
+          }
+        </div>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

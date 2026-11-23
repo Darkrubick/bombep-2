@@ -1,0 +1,3 @@
+export interface ConvocatoriaCarrera { id?: number; convocatoriaId?: number; carreraId: number; carreraNombre?: string | null; vacantesPorCarrera: number; cicloMinimo?: number | null; }
+export interface Convocatoria { id: number; titulo: string; descripcion?: string | null; empresaId?: number | null; fechaInicio?: string | null; fechaFin?: string | null; estado: string; carreras?: ConvocatoriaCarrera[]; }
+export interface Postulacion { id: number; estudianteId: number; estudianteNombre?: string | null; convocatoriaId: number; fechaPostulacion: string; estado: string; observacion?: string | null; }

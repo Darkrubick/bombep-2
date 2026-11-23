@@ -1,0 +1,139 @@
+.nota { background: #eef2fb; color: #1a2b5f; padding: .7rem 1rem; border-radius: 6px; font-size: .85rem; margin: 0; grid-column: 1 / -1; }
+:host {
+  display: block;
+}
+
+.carrera-formulario {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e0e8f2;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(15, 46, 82, 0.06);
+}
+
+.carrera-formulario h2 {
+  color: #003366;
+  font-size: 27px;
+  font-weight: 750;
+  margin: 0 0 8px;
+}
+
+.carrera-formulario > p {
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+.carrera-formulario form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.carrera-formulario form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.carrera-formulario label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.carrera-formulario input,
+.carrera-formulario textarea,
+.carrera-formulario select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font: inherit;
+  background: #f8fafc;
+  color: #0f172a;
+  outline: none;
+  transition: 0.2s;
+}
+
+.carrera-formulario input:focus,
+.carrera-formulario textarea:focus,
+.carrera-formulario select:focus {
+  border-color: #003ea1;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(0, 62, 161, 0.1);
+}
+
+.carrera-formulario textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.carrera-formulario form > div:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.carrera-formulario .acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #e5eaf2;
+  padding-top: 24px;
+  margin-top: 4px;
+}
+
+.acciones a {
+  color: #475569;
+  background: #f1f5f9;
+  padding: 12px 20px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.acciones button {
+  color: white;
+  background: #003ea1;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acciones button:hover:not(:disabled) {
+  background: #002d76;
+}
+
+.acciones button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.mensaje-error {
+  padding: 14px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 9px;
+}
+
+@media (max-width: 650px) {
+  .carrera-formulario {
+    padding: 20px;
+  }
+
+  .carrera-formulario form {
+    grid-template-columns: 1fr;
+  }
+
+  .carrera-formulario form > div:nth-child(3),
+  .carrera-formulario .acciones {
+    grid-column: auto;
+  }
+}

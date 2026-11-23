@@ -1,0 +1,33 @@
+.reporte { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+
+.cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.cabecera h2 { margin: 0; color: #1a2b5f; }
+.cabecera p { margin: .25rem 0 0; color: #666; font-size: .9rem; }
+.acciones { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.acciones input[type=search] { padding: .5rem .75rem; border: 1px solid #ccd; border-radius: 6px; min-width: 240px; }
+
+.primario { background: #1a2b5f; color: white; border: 0; padding: .55rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.primario:disabled { background: #999; cursor: not-allowed; }
+.link { background: none; border: 0; color: #1a2b5f; cursor: pointer; font-weight: 500; }
+
+.error { background: #fde8ec; color: #8a1030; padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.vacio { color: #777; font-style: italic; padding: 2rem; text-align: center; background: #f7f8fc; border-radius: 8px; }
+
+.metricas { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.metrica { background: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.05); border-left: 4px solid #1976d2; min-width: 170px; }
+.metrica .num { font-size: 1.8rem; font-weight: 700; color: #1a2b5f; display: block; }
+.metrica small { color: #666; text-transform: uppercase; font-size: .75rem; letter-spacing: .5px; }
+
+.tabla-scroll { overflow-x: auto; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+.tabla { width: 100%; min-width: 980px; border-collapse: collapse; background: white; }
+.tabla th, .tabla td { padding: .6rem .85rem; border-bottom: 1px solid #eef; font-size: .88rem; text-align: left; }
+.tabla th { background: #f0f3fb; color: #1a2b5f; font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .3px; }
+.tabla th.num, .tabla td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla tbody tr:hover { background: #fafbff; }
+
+.pct { min-width: 150px; }
+.barra { position: relative; background: #eef2f8; border-radius: 10px; height: 20px; overflow: hidden; }
+.barra .relleno { position: absolute; left: 0; top: 0; bottom: 0; background: #0a7f3f; transition: width .3s; }
+.barra.medio .relleno { background: #f0a000; }
+.barra.bajo .relleno { background: #b00020; }
+.barra .texto { position: relative; display: block; text-align: center; font-weight: 700; font-size: .75rem; color: #1a2b5f; line-height: 20px; }

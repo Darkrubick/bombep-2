@@ -1,0 +1,46 @@
+<main>
+  <section class="cabecera"><span>PORTAL DEL ESTUDIANTE</span><h1>Registrar asistencia</h1><p>Toma una fotografía y envíala para registrar tu asistencia.</p></section>
+  <section class="panel">
+    <div class="identidad"><span>ESTUDIANTE</span><strong>{{ nombre || 'Nombre no configurado' }}</strong><small>Código: {{ codigo }}</small></div>
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    @if (mensaje()) { <p class="mensaje" role="status">{{ mensaje() }}</p> }
+    <form #formulario (submit)="$event.preventDefault(); enviar(formulario)">
+      <label for="foto">Fotografía de asistencia</label>
+      <input
+        #selectorFoto
+        id="foto"
+        type="file"
+        accept="image/jpeg,image/png"
+        capture="user"
+        (change)="seleccionar($event)"
+        [disabled]="enviando()"
+        required
+      >
+
+      @if (vista) {
+        <div class="vista-previa">
+          <img [src]="vista" alt="Vista previa de la fotografía">
+
+          <button
+            class="quitar-foto"
+            type="button"
+            [disabled]="enviando()"
+            (click)="quitarFoto(selectorFoto)"
+          >
+            Quitar foto
+          </button>
+
+          <p class="ayuda">
+            Puedes quitarla y elegir otra antes de enviar la asistencia.
+          </p>
+        </div>
+      }
+
+      <p class="ayuda">Usa la cámara de tu teléfono. Formato JPEG o PNG, hasta 5 MB.</p>
+      <button class="primario" type="submit" [disabled]="enviando()">{{ enviando() ? 'Enviando…' : 'Enviar asistencia' }}</button>
+    </form>
+
+  </section>
+
+</main>
+

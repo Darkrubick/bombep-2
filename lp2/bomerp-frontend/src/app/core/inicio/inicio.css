@@ -1,0 +1,60 @@
+:host { display: block; }
+
+.dashboard { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+
+.bienvenida {
+  background: linear-gradient(135deg, #1a2b5f 0%, #2a4280 60%, #3d5aa0 100%);
+  color: white;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px rgba(26, 43, 95, .15);
+}
+.bienvenida .etiqueta { font-size: .75rem; letter-spacing: 1px; opacity: .8; }
+.bienvenida h1 { margin: .5rem 0 .4rem; font-size: 1.9rem; }
+.bienvenida p { margin: 0; opacity: .9; font-size: .95rem; }
+
+.aviso-error { background: #fde8ec; color: #8a1030; padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+
+.seccion-titulo { margin: 1.5rem 0 .75rem; }
+.seccion-titulo h2 { margin: 0; color: #1a2b5f; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .5px; }
+
+.estadisticas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.tarjeta {
+  background: white;
+  padding: 1.25rem 1.4rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  border-top: 4px solid #1a2b5f;
+  transition: transform .15s, box-shadow .15s;
+}
+.tarjeta:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.1); }
+.tarjeta.azul { border-top-color: #1976d2; }
+.tarjeta.verde { border-top-color: #0a7f3f; }
+.tarjeta.amarillo { border-top-color: #f0a000; }
+.tarjeta.rojo { border-top-color: #b00020; }
+.tarjeta.morado { border-top-color: #6a3abf; }
+
+.tarjeta .numero { font-size: 2.2rem; font-weight: 700; color: #1a2b5f; line-height: 1; }
+.tarjeta h3 { margin: .5rem 0 .25rem; font-size: 1rem; color: #333; }
+.tarjeta p { margin: 0 0 .75rem; color: #666; font-size: .85rem; }
+.tarjeta p strong { color: #1a2b5f; }
+.tarjeta a { color: #1a2b5f; text-decoration: none; font-weight: 600; font-size: .85rem; }
+.tarjeta a:hover { text-decoration: underline; }
+
+.accesos { margin-top: 2rem; }
+.accesos h2 { margin: 0 0 .75rem; color: #1a2b5f; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .5px; }
+.grid-accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .75rem; }
+.acceso {
+  background: white;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  display: flex; flex-direction: column; gap: .25rem;
+  border-left: 3px solid #1a2b5f;
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+  transition: transform .15s;
+}
+.acceso:hover { transform: translateX(3px); background: #fafbff; }
+.acceso strong { color: #1a2b5f; font-size: .95rem; }
+.acceso small { color: #666; font-size: .8rem; }

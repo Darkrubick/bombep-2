@@ -1,0 +1,163 @@
+<section class="practicas">
+  <header class="cabecera">
+    <div>
+      <h2>Prácticas preprofesionales</h2>
+      <p>Gestión del ciclo de prácticas: registro, seguimiento, finalización.</p>
+    </div>
+    <div class="acciones">
+      <input type="search" placeholder="Buscar por estudiante, carrera o supervisor"
+             [ngModel]="filtroTexto()" (ngModelChange)="filtroTexto.set($event)" />
+      <button type="button" class="primario" (click)="abrirNueva()">+ Nueva práctica</button>
+    </div>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (mensaje()) { <p class="ok">{{ mensaje() }}</p> }
+
+  <div class="metricas">
+    <article class="metrica"><span class="num">{{ resumen().total }}</span><small>Total</small></article>
+    <article class="metrica reg"><span class="num">{{ resumen().registradas }}</span><small>Registradas</small></article>
+    <article class="metrica curso"><span class="num">{{ resumen().enCurso }}</span><small>En curso</small></article>
+    <article class="metrica fin"><span class="num">{{ resumen().finalizadas }}</span><small>Finalizadas</small></article>
+    <article class="metrica anul"><span class="num">{{ resumen().anuladas }}</span><small>Anuladas</small></article>
+  </div>
+
+  <div class="filtros">
+    <button type="button" [class.activo]="filtroEstado() === ''" (click)="filtroEstado.set('')">Todas</button>
+    <button type="button" [class.activo]="filtroEstado() === 'REGISTRADA'" (click)="filtroEstado.set('REGISTRADA')">Registradas</button>
+    <button type="button" [class.activo]="filtroEstado() === 'EN_CURSO'" (click)="filtroEstado.set('EN_CURSO')">En curso</button>
+    <button type="button" [class.activo]="filtroEstado() === 'FINALIZADA'" (click)="filtroEstado.set('FINALIZADA')">Finalizadas</button>
+    <button type="button" [class.activo]="filtroEstado() === 'ANULADA'" (click)="filtroEstado.set('ANULADA')">Anuladas</button>
+  </div>
+
+  @if (cargando()) {
+    <p class="vacio">Cargando…</p>
+  } @else if (filtradas().length === 0) {
+    <p class="vacio">No hay prácticas que coincidan con los filtros.</p>
+  } @else {
+    <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Estudiante</th>
+          <th>Carrera</th>
+          <th>Empresa</th>
+          <th>Docente supervisor</th>
+          <th>Supervisor externo</th>
+          <th>Inicio</th>
+          <th>Fin</th>
+          <th>Estado</th>
+          <th class="acc">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of filtradas(); track p.id) {
+          <tr>
+            <td><strong>{{ p.estudianteNombre ?? '—' }}</strong></td>
+            <td>{{ p.carreraNombre ?? '—' }}</td>
+            <td>{{ p.empresaNombre ?? '—' }}</td>
+            <td>{{ p.docenteNombre ?? '—' }}</td>
+            <td>{{ p.supervisor ?? '—' }}</td>
+            <td>{{ p.fechaInicio | date:'dd/MM/yyyy' }}</td>
+            <td>{{ p.fechaFin ? (p.fechaFin | date:'dd/MM/yyyy') : '—' }}</td>
+            <td><span class="badge" [class]="claseEstado(p.estado)">{{ p.estado }}</span></td>
+            <td class="acc">
+              <a class="link" [routerLink]="['/practicas', p.id]">Ver</a>
+              @if (p.estado === 'REGISTRADA' || p.estado === 'EN_CURSO') {
+                <button type="button" class="link" (click)="finalizar(p)">Finalizar</button>
+              }
+              @if (p.estado !== 'ANULADA' && p.estado !== 'FINALIZADA') {
+                <button type="button" class="link peligro" (click)="anular(p)">Anular</button>
+               @if (p.estado === 'CULMINADA' || p.estado === 'FINALIZADA') {
+                 <button type="button" class="link" (click)="imprimirConstancia(p)">Constancia</button>
+               }
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+
+  @if (modalAbierto()) {
+    <div class="modal" (click)="cerrar()">
+      <form class="dialogo" (click)="$event.stopPropagation()" (ngSubmit)="guardar()">
+        <h3>Nueva práctica</h3>
+        <div class="campos">
+
+        <label>Estudiante
+          <select name="estudianteId" [(ngModel)]="form.estudianteId" required>
+            <option [ngValue]="null">— Selecciona un estudiante —</option>
+            @for (e of estudiantes(); track e.id) {
+              <option [ngValue]="e.id" [disabled]="e.estado !== 'ACTIVO'">{{ e.nombre }} ({{ e.codigo }}){{ e.estado !== 'ACTIVO' ? ' - No disponible' : '' }}</option>
+            }
+          </select>
+        </label>
+
+        <label>Carrera
+          <select name="carreraId" [(ngModel)]="form.carreraId" required>
+            <option [ngValue]="null">— Selecciona una carrera —</option>
+            @for (c of carreras(); track c.id) {
+              <option [ngValue]="c.id">{{ c.nombre }}</option>
+            }
+          </select>
+        </label>
+
+        <label>Empresa
+          <select name="empresaId" [(ngModel)]="form.empresaId">
+            <option [ngValue]="null">— Sin asignar —</option>
+            @for (emp of empresas(); track emp.id) {
+              <option [ngValue]="emp.id" [disabled]="(emp.vacantesDisponibles ?? 0) <= 0">
+                {{ emp.nombre }} ({{ emp.vacantesDisponibles ?? 0 }} / {{ emp.vacantesTotales ?? 0 }} vacantes){{ (emp.vacantesDisponibles ?? 0) <= 0 ? ' - No disponible' : '' }}
+              </option>
+            }
+          </select>
+        </label>
+
+        <label>Modalidad de práctica
+          <select name="modalidadId" [(ngModel)]="form.modalidadId">
+            <option [ngValue]="null">— Selecciona una modalidad —</option>
+            @for (m of modalidades(); track m.id) {
+              <option [ngValue]="m.id" [disabled]="m.estado !== 'ACTIVO'">{{ m.nombre }} ({{ m.horasMinimasRequeridas }} h){{ m.estado !== 'ACTIVO' ? ' - No disponible' : '' }}</option>
+            }
+          </select>
+        </label>
+
+        <label>Docente supervisor (UPeU)
+          <select name="docenteId" [(ngModel)]="form.docenteId">
+            <option [ngValue]="null">— Sin asignar —</option>
+            @for (d of docentes(); track d.id) {
+              <option [ngValue]="d.id" [disabled]="d.estado !== 'ACTIVO'">{{ d.nombre }} ({{ d.codigo }}){{ d.estado !== 'ACTIVO' ? ' - No disponible' : '' }}</option>
+            }
+          </select>
+        </label>
+
+        <label>Supervisor externo (empresa)
+          <input name="supervisor" [(ngModel)]="form.supervisor" maxlength="150" placeholder="Nombre del supervisor en la empresa" />
+        </label>
+
+        <div class="fila-2">
+          <label>Fecha inicio
+            <input name="fechaInicio" type="date" [(ngModel)]="form.fechaInicio" required />
+          </label>
+          <label>Fecha fin
+            <input name="fechaFin" type="date" [(ngModel)]="form.fechaFin" />
+          </label>
+        </div>
+
+        <label>Observaciones
+          <textarea name="observaciones" [(ngModel)]="form.observaciones" rows="3" maxlength="500"></textarea>
+        </label>
+
+        </div>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">
+            {{ guardando() ? 'Guardando…' : 'Registrar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

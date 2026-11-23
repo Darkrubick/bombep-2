@@ -1,0 +1,28 @@
+{
+    auto_https disable_redirects
+    default_sni {$BOMERP_MOVIL_IP}
+}
+
+http://{$BOMERP_MOVIL_IP}:8888 {
+    root * /data/caddy/pki/authorities/local
+    rewrite * /root.crt
+    header Content-Disposition "attachment; filename=bomerp-certificado.crt"
+    file_server
+}
+
+https://{$BOMERP_MOVIL_IP}:8443 {
+    tls internal
+    handle_path /auth/* {
+        reverse_proxy host.docker.internal:38080 {
+            header_up X-Forwarded-Prefix /auth
+        }
+    }
+    handle /api/* {
+        reverse_proxy host.docker.internal:8080
+    }
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}

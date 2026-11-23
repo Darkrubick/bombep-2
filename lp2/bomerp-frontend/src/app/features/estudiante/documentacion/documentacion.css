@@ -1,0 +1,5 @@
+.pagina { padding: 1rem; }
+.item { background: white; padding: 1rem; border-radius: 8px; margin-bottom: .5rem; border: 1px solid #e5e8ef; }
+.error { color: #b91c1c; }
+.obs { color: #92400e; }
+button { margin-left: .5rem; }

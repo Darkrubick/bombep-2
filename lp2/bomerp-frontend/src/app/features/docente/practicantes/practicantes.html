@@ -1,0 +1,71 @@
+<section class="pagina">
+  <header class="cabecera-seccion">
+    <div>
+      <span class="subtitulo">PORTAL DOCENTE TUTOR</span>
+      <h2>Mis Practicantes Asignados</h2>
+      <p>Supervisa el avance de horas, asistencias y evaluaciones de tus estudiantes.</p>
+    </div>
+    <div class="conteo-total">
+      <span class="num">{{ practicantes().length }}</span>
+      <small>Estudiantes</small>
+    </div>
+  </header>
+
+  @if (cargando()) {
+    <div class="cargando-box">
+      <div class="spinner"></div>
+      <p>Cargando lista de practicantes…</p>
+    </div>
+  } @else if (practicantes().length === 0) {
+    <div class="vacio-box">
+      <p>No tienes practicantes asignados en este momento.</p>
+    </div>
+  } @else {
+    <div class="grid-practicantes">
+      @for (p of practicantes(); track p.practicaId) {
+        <article class="tarjeta-practicante">
+          <div class="tarjeta-cab">
+            <div class="avatar-iniciales">{{ (p.estudianteNombre || 'E').substring(0, 2).toUpperCase() }}</div>
+            <div class="datos-principales">
+              <span class="codigo">{{ p.codigoEstudiante }}</span>
+              <h3>{{ p.estudianteNombre }}</h3>
+              <small class="carrera">{{ p.carreraNombre }}</small>
+            </div>
+            <span class="badge badge-{{ (p.estado || '').toLowerCase().replace('_', '-') }}">{{ p.estado }}</span>
+          </div>
+
+          <div class="detalles-empresa">
+            <div>
+              <span class="etq">Empresa</span>
+              <strong>{{ p.empresaNombre || 'Por asignar' }}</strong>
+            </div>
+            <div>
+              <span class="etq">Supervisor</span>
+              <span>{{ p.supervisor || 'No registrado' }}</span>
+            </div>
+          </div>
+
+          <div class="progreso-bloque">
+            <div class="progreso-info">
+              <span>Avance de horas</span>
+              <strong>{{ p.horasAcumuladas || 0 }} / {{ p.horasRequeridas || 0 }} hrs ({{ progreso(p) }}%)</strong>
+            </div>
+            <div class="barra"><div class="relleno" [style.width.%]="progreso(p)"></div></div>
+          </div>
+
+          <footer class="acciones-tarjeta">
+            <a class="btn-accion btn-evaluar" [routerLink]="['/docente/evaluaciones']" [queryParams]="{ practicaId: p.practicaId }">
+              📝 Evaluar
+            </a>
+            <a class="btn-accion btn-asist" [routerLink]="['/docente/asistencias']">
+              📅 Asistencias
+            </a>
+            <a class="btn-accion btn-detalle" [routerLink]="['/practicas', p.practicaId]">
+              📂 Expediente
+            </a>
+          </footer>
+        </article>
+      }
+    </div>
+  }
+</section>

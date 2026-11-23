@@ -1,0 +1,118 @@
+<section class="empresas">
+  <header class="cabecera">
+    <div>
+      <h2>Empresas de prácticas</h2>
+      <p>Catálogo de empresas donde los estudiantes realizan sus prácticas preprofesionales.</p>
+    </div>
+    <div class="acciones">
+      <input type="search" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)"
+             placeholder="Buscar por código, nombre, RUC o rubro" />
+      <button type="button" class="primario" (click)="abrirNuevo()">+ Nueva empresa</button>
+    </div>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (cargando()) {
+    <p class="vacio">Cargando…</p>
+  } @else if (filtradas().length === 0) {
+    <p class="vacio">No hay empresas registradas.</p>
+  } @else {
+    <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Vacantes</th>
+          <th>RUC</th>
+          <th>Rubro</th>
+          <th>Teléfono</th>
+          <th>Estado</th>
+          <th class="acc">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of filtradas(); track e.id) {
+          <tr>
+            <td><strong>{{ e.codigo }}</strong></td>
+            <td>{{ e.nombre }}</td>
+            <td>{{ e.vacantesDisponibles ?? 0 }} / {{ e.vacantesTotales ?? 0 }}</td>
+            <td>{{ e.ruc ?? '—' }}</td>
+            <td>{{ e.rubro ?? '—' }}</td>
+            <td>{{ e.telefono ?? '—' }}</td>
+            <td>
+              <span class="badge" [class.activo]="e.estado === 'ACTIVO' && (e.vacantesDisponibles ?? 0) > 0" [class.inactivo]="e.estado !== 'ACTIVO' || (e.vacantesDisponibles ?? 0) <= 0">
+                {{ (e.vacantesDisponibles ?? 0) <= 0 ? 'No disponible' : e.estado }}
+              </span>
+            </td>
+            <td class="acc">
+              <button type="button" class="link" (click)="generarVacantes(e)">Generar vacantes</button>
+              <button type="button" class="link" (click)="abrirEditar(e)">Editar</button>
+              <button type="button" class="link peligro" (click)="eliminar(e)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+
+  @if (modalAbierto()) {
+    <div class="modal" (click)="cerrar()">
+      <form class="dialogo" (click)="$event.stopPropagation()" (ngSubmit)="guardar()">
+        <h3>{{ editandoId() == null ? 'Nueva empresa' : 'Editar empresa' }}</h3>
+        <div class="campos">
+
+        @if (editandoId() == null) {
+          <p class="nota">El código se generará automáticamente (EMP-001, EMP-002…).</p>
+        } @else {
+          <label>Código
+            <input name="codigo" [ngModel]="form.codigo" disabled />
+          </label>
+        }
+
+        <label>Nombre o razón social
+          <input name="nombre" [(ngModel)]="form.nombre" required maxlength="150" />
+        </label>
+
+        <div class="fila-2">
+          <label>RUC
+            <input name="ruc" [(ngModel)]="form.ruc" maxlength="20" placeholder="20123456789" />
+          </label>
+          <label>Rubro / sector
+            <input name="rubro" [(ngModel)]="form.rubro" maxlength="80" placeholder="Tecnología, Educación…" />
+          </label>
+        </div>
+
+        <div class="fila-2">
+          <label>Email de contacto
+            <input name="email" [(ngModel)]="form.email" type="email" maxlength="120" />
+          </label>
+          <label>Teléfono
+            <input name="telefono" [(ngModel)]="form.telefono" maxlength="30" />
+          </label>
+        </div>
+
+        <label>Dirección
+          <input name="direccion" [(ngModel)]="form.direccion" maxlength="200" />
+        </label>
+
+        <label>Estado
+          <select name="estado" [(ngModel)]="form.estado">
+            <option value="ACTIVO">ACTIVO</option>
+            <option value="INACTIVO">INACTIVO</option>
+          </select>
+        </label>
+
+        </div>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">
+            {{ guardando() ? 'Guardando…' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

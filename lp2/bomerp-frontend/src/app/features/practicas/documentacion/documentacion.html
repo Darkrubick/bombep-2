@@ -1,0 +1,29 @@
+<section class="documentacion">
+  <header class="cabecera">
+    <div class="cabecera-texto"><span class="eyebrow">UPeU / GESTIÓN DE PRÁCTICAS</span><h1>Documentos subidos por estudiantes</h1><p>Listado de archivos enviados por los estudiantes para revisión.</p></div>
+    <div class="resumen"><span class="resumen-titulo">TOTAL</span><strong>{{ registros().length }}</strong><span>documentos</span></div>
+  </header>
+
+  @if (error()) { <p class="aviso error" role="alert">{{ error() }}</p> }
+
+  @if (cargando()) { <p class="vacio">Cargando documentos…</p> }
+  @else {
+    <section class="panel listado">
+      @for (r of registros(); track r.id) {
+        <article class="documento">
+          <div class="documento-cabecera">
+            <span class="documento-marca" aria-hidden="true">DOC</span>
+            <div class="documento-texto">
+              <h3>{{ r.tipoNombre }}</h3>
+              <p>Práctica #{{ r.practicaId }} · {{ r.etapa }}</p>
+              <span class="estado">{{ r.estado }}</span>
+            </div>
+          </div>
+          <div class="acciones-registro">
+            @if (r.archivoUrl) { <button type="button" class="descargar" (click)="descargar(r)">Descargar</button> }
+          </div>
+        </article>
+      } @empty { <div class="vacio"><strong>Aún no hay documentos</strong><p>Los estudiantes aún no han subido archivos.</p></div> }
+    </section>
+  }
+</section>

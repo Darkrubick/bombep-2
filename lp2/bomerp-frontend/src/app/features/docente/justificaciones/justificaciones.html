@@ -1,0 +1,16 @@
+<section class="pagina">
+  <h2>Gestión de Justificaciones</h2>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  @if (cargando()) { <p>Cargando…</p> } @else {
+    @for (j of justificaciones(); track j.id) {
+      <div class="item">
+        <strong>{{ j.codigoEstudiante }}</strong> - {{ j.fecha }} ({{ j.estado }})
+        <p>{{ j.motivo }}</p>
+        @if (j.estado === 'PENDIENTE') {
+          <button (click)="revisar(j.id, 'ACEPTADA')">Aprobar</button>
+          <button (click)="revisar(j.id, 'RECHAZADA')">Rechazar</button>
+        }
+      </div>
+    }
+  }
+</section>

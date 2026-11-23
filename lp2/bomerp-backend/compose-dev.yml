@@ -6,7 +6,7 @@ services:
     container_name: bomerp-oracle
     restart: unless-stopped
     ports:
-      - "1521:1521"
+      - "1522:1521"
       - "5500:5500"
     environment:
       ORACLE_PASSWORD: 123456
@@ -63,7 +63,7 @@ services:
     image: quay.io/keycloak/keycloak:26.8.0
     container_name: bomerp-keycloak
     restart: unless-stopped
-    command: start-dev
+    command: start-dev --import-realm --proxy-headers=xforwarded
     depends_on:
       keycloak-db:
         condition: service_healthy
@@ -78,6 +78,7 @@ services:
       KC_DB_PASSWORD: 123456
     volumes:
       - keycloak-data:/opt/keycloak/data
+      - ./keycloak:/opt/keycloak/data/import:ro
 
 volumes:
   oracle-data:

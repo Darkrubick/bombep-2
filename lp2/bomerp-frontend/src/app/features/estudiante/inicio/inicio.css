@@ -1,0 +1,59 @@
+.dashboard { padding: 1.5rem; max-width: 1200px; margin: 0 auto; }
+
+.bienvenida { background: linear-gradient(115deg, #092849, #124d80 70%, #23669a); color: white; padding: 2rem 2.5rem; border-radius: 12px; margin-bottom: 1.5rem; }
+.bienvenida .etiqueta { font-size: .75rem; letter-spacing: 1px; opacity: .85; }
+.bienvenida h1 { margin: .5rem 0 .4rem; font-size: 1.8rem; }
+.bienvenida p { margin: 0; opacity: .9; }
+
+.alerta { padding: .9rem 1.2rem; border-radius: 8px; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.alerta.recordatorio { background: #fff8e1; color: #8a6400; border-left: 4px solid #f0a000; }
+.alerta.ok { background: #e8f5ed; color: #0a7f3f; border-left: 4px solid #0a7f3f; }
+.alerta a { color: inherit; font-weight: 700; text-decoration: none; }
+.alerta a:hover { text-decoration: underline; }
+
+.seccion-titulo { margin: 1.5rem 0 .75rem; }
+.seccion-titulo h2 { margin: 0; color: #1a2b5f; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .5px; }
+
+.vacio, .card-vacia { color: #777; font-style: italic; padding: 2rem; text-align: center; background: white; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+
+.practica-card { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-top: 4px solid #174f85; }
+.practica-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.practica-cabecera h3 { margin: 0; color: #1a2b5f; font-size: 1.3rem; }
+.badge { padding: .25rem .8rem; border-radius: 12px; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+.badge.estado-registrada { background: #cfe3fa; color: #0d4a8a; }
+.badge.estado-en_curso { background: #fff3cd; color: #8a6400; }
+.badge.estado-finalizada { background: #d6f5e0; color: #0a7f3f; }
+.badge.estado-anulada { background: #fde8ec; color: #8a1030; }
+
+.practica-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.practica-grid > div { display: flex; flex-direction: column; gap: .2rem; }
+.practica-grid small { color: #777; font-size: .75rem; text-transform: uppercase; letter-spacing: .3px; }
+.practica-grid strong { color: #1a2b5f; font-size: .95rem; }
+
+.observaciones { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eef; }
+.observaciones small { color: #777; font-size: .75rem; text-transform: uppercase; }
+.observaciones p { margin: .3rem 0 0; color: #333; font-size: .9rem; }
+
+.metricas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.metrica { background: white; padding: 1rem 1.25rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.05); border-left: 4px solid #174f85; }
+.metrica .num { font-size: 1.8rem; font-weight: 700; color: #174f85; display: block; }
+.metrica small { color: #666; text-transform: uppercase; font-size: .75rem; letter-spacing: .5px; }
+.metrica.apr { border-left-color: #174f85; }
+.metrica.pend { border-left-color: #f0a000; }
+.metrica.rech { border-left-color: #b00020; }
+.metrica.pct { border-left-color: #1976d2; }
+.metrica.pct .num { color: #1976d2; }
+
+.accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+.acceso { background: white; padding: 1rem 1.2rem; border-radius: 8px; text-decoration: none; display: flex; flex-direction: column; gap: .25rem; border-left: 3px solid #174f85; box-shadow: 0 2px 6px rgba(0,0,0,.05); transition: transform .15s; }
+.acceso:hover { transform: translateX(3px); background: #f0f5fb; }
+.acceso strong { color: #174f85; font-size: .95rem; }
+.acceso small { color: #666; font-size: .8rem; }
+
+@media (max-width: 600px) {
+  .dashboard { padding: 1rem; }
+  .bienvenida { padding: 1.5rem; }
+  .alerta { flex-direction: column; align-items: flex-start; }
+  .practica-cabecera { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .practica-cabecera h3 { overflow-wrap: anywhere; }
+}

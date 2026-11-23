@@ -1,0 +1,16 @@
+.historial { padding: 1.5rem; max-width: 1100px; margin: 0 auto; }
+.cabecera h2 { margin: 0; color: #1a2b5f; }
+.cabecera p { margin: .25rem 0 1.25rem; color: #666; font-size: .9rem; }
+.error { background: #fde8ec; color: #8a1030; padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.vacio { color: #777; font-style: italic; padding: 2rem; text-align: center; background: white; border-radius: 8px; }
+.tabla-scroll { overflow-x: auto; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+.tabla { width: 100%; min-width: 560px; border-collapse: collapse; background: white; }
+.tabla th, .tabla td { padding: .7rem 1rem; border-bottom: 1px solid #eef; text-align: left; font-size: .9rem; }
+.tabla th { background: #f0f3fb; color: #1a2b5f; font-weight: 600; font-size: .8rem; text-transform: uppercase; }
+.badge { padding: .2rem .6rem; border-radius: 12px; font-size: .72rem; font-weight: 600; }
+.badge.e-presente, .badge.a-aprobada { background: #d6f5e0; color: #0a7f3f; }
+.badge.e-tardanza, .badge.a-pendiente { background: #fff3cd; color: #8a6400; }
+.badge.e-ausente, .badge.a-rechazada { background: #fde8ec; color: #8a1030; }
+.link { background: none; border: 0; color: #1a2b5f; cursor: pointer; font-weight: 500; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: grid; place-items: center; z-index: 100; }
+.modal img { max-width: 90vw; max-height: 90vh; border-radius: 8px; }

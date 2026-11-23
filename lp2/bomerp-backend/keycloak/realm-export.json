@@ -1,0 +1,152 @@
+{
+  "realm": "bomerp",
+  "enabled": true,
+  "displayName": "BomERP",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Administrador" },
+      { "name": "ESTUDIANTE", "description": "Estudiante" },
+      { "name": "DOCENTE", "description": "Docente" },
+      { "name": "COORDINADOR", "description": "Coordinador de prácticas" },
+      { "name": "EMPRESA", "description": "Representante de empresa" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "bomerp-backend-admin",
+      "name": "BomERP Backend (Admin API)",
+      "description": "Cliente confidencial para que el backend administre usuarios via Admin REST",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "bomerp-backend-admin-secret",
+      "protocol": "openid-connect",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": false,
+      "redirectUris": [],
+      "webOrigins": [],
+      "attributes": {},
+      "defaultClientScopes": ["web-origins","acr","profile","roles","basic","email"],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "bomerp-frontend",
+      "name": "BomERP Frontend",
+      "description": "SPA Angular",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "http://localhost:5173/*",
+        "http://localhost:5174/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200",
+        "http://localhost:5173",
+        "http://localhost:5174"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "scopeMappings": [],
+  "clientScopeMappings": {
+    "realm-management": [
+      {
+        "client": "bomerp-backend-admin",
+        "roles": ["manage-users", "view-users", "query-users", "manage-realm", "view-realm"]
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "service-account-bomerp-backend-admin",
+      "enabled": true,
+      "serviceAccountClientId": "bomerp-backend-admin",
+      "clientRoles": {
+        "realm-management": ["manage-users", "view-users", "query-users", "manage-realm", "view-realm"]
+      }
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin@bomerp.local",
+      "firstName": "Admin",
+      "lastName": "BomERP",
+      "credentials": [
+        { "type": "password", "value": "admin123", "temporary": false }
+      ],
+      "realmRoles": [ "ADMIN" ]
+    },
+    {
+      "username": "vendedor",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "vendedor@bomerp.local",
+      "firstName": "Vendedor",
+      "lastName": "BomERP",
+      "credentials": [
+        { "type": "password", "value": "vendedor123", "temporary": false }
+      ],
+      "realmRoles": [ "VENDEDOR" ]
+    },
+    {
+      "username": "docente1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "docente1@bomerp.local",
+      "firstName": "Docente",
+      "lastName": "Uno",
+      "credentials": [
+        { "type": "password", "value": "docente123", "temporary": false }
+      ],
+      "attributes": {
+        "carreraId": [ "1" ]
+      },
+      "realmRoles": [ "DOCENTE" ]
+    },
+    {
+      "username": "estudiante",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "estudiante@bomerp.local",
+      "firstName": "Estudiante",
+      "lastName": "BomERP",
+      "credentials": [
+        { "type": "password", "value": "estudiante123", "temporary": false }
+      ],
+      "realmRoles": [ "ESTUDIANTE" ]
+    },
+    {
+      "username": "EST-001",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "est001@bomerp.local",
+      "firstName": "Estudiante",
+      "lastName": "Demo",
+      "credentials": [
+        { "type": "password", "value": "estudiante123", "temporary": false }
+      ],
+      "attributes": {
+        "carreraId": [ "1" ]
+      },
+      "realmRoles": [ "ESTUDIANTE" ]
+    }
+  ]
+}

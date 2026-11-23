@@ -1,0 +1,41 @@
+<section class="pagina">
+  <h2>Mi Expediente / Documentación</h2>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  <div class="item">
+    <strong>Subir documento libre</strong>
+    <input type="file" (change)="seleccionarLibre($event)" />
+    <button (click)="subirLibre()">Subir</button>
+  </div>
+  @if (cargando()) { <p>Cargando…</p> } @else {
+    @for (d of documentos(); track d.tipoDocumentoId) {
+      <div class="item">
+        <strong>{{ d.tipoNombre }}</strong> ({{ d.etapa }}) {{ d.esObligatorio ? 'Obligatorio' : 'Opcional' }}
+        <p>Estado: {{ d.estado }}</p>
+        @if (d.comentariosRevision) { <p class="obs">Comentarios: {{ d.comentariosRevision }}</p> }
+        @if (d.archivoUrl) { <p>Archivo: {{ d.archivoUrl }} <button (click)="verArchivo(d.archivoUrl)">Ver</button></p> }
+        <input type="file" (change)="seleccionar(d.tipoDocumentoId, $event)" />
+        <button (click)="subir(d.tipoDocumentoId)">Subir/Reemplazar</button>
+        @if (d.id) { <button (click)="eliminar(d.id)">Eliminar</button> }
+      </div>
+    }
+  }
+  @if (vistaUrl()) {
+    <div class="modal-overlay" (click)="cerrarVista()">
+      <div class="modal-contenido" (click)="$event.stopPropagation()">
+        <div class="modal-toolbar">
+          <span class="modal-titulo">Visor documental</span>
+          <div class="modal-acciones">
+            <button type="button" (click)="zoomOut()">-</button>
+            <button type="button" (click)="zoomReset()">100%</button>
+            <button type="button" (click)="zoomIn()">+</button>
+            <button type="button" (click)="cerrarVista()">Cerrar</button>
+          </div>
+        </div>
+        <div class="modal-cuerpo" [style.transform]="'scale(' + zoom() + ')'">
+          @if (esImagen()) { <img [src]="vistaUrl()" class="modal-imagen" alt="Vista previa"> }
+          @else { <iframe [src]="vistaUrl()" class="modal-frame"></iframe> }
+        </div>
+      </div>
+    </div>
+  }
+</section>

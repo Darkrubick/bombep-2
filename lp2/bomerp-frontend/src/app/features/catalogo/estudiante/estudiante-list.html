@@ -1,0 +1,111 @@
+<section class="usuarios">
+  <header class="cabecera">
+    <div>
+      <h2>Estudiantes</h2>
+      <p>Gestión de estudiantes del sistema. Cada registro crea una cuenta de acceso.</p>
+    </div>
+    <div class="acciones">
+      <input type="search" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)"
+             placeholder="Buscar por código, nombre, email o carrera" />
+      <button type="button" class="primario" (click)="abrirNuevo()">+ Nuevo estudiante</button>
+    </div>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (cargando()) {
+    <p class="vacio">Cargando…</p>
+  } @else if (filtrados().length === 0) {
+    <p class="vacio">No hay estudiantes registrados.</p>
+  } @else {
+    <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Carrera</th>
+          <th>Estado</th>
+          <th class="acc">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of filtrados(); track e.id) {
+          <tr>
+            <td><strong>{{ e.codigo }}</strong></td>
+            <td>{{ e.nombre }}</td>
+            <td>{{ e.email ?? '—' }}</td>
+            <td>{{ e.carreraNombre ?? '—' }}</td>
+            <td>
+              <span class="badge" [class.activo]="e.estado === 'ACTIVO'" [class.inactivo]="e.estado !== 'ACTIVO'">
+                {{ e.estado === 'ACTIVO' ? e.estado : 'No disponible' }}
+              </span>
+            </td>
+            <td class="acc">
+              <button type="button" class="link" (click)="abrirEditar(e)">Editar</button>
+              <button type="button" class="link peligro" (click)="eliminar(e)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+
+  @if (modalAbierto()) {
+    <div class="modal" (click)="cerrar()">
+      <form class="dialogo" (click)="$event.stopPropagation()" (ngSubmit)="guardar()">
+        <h3>{{ editandoId() == null ? 'Nuevo estudiante' : 'Editar estudiante' }}</h3>
+        <div class="campos">
+
+        @if (editandoId() == null) {
+          <p class="nota">El código se generará automáticamente (EST-001, EST-002…).</p>
+        } @else {
+          <label>Código
+            <input name="codigo" [ngModel]="form.codigo" disabled />
+          </label>
+        }
+
+        <label>Nombre completo
+          <input name="nombre" [(ngModel)]="form.nombre" required maxlength="150" placeholder="Nombre Apellido" />
+        </label>
+
+        <label>Email
+          <input name="email" [(ngModel)]="form.email" type="email" maxlength="120" placeholder="correo@upeu.edu.pe" />
+        </label>
+
+        <label>Carrera
+          <select name="carreraId" [(ngModel)]="form.carreraId">
+            <option [ngValue]="null">— Sin asignar —</option>
+            @for (c of carreras(); track c.id) {
+              <option [ngValue]="c.id">{{ c.nombre }}</option>
+            }
+          </select>
+        </label>
+
+        <label>Estado
+          <select name="estado" [(ngModel)]="form.estado">
+            <option value="ACTIVO">ACTIVO</option>
+            <option value="INACTIVO">INACTIVO</option>
+          </select>
+        </label>
+
+        @if (editandoId() == null) {
+          <label>Contraseña inicial
+            <input name="password" [(ngModel)]="form.password" type="password" required minlength="6"
+                   placeholder="Mínimo 6 caracteres" />
+          </label>
+        }
+
+        </div>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">
+            {{ guardando() ? 'Guardando…' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

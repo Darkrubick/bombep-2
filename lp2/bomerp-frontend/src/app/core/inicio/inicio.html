@@ -1,6 +1,132 @@
-<h2>Bienvenido a BomERP</h2>
-<p>Usa el menú de la izquierda para navegar entre los módulos disponibles.</p>
+<div class="dashboard">
 
-<app-categoria-card nombreInicial="Bebidas">
-  <span #etiqueta>Destacada</span>
-</app-categoria-card>
+  <section class="bienvenida">
+    <div class="bienvenida-contenido">
+      <span class="etiqueta">SISTEMA ACADÉMICO · UPeU</span>
+      <h1>Hola, {{ usuario }}</h1>
+      <p>Panel de gestión de prácticas preprofesionales. Resumen en tiempo real.</p>
+    </div>
+  </section>
+
+  @if (error()) {
+    <div class="aviso-error">
+      No se pudieron consultar algunos datos. Verifica que Spring Boot esté encendido.
+    </div>
+  }
+
+  <div class="seccion-titulo"><h2>Gestión académica</h2></div>
+  <section class="estadisticas">
+    <article class="tarjeta azul">
+      <div class="numero">{{ cargando() ? '…' : (totalCarreras() ?? '—') }}</div>
+      <h3>Carreras registradas</h3>
+      <p><strong>{{ carrerasActivas() ?? '—' }}</strong> activas</p>
+      <a routerLink="/catalogo/carreras">Ver carreras →</a>
+    </article>
+
+    <article class="tarjeta verde">
+      <div class="numero">{{ totalEstudiantes() ?? '—' }}</div>
+      <h3>Estudiantes</h3>
+      <p><strong>{{ estudiantesActivos() ?? '—' }}</strong> activos</p>
+      <a routerLink="/catalogo/estudiantes">Ver estudiantes →</a>
+    </article>
+
+    @if (esAdmin) {
+      <article class="tarjeta morado">
+        <div class="numero">{{ totalDocentes() ?? '—' }}</div>
+        <h3>Docentes</h3>
+        <p>Supervisores de prácticas</p>
+        <a routerLink="/catalogo/docentes">Ver docentes →</a>
+      </article>
+    }
+  </section>
+
+  @if (esAdmin || esDocente) {
+    <div class="seccion-titulo"><h2>Asistencias</h2></div>
+    <section class="estadisticas">
+      <article class="tarjeta azul">
+        <div class="numero">{{ asistenciasHoy() }}</div>
+        <h3>Registradas hoy</h3>
+        <p>De todos los estudiantes</p>
+        <a routerLink="/asistencias">Ver detalle →</a>
+      </article>
+      <article class="tarjeta amarillo">
+        <div class="numero">{{ pendientesAprobacion() }}</div>
+        <h3>Pendientes de aprobación</h3>
+        <p>Esperan revisión del docente</p>
+        <a routerLink="/asistencias/aprobar">Revisar →</a>
+      </article>
+      <article class="tarjeta verde">
+        <div class="numero">{{ aprobadas() }}</div>
+        <h3>Aprobadas</h3>
+        <p>Total histórico</p>
+        <a routerLink="/asistencias">Ver →</a>
+      </article>
+      <article class="tarjeta rojo">
+        <div class="numero">{{ rechazadas() }}</div>
+        <h3>Rechazadas</h3>
+        <p>Total histórico</p>
+        <a routerLink="/asistencias">Ver →</a>
+      </article>
+    </section>
+  }
+
+  <div class="seccion-titulo"><h2>Prácticas preprofesionales</h2></div>
+  <section class="estadisticas">
+    <article class="tarjeta azul">
+      <div class="numero">{{ practicasRegistradas() }}</div>
+      <h3>Registradas</h3>
+      <p>Esperando inicio</p>
+      <a routerLink="/practicas">Ver →</a>
+    </article>
+    <article class="tarjeta amarillo">
+      <div class="numero">{{ practicasEnCurso() }}</div>
+      <h3>En curso</h3>
+      <p>Actualmente activas</p>
+      <a routerLink="/practicas">Ver →</a>
+    </article>
+    <article class="tarjeta verde">
+      <div class="numero">{{ practicasFinalizadas() }}</div>
+      <h3>Finalizadas</h3>
+      <p>Completadas</p>
+      <a routerLink="/practicas">Ver →</a>
+    </article>
+  </section>
+
+  <section class="accesos">
+    <h2>Accesos rápidos</h2>
+    <div class="grid-accesos">
+      <a class="acceso" routerLink="/asistencias">
+        <strong>Supervisar asistencias</strong>
+        <small>Consultar y filtrar asistencias registradas</small>
+      </a>
+      @if (esAdmin || esDocente) {
+        <a class="acceso" routerLink="/asistencias/aprobar">
+          <strong>Aprobar asistencias</strong>
+          <small>Revisar pendientes de los estudiantes</small>
+        </a>
+      }
+      <a class="acceso" routerLink="/practicas">
+        <strong>Prácticas</strong>
+        <small>Gestión del ciclo de prácticas</small>
+      </a>
+      <a class="acceso" routerLink="/practicas/seguimiento">
+        <strong>Seguimiento</strong>
+        <small>Avance de los estudiantes</small>
+      </a>
+      <a class="acceso" routerLink="/practicas/documentacion">
+        <strong>Documentación</strong>
+        <small>Archivos Word y documentos</small>
+      </a>
+      @if (esAdmin) {
+        <a class="acceso" routerLink="/catalogo/docentes">
+          <strong>Nuevo docente</strong>
+          <small>Crear cuenta con rol DOCENTE</small>
+        </a>
+        <a class="acceso" routerLink="/catalogo/estudiantes">
+          <strong>Nuevo estudiante</strong>
+          <small>Crear cuenta con rol ESTUDIANTE</small>
+        </a>
+      }
+    </div>
+  </section>
+</div>

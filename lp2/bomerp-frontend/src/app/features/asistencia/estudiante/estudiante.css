@@ -1,0 +1,59 @@
+:host { display: block; color: #203a54; }
+
+main { max-width: 680px; margin: auto; padding: 24px 16px; }
+
+.cabecera { padding: 30px; border-radius: 14px; color: white; background: linear-gradient(115deg, #092849, #124d80 70%, #23669a); }
+.cabecera span, .identidad span { font-size: 10px; letter-spacing: .12em; font-weight: 700; }
+.cabecera span { color: #c1dcf1; }
+.cabecera h1 { margin: 12px 0 8px; }
+.cabecera p { margin: 0; color: #d5e5f4; line-height: 1.5; }
+
+.panel { margin-top: 20px; padding: 24px; border: 1px solid #dce5ef; border-radius: 14px; background: white; box-shadow: 0 7px 25px rgba(28,52,80,.06); }
+.identidad { display: flex; flex-direction: column; gap: 6px; padding-bottom: 20px; border-bottom: 1px solid #e7edf4; }
+.identidad span, .identidad small { color: #70839a; }
+.identidad strong { font-size: 18px; }
+
+form { display: grid; gap: 12px; margin-top: 20px; }
+label { font-weight: 600; font-size: 14px; }
+input { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #cfdbe8; border-radius: 8px; }
+.ayuda { margin: 0; color: #718196; font-size: 12px; line-height: 1.5; }
+img { max-width: 100%; max-height: 300px; object-fit: contain; }
+.primario { padding: 13px; border: 0; border-radius: 8px; background: #174f85; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+.primario:disabled { opacity: .6; }
+
+.error, .mensaje { padding: 12px; border-radius: 8px; }
+.error { background: #fceeee; color: #8b2525; }
+.mensaje { background: #e9f5ed; color: #24623e; }
+
+:focus-visible { outline: 3px solid #afcdee; outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  main { padding: 16px 12px; }
+  .cabecera { padding: 22px; }
+  .panel { padding: 18px; }
+}
+.vista-previa {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.quitar-foto {
+  padding: 9px 14px;
+  border: 1px solid #e2bcbc;
+  border-radius: 8px;
+  background: white;
+  color: #8b2525;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quitar-foto:hover:not(:disabled) {
+  background: #fceeee;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}

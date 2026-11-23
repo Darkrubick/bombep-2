@@ -1,0 +1,74 @@
+<div class="dashboard">
+  <section class="bienvenida">
+    <div>
+      <span class="etiqueta">PRÁCTICAS PREPROFESIONALES</span>
+      <h1>Hola, {{ nombre }}</h1>
+      <p>Resumen de tu práctica y asistencias.</p>
+    </div>
+  </section>
+
+  @if (!resumen().hoy) {
+    <div class="alerta recordatorio">
+      <strong>Recordatorio:</strong> aún no has registrado tu asistencia de hoy.
+      <a routerLink="/estudiante/asistencia">Registrar ahora →</a>
+    </div>
+  } @else {
+    <div class="alerta ok">
+      <strong>Listo:</strong> ya registraste tu asistencia de hoy.
+    </div>
+  }
+
+  <div class="seccion-titulo"><h2>Mi práctica actual</h2></div>
+  @if (cargando()) {
+    <p class="vacio">Cargando…</p>
+  } @else if (!practica()) {
+    <div class="card-vacia">
+      <p>No tienes una práctica registrada aún. Contacta con el administrador.</p>
+    </div>
+  } @else {
+    <section class="practica-card">
+      <div class="practica-cabecera">
+        <h3>{{ practica()!.empresaNombre ?? 'Empresa por asignar' }}</h3>
+        <span class="badge estado-{{ practica()!.estado.toLowerCase() }}">{{ practica()!.estado }}</span>
+      </div>
+      <div class="practica-grid">
+        <div><small>Carrera</small><strong>{{ practica()!.carreraNombre ?? '—' }}</strong></div>
+        <div><small>Docente supervisor</small><strong>{{ practica()!.docenteNombre ?? '—' }}</strong></div>
+        <div><small>Supervisor en empresa</small><strong>{{ practica()!.supervisor ?? '—' }}</strong></div>
+        <div><small>Fecha inicio</small><strong>{{ practica()!.fechaInicio | date:'dd/MM/yyyy' }}</strong></div>
+        <div><small>Fecha fin</small><strong>{{ practica()!.fechaFin ? (practica()!.fechaFin | date:'dd/MM/yyyy') : '—' }}</strong></div>
+        <div><small>Días transcurridos</small><strong>{{ diasTranscurridos() }} días</strong></div>
+      </div>
+      @if (practica()!.observaciones) {
+        <div class="observaciones">
+          <small>Observaciones</small>
+          <p>{{ practica()!.observaciones }}</p>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="seccion-titulo"><h2>Mis asistencias</h2></div>
+  <section class="metricas">
+    <article class="metrica"><span class="num">{{ resumen().total }}</span><small>Total</small></article>
+    <article class="metrica apr"><span class="num">{{ resumen().aprobadas }}</span><small>Aprobadas</small></article>
+    <article class="metrica pend"><span class="num">{{ resumen().pendientes }}</span><small>Pendientes</small></article>
+    <article class="metrica rech"><span class="num">{{ resumen().rechazadas }}</span><small>Rechazadas</small></article>
+    <article class="metrica pct"><span class="num">{{ resumen().porcentaje }}%</span><small>Asistencia</small></article>
+  </section>
+
+  <section class="accesos">
+    <a class="acceso" routerLink="/estudiante/asistencia">
+      <strong>Registrar asistencia</strong>
+      <small>Marca tu asistencia con fotografía</small>
+    </a>
+    <a class="acceso" routerLink="/estudiante/historial">
+      <strong>Ver mi historial</strong>
+      <small>Consulta todas tus asistencias</small>
+    </a>
+    <a class="acceso" routerLink="/estudiante/justificaciones">
+      <strong>Enviar justificación</strong>
+      <small>Justifica una inasistencia</small>
+    </a>
+  </section>
+</div>

@@ -1,0 +1,49 @@
+<div class="dashboard">
+  <section class="bienvenida">
+    <div>
+      <span class="etiqueta">PRÁCTICAS PREPROFESIONALES</span>
+      <h1>Hola, {{ nombre }}</h1>
+      <p>Resumen de asistencias y prácticas de tus estudiantes.</p>
+    </div>
+  </section>
+
+  @if (!cargando() && resumen().pendientes > 0) {
+    <div class="alerta recordatorio">
+      <strong>Pendientes:</strong> tienes {{ resumen().pendientes }} asistencia(s) por revisar.
+      <a routerLink="/docente/asistencias/aprobar">Revisar ahora →</a>
+    </div>
+  }
+
+  <div class="seccion-titulo"><h2>Asistencias</h2></div>
+  <section class="metricas">
+    <article class="metrica"><span class="num">{{ resumen().total }}</span><small>Total</small></article>
+    <article class="metrica hoy"><span class="num">{{ resumen().hoy }}</span><small>Hoy</small></article>
+    <article class="metrica pend"><span class="num">{{ resumen().pendientes }}</span><small>Pendientes</small></article>
+    <article class="metrica apr"><span class="num">{{ resumen().aprobadas }}</span><small>Aprobadas</small></article>
+    <article class="metrica rech"><span class="num">{{ resumen().rechazadas }}</span><small>Rechazadas</small></article>
+  </section>
+
+  <div class="seccion-titulo"><h2>Prácticas</h2></div>
+  <section class="metricas">
+    <article class="metrica curso"><span class="num">{{ practicasEnCurso() }}</span><small>En curso</small></article>
+  </section>
+
+  <section class="accesos">
+    <a class="acceso" routerLink="/docente/asistencias/aprobar">
+      <strong>Aprobar asistencias</strong>
+      <small>Revisa las asistencias pendientes</small>
+    </a>
+    <a class="acceso" routerLink="/docente/asistencias/reporte">
+      <strong>Reporte de asistencias</strong>
+      <small>Consulta el consolidado por estudiante</small>
+    </a>
+    <a class="acceso" routerLink="/docente/seguimiento">
+      <strong>Seguimiento</strong>
+      <small>Revisa el avance de tus estudiantes</small>
+    </a>
+    <a class="acceso" routerLink="/docente/documentacion">
+      <strong>Documentación</strong>
+      <small>Consulta los formatos y documentos</small>
+    </a>
+  </section>
+</div>

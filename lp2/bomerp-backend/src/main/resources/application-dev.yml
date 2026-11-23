@@ -1,7 +1,17 @@
 server:
   port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      force-request: true
+      force-response: true
 
 spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   security:
     oauth2:
       resourceserver:
@@ -10,10 +20,13 @@ spring:
           #jwk-set-uri: http://localhost:8080/.well-known/jwks.json
 
   datasource:
-    url: jdbc:oracle:thin:@localhost:1521/FREEPDB1
+    url: jdbc:oracle:thin:@localhost:1522/FREEPDB1
     username: BOMERP_APP
     password: 123456
     driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      data-source-properties:
+        oracle.jdbc.defaultNChar: true
   jpa:
     open-in-view: false
     hibernate:
@@ -29,6 +42,17 @@ spring:
       enabled: true
 
 bomerp:
+  keycloak:
+    server-url: http://localhost:38080
+    realm: bomerp
+    admin-client-id: bomerp-backend-admin
+    admin-client-secret: bomerp-backend-admin-secret
+  movil:
+    origen: ${BOMERP_MOVIL_ORIGEN:https://10.75.186.246:8443}
+  documentos:
+    dir: ${BOMERP_DOCUMENTOS_DIR:./storage/uploads}
+  fotos:
+    dir: ${BOMERP_FOTOS_DIR:./storage/uploads/fotos}
   datasource:
     seguridad:
       url: jdbc:postgresql://localhost:5431/bomerp_seguridad

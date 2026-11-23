@@ -1,0 +1,37 @@
+<section class="convocatoria">
+  <header><h2>Convocatorias y postulaciones</h2></header>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  @if (mensaje()) { <p class="ok">{{ mensaje() }}</p> }
+  <button type="button" class="primario" (click)="abrirNuevo()">+ Nueva convocatoria</button>
+  @if (cargando()) { <p>Cargando…</p> } @else {
+    <table class="tabla">
+      <thead><tr><th>Título</th><th>Estado</th><th>Inicio</th><th>Fin</th></tr></thead>
+      <tbody>
+        @for (c of registros(); track c.id) {
+          <tr>
+            <td>{{ c.titulo }}</td>
+            <td>{{ c.estado }}</td>
+            <td>{{ c.fechaInicio }}</td>
+            <td>{{ c.fechaFin }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @if (modalAbierto()) {
+    <div class="modal">
+      <form class="dialogo" (ngSubmit)="guardar()">
+        <h3>Nueva convocatoria</h3>
+        <label>Título <input [(ngModel)]="titulo" required /></label>
+        <label>Descripción <textarea [(ngModel)]="descripcion"></textarea></label>
+        <label>Empresa ID <input type="number" [(ngModel)]="empresaId" /></label>
+        <label>Fecha inicio <input type="date" [(ngModel)]="fechaInicio" /></label>
+        <label>Fecha fin <input type="date" [(ngModel)]="fechaFin" /></label>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">Guardar</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

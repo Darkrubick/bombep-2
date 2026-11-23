@@ -1,21 +1,99 @@
 <mat-toolbar class="header">
   <a routerLink="/" class="home-link">
-    <img src="favicon.ico" alt="" height="30" />
-    <span>BomERP</span>
+    <img class="logo" src="/assets/logo-bomerp.svg" alt="BomERP Gestión de Prácticas">
   </a>
-  <span class="user">Usuario</span>
+
+  <div class="system-name"><strong>Gesti&oacute;n de Pr&aacute;cticas</strong><span>Portal institucional</span></div>
+
+  <div class="user">
+    <span class="user-avatar" aria-hidden="true">{{ inicial }}</span>
+    <span class="user-details"><strong class="user-name">{{ nombre }}</strong><small>Cuenta activa</small></span>
+    <button type="button" class="logout" (click)="cerrarSesion()" [disabled]="cerrandoSesion()">{{ cerrandoSesion() ? 'Cerrando…' : 'Cerrar sesión' }}</button>
+  </div>
 </mat-toolbar>
 
 <div class="body">
-  <nav class="sidebar" aria-label="Menú principal">
-    <a routerLink="/catalogo/categorias" routerLinkActive="active">Categorías</a>
-    <a routerLink="/catalogo/productos" routerLinkActive="active">Productos</a>
-    <a routerLink="/ventas/nueva" routerLinkActive="active">Nueva venta</a>   
-          <a routerLink="/ventas/reporte" routerLinkActive="active">Reporte de ventas</a>
- 
+  <nav class="sidebar" aria-label="Menu principal">
+
+    <div class="sidebar-brand">
+      <span class="brand-mark" aria-hidden="true">GP</span>
+      <span><strong>Portal de pr&aacute;cticas</strong><small>Panel de gesti&oacute;n</small></span>
+    </div>
+
+    <div class="menu-title">GENERAL</div>
+
+    <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>Panel principal</span>
+    </a>
+
+    <a routerLink="/control-asistencias" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 5 2 2 4-4"/></svg></span><span>Control de Asistencias</span>
+    </a>
+
+    @if (esDocente || esAdmin) {
+      <a routerLink="/asistencias/reporte" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h5v-7H4v7zm7 0h5V9h-5v10zm7 0h3v-4h-3v4z"/></svg></span><span>Reporte asistencias</span>
+      </a>
+    }
+
+    <div class="menu-title">GESTI&Oacute;N ACAD&Eacute;MICA</div>
+
+    <a routerLink="/catalogo/carreras" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5 12 3l9 3.5v2L12 12 3 8.5zm3 4v5c3 3 9 3 12 0v-5M21 9v6"/></svg></span><span>Carreras</span>
+    </a>
+
+    <a routerLink="/catalogo/periodos" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>Periodos</span>
+    </a>
+
+    <a routerLink="/catalogo/modalidades" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span>Modalidades</span>
+    </a>
+
+    <a routerLink="/catalogo/estudiantes" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/></svg></span><span>Estudiantes</span>
+    </a>
+
+    @if (esAdmin) {
+      <a routerLink="/catalogo/docentes" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7v-7m-6 2a6 6 0 0012 0"/></svg></span><span>Docentes</span>
+      </a>
+      <a routerLink="/catalogo/empresas" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6l8-3v18M12 10h8v11M2 21h20"/></svg></span><span>Empresas</span>
+      </a>
+      <a routerLink="/catalogo/criterios" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><span>Criterios</span>
+      </a>
+    }
+
+    <a routerLink="/practicas/seguimiento" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l4-4 3 2 4-6"/></svg></span><span>Seguimiento</span>
+    </a>
+
+    <a routerLink="/practicas/documentacion" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span>Documentaci&oacute;n</span>
+    </a>
+
+    <a routerLink="/practicas" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l2 2v4H7V5zM7 9h10v12H7z"/></svg></span><span>Pr&aacute;cticas</span>
+    </a>
+
+    <a routerLink="/practicas/convocatorias" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7-6.5-5-6.5 5 2-7L2 9h7z"/></svg></span><span>Convocatorias</span>
+    </a>
+
+    <a routerLink="/practicas/expedientes" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 8h10M7 12h10M7 16h6"/></svg></span><span>Expedientes</span>
+    </a>
+
+    <a routerLink="/practicas/evaluaciones" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><span>Evaluaciones</span>
+    </a>
+
   </nav>
 
   <main class="content">
+    @if (errorSesion()) { <p class="session-error" role="alert">{{ errorSesion() }}</p> }
     <router-outlet />
   </main>
 </div>

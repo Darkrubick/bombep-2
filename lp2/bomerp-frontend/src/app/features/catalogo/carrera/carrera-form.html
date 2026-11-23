@@ -1,0 +1,47 @@
+<section class="carrera-formulario">
+  <h2>{{ editando ? 'Editar carrera' : 'Registrar nueva carrera' }}</h2>
+  <p>Gestión de Prácticas Preprofesionales - UPeU</p>
+
+  @if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    @if (editando) {
+      <div>
+        <label for="codigo">Código de carrera</label>
+        <input id="codigo" formControlName="codigo" readonly />
+      </div>
+    } @else {
+      <p class="nota">El código se generará automáticamente (CAR-001, CAR-002…).</p>
+    }
+
+    <div>
+      <label for="nombre">Nombre de carrera</label>
+      <input id="nombre" formControlName="nombre"
+             placeholder="Ejemplo: Ingeniería de Sistemas"
+             maxlength="100" />
+    </div>
+
+    <div>
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" formControlName="descripcion"
+                maxlength="200" rows="3"></textarea>
+    </div>
+
+    <div>
+      <label for="estado">Estado</label>
+      <select id="estado" formControlName="estado">
+        <option value="ACTIVO">Activo</option>
+        <option value="INACTIVO">Inactivo</option>
+      </select>
+    </div>
+
+    <div class="acciones">
+      <a routerLink="/catalogo/carreras">Cancelar</a>
+      <button type="submit" [disabled]="form.invalid || guardando()">
+        {{ guardando() ? 'Guardando...' : 'Guardar carrera' }}
+      </button>
+    </div>
+  </form>
+</section>

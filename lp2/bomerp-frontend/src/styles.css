@@ -1,4 +1,7 @@
-/* You can add global styles to this file, and also import other style files */
+html, body { margin: 0; min-height: 100%; }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #203a54; background: #f3f6fa; }
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 3px solid #9ec5eb; outline-offset: 2px; }
 .error {
   color: var(--mat-sys-error, #b42318);
 }
@@ -68,3 +71,5 @@
   padding: 0.25rem 0.5rem;
   font-size: 0.9em;
 }
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:1000}.modal-contenido{position:relative;background:#fff;padding:1rem;border-radius:8px;max-width:90vw;max-height:90vh}.modal-cerrar{position:absolute;top:4px;right:8px;border:none;background:transparent;font-size:2rem;cursor:pointer}.modal-frame{width:80vw;height:75vh;border:none}

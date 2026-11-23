@@ -1,0 +1,21 @@
+name: bomerp-movil-dev
+services:
+  acceso-movil:
+    image: caddy:2
+    container_name: bomerp-acceso-movil
+    restart: unless-stopped
+    environment:
+      BOMERP_MOVIL_IP: ${BOMERP_MOVIL_IP:?Define BOMERP_MOVIL_IP con la IP de Wi-Fi}
+    ports:
+      - "${BOMERP_MOVIL_IP}:8443:8443"
+      - "${BOMERP_MOVIL_IP}:8888:8888"
+    volumes:
+      - ./movil/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../bomerp-frontend/dist/bomerp-frontend/browser:/srv:ro
+      - movil-certificados:/data
+      - movil-config:/config
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+volumes:
+  movil-certificados:
+  movil-config:

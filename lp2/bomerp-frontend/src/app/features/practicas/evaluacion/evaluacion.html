@@ -1,0 +1,48 @@
+<section class="evaluacion">
+  <header><h2>Evaluaciones de práctica</h2></header>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  @if (mensaje()) { <p class="ok">{{ mensaje() }}</p> }
+  <button type="button" class="primario" (click)="abrirNuevo()">+ Nueva evaluación</button>
+  @if (cargando()) { <p>Cargando…</p> } @else {
+    <table class="tabla">
+      <thead><tr><th>ID</th><th>Práctica</th><th>Nota</th><th>Condición</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+        @for (r of registros(); track r.id) {
+          <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.practicaId }}</td>
+            <td>{{ r.notaFinal }}</td>
+            <td>{{ r.condicion }}</td>
+            <td>{{ r.estado }}</td>
+            <td>@if (r.estado !== 'CERRADA') { <button type="button" class="link" (click)="cerrarEval(r)">Cerrar</button> }</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @if (modalAbierto()) {
+    <div class="modal">
+      <form class="dialogo" (ngSubmit)="guardar()">
+        <h3>Nueva evaluación</h3>
+        <label>Práctica ID <input type="number" [(ngModel)]="practicaId" required /></label>
+        <h4>Criterios</h4>
+        <div class="fila">
+          <input type="number" placeholder="Criterio ID" [(ngModel)]="nuevoDetalle.criterioId" />
+          <input type="number" placeholder="Peso %" [(ngModel)]="nuevoDetalle.peso" />
+          <input type="number" placeholder="Puntaje" [(ngModel)]="nuevoDetalle.puntajeObtenido" />
+          <input placeholder="Comentario" [(ngModel)]="nuevoDetalle.comentario" />
+          <button type="button" (click)="agregarDetalle()">Agregar</button>
+        </div>
+        <ul>
+          @for (d of detalles; track $index) {
+            <li>{{ d.criterioId }} - peso {{ d.peso }} - puntaje {{ d.puntajeObtenido }} <button type="button" (click)="quitarDetalle($index)">x</button></li>
+          }
+        </ul>
+        <div class="botones">
+          <button type="button" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="primario" [disabled]="guardando()">Guardar</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

@@ -1,0 +1,112 @@
+<section class="pagina">
+  <header class="cabecera-seccion">
+    <div>
+      <span class="subtitulo">PORTAL DOCENTE TUTOR</span>
+      <h2>Evaluación de Prácticas y Cierre</h2>
+      <p>Califica el desempeño según los criterios de la modalidad y emite el acta de culminación.</p>
+    </div>
+  </header>
+
+  @if (mensaje()) { <div class="alerta ok">{{ mensaje() }}</div> }
+  @if (error()) { <div class="alerta error">{{ error() }}</div> }
+
+  <section class="panel-selector">
+    <label for="selectPracticante"><strong>Seleccionar Practicante a Evaluar:</strong></label>
+    <select id="selectPracticante" (change)="onPracticanteChange($event)" class="select-grande">
+      <option value="">-- Elige un estudiante de tu lista --</option>
+      @for (p of practicantes(); track p.practicaId) {
+        <option [value]="p.practicaId" [selected]="seleccionado()?.practicaId === p.practicaId">
+          {{ p.codigoEstudiante }} — {{ p.estudianteNombre }} ({{ p.empresaNombre || 'Sin empresa' }})
+        </option>
+      }
+    </select>
+  </section>
+
+  @if (seleccionado()) {
+    <section class="ficha-estudiante">
+      <div class="ficha-datos">
+        <span class="etiqueta">PRACTICANTE SELECCIONADO</span>
+        <h3>{{ seleccionado().estudianteNombre }}</h3>
+        <p>{{ seleccionado().carreraNombre }} | Código: <strong>{{ seleccionado().codigoEstudiante }}</strong></p>
+        <p>Empresa: <strong>{{ seleccionado().empresaNombre || 'Por asignar' }}</strong> | Supervisor: {{ seleccionado().supervisor || '—' }}</p>
+      </div>
+
+      <div class="ficha-metricas">
+        <div class="metrica">
+          <small>Horas acumuladas</small>
+          <strong>{{ seleccionado().horasAcumuladas || 0 }} / {{ seleccionado().horasRequeridas || 0 }} hrs</strong>
+        </div>
+        <div class="metrica">
+          <small>Estado</small>
+          <span class="badge badge-{{ (seleccionado().estado || '').toLowerCase().replace('_', '-') }}">{{ seleccionado().estado }}</span>
+        </div>
+        <div class="metrica nota-global">
+          <small>Puntaje Total</small>
+          <strong>{{ puntajeTotal() }} / {{ puntajeMaximoTotal() }} pts</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-criterios">
+      <div class="criterios-cab">
+        <h3>Rúbrica de Evaluación Académica</h3>
+        <span>{{ criterios().length }} criterio(s) evaluable(s)</span>
+      </div>
+
+      @if (criterios().length === 0) {
+        <p class="vacio">No se encontraron criterios de evaluación asignados para esta modalidad.</p>
+      } @else {
+        <div class="lista-criterios">
+          @for (c of criterios(); track c.id) {
+            <article class="criterio-card">
+              <div class="criterio-header">
+                <div>
+                  <h4>{{ c.nombreCriterio }}</h4>
+                  <small>{{ c.descripcion || 'Evaluación de competencias y desempeño en el centro de prácticas' }}</small>
+                </div>
+                <div class="criterio-puntaje">
+                  <label [for]="'puntaje_' + c.id">Puntaje (máx. {{ c.puntajeMaximo || 20 }})</label>
+                  <input
+                    [id]="'puntaje_' + c.id"
+                    type="number"
+                    min="0"
+                    [max]="c.puntajeMaximo || 20"
+                    [(ngModel)]="puntajes[c.id]"
+                    placeholder="0"
+                    class="input-score"
+                  />
+                </div>
+              </div>
+              <div class="criterio-obs">
+                <textarea
+                  [(ngModel)]="comentarios[c.id]"
+                  rows="2"
+                  placeholder="Observaciones y retroalimentación docente sobre este criterio..."
+                  class="input-comentarios"
+                ></textarea>
+              </div>
+            </article>
+          }
+        </div>
+
+        <footer class="acciones-evaluacion">
+          <div class="resumen-final">
+            <span>Calificación Total:</span>
+            <strong>{{ puntajeTotal() }} puntos</strong>
+          </div>
+          <div class="botones">
+            <button type="button" class="btn btn-guardar" [disabled]="guardando()" (click)="guardar()">
+              {{ guardando() ? 'Guardando…' : '💾 Guardar Calificaciones' }}
+            </button>
+            <button type="button" class="btn btn-cerrar" [disabled]="cerrando() || seleccionado().estado === 'FINALIZADA'" (click)="cerrar()">
+              {{ cerrando() ? 'Procesando…' : '🏁 Cerrar Práctica y Emitir Acta' }}
+            </button>
+            <button type="button" class="btn btn-acta" (click)="descargarActaPdf()">
+              📑 Descargar Acta PDF
+            </button>
+          </div>
+        </footer>
+      }
+    </section>
+  }
+</section>
