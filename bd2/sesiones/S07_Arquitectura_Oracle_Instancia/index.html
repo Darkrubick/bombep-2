@@ -1,0 +1,4775 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Entorno integrado de desarrollo academico para construir modulos ERP con ADS, BD2 y LP2.">
+      
+      
+        <meta name="author" content="UPeU">
+      
+      
+      
+        <link rel="prev" href="../S06_Evaluacion_Unidad_1/">
+      
+      
+        <link rel="next" href="../S08_Usuarios_Roles_Privilegios/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>BOM ERP - S7 - Arquitectura Oracle e instancia</title>
+  
+
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s7-arquitectura-oracle-e-instancia" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="BOM ERP" class="md-header__button md-logo" aria-label="BOM ERP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BOM ERP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S7 - Arquitectura Oracle e instancia
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/262ciclo4/bomerp" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    262ciclo4/bomerp
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../proyecto-integrador/" class="md-tabs__link">
+          
+  
+  
+  Guía del Proyecto Integrador
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ads/" class="md-tabs__link">
+          
+  
+  
+  ADS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  BD2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../lp2/" class="md-tabs__link">
+          
+  
+  
+  LP2
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="BOM ERP" class="md-nav__button md-logo" aria-label="BOM ERP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BOM ERP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/262ciclo4/bomerp" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    262ciclo4/bomerp
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía del Proyecto Integrador
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guía del Proyecto Integrador
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alineamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brief técnico (plantilla)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Diseño técnico, motor transaccional y backend inicial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Diseño técnico, motor transaccional y backend inicial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto integrado U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/ads-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS Producto U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/bd2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2 Producto U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/lp2-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2 Demo U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/ads-matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/lp2-matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2 Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/bd2-matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2 Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Modelado UML, administración Oracle y SPA segura
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Modelado UML, administración Oracle y SPA segura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto integrado U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u2/ads-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS Producto U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u2/bd2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2 Producto U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u2/lp2-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2 Demo U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Diseño consolidado, operación Oracle y Full-Stack integrado
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Diseño consolidado, operación Oracle y Full-Stack integrado
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto integrado U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/ads-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS Producto U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/bd2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2 Producto U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/lp2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2 Producto U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/checklist-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/guia-sustentacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de sustentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexos - SPA en otros frameworks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexos - SPA en otros frameworks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/anexos/S07_Creacion_Arquitectura_SPA_Vue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S07 con Vue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/anexos/S07_Creacion_Arquitectura_SPA_React/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S07 con React
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/silabo_ads_2026_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/silabo_ads_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Arquitectura y Diseño Estructural
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Arquitectura y Diseño Estructural
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S01_Fundamentos_Arquitectura_Software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Fundamentos de arquitectura de software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S02_Modelo_C4_Vistas_Arquitectonicas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Modelo C4 y vistas arquitectónicas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S03_Diseno_Estructural_Principios_SOLID/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Diseño estructural y principios SOLID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S04_Arquitecturas_Modernas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Arquitecturas modernas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S05_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Diseño Dinámico, Modelado UML y Patrones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Diseño Dinámico, Modelado UML y Patrones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S06_Descubrimiento_Modelado_Dominio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Descubrimiento y modelado del dominio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S07_Diseno_Clases_Dominio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Diseño de clases del dominio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S08_Diseno_Clases_Avanzado_Transformacion_Objeto_Relacional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Diseño de clases avanzado y transformación objeto-relacional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S09_Diagramas_Dinamicos_UML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Diagramas dinámicos UML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S10_Patrones_Diseno_GoF_GRASP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Patrones de diseño GoF y GRASP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ads/sesiones/S11_Integracion_Sistemas_Empresariales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 - Integración y sistemas empresariales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BD2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_bd2_2026_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_bd2_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Programación y optimización (Oracle XE)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Programación y optimización (Oracle XE)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S01_PLSQL_Aplicado_Negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - PL/SQL aplicado al negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S02_Triggers_DML_Auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Triggers DML y auditoría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S03_Excepciones_Robustez/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Manejo de excepciones y robustez
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S04_Optimizacion_Consultas_SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Optimización de consultas SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S05_Indices_Optimizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Índices para optimización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S06_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Administración, almacenamiento, seguridad y optimización
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Administración, almacenamiento, seguridad y optimización
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Arquitectura Oracle e instancia
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Arquitectura Oracle e instancia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-presentacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Presentación de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-proposito-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Propósito de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-producto-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Producto de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Metodología
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-motivacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Motivación de la sesión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Motivación de la sesión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-caso-la-vista-que-existia-pero-no-para-todos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 Caso: la vista que existía, pero no para todos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ubicacion-en-el-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ubicación en el curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-explica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Explica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Explica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-arquitectura-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Arquitectura de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-arquitectura-de-una-instancia-oracle-sga-y-pga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Arquitectura de una instancia Oracle: SGA y PGA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-procesos-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Procesos background
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-variables-de-entorno-oracle_home-y-oracle_sid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Variables de entorno: ORACLE_HOME y ORACLE_SID
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-administracion-como-sysdba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Administración como SYSDBA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-como-lo-hace-la-industria-configuracion-persistida-y-el-alert-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Cómo lo hace la industria: configuración persistida y el alert log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aplica-actividad-practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aplica: actividad práctica guiada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Aplica: actividad práctica guiada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-verificar-el-punto-de-partida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Verificar el punto de partida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-consultar-la-memoria-sga-y-pga-de-la-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Consultar la memoria SGA y PGA de la instancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-identificar-los-procesos-background-activos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Identificar los procesos background activos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-consultar-variables-de-entorno-y-el-nombre-de-la-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Consultar variables de entorno y el nombre de la instancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-conectar-como-sysdba-y-comparar-privilegios-frente-a-bom_catalogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Conectar como SYSDBA y comparar privilegios frente a BOM_CATALOGO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-verificar-la-configuracion-persistida-y-el-alert-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Verificar la configuración persistida y el alert log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-documentar-la-arquitectura-de-la-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Documentar la arquitectura de la instancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-relacionar-con-ads-y-lp2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Relacionar con ADS y LP2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crea-actividad-autonoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crea: actividad autónoma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crea: actividad autónoma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Actividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-indicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Indicaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Indicaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-estructura-del-informe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 Estructura del informe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-criterios-minimos-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Criterios mínimos de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-preguntas-de-defensa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Preguntas de defensa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliografía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S08_Usuarios_Roles_Privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Gestión de usuarios, roles y privilegios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S09_Almacenamiento_Seguridad_Auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Administración del almacenamiento y seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S10_Optimizacion_Rendimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Optimización del rendimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LP2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/silabo_lp2_2026_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/silabo_lp2_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisiones de arquitectura
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisiones de arquitectura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-001-arquitectura-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001 - Arquitectura del backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-002-spring-modulith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002 - Spring Modulith
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-003-spring-boot-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003 - Versión exacta de Spring Boot 4.0.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-004-jwt-diferido/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-004 - JWT diferido a S10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-005-seguridad-jwt-propio-listo-para-reemplazo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-005 - Seguridad JWT propia, lista para reemplazo en U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Base backend REST modular de BomERP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Base backend REST modular de BomERP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S01_Arquitectura_Backend_REST_Profesional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Arquitectura backend REST profesional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S02_CRUD_REST_Completo_Producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - CRUD REST completo de Producto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S03_Objetos_Relacionados_Categoria_Producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Objetos relacionados Categoria-Producto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S04_Operacion_Cabecera_Detalle_Venta_DetalleVenta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Operación cabecera-detalle Venta-DetalleVenta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S05_Consultas_Empresariales_Reportes_CORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Consultas empresariales, reportes REST y CORS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S06_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. SPA modular segura para BomERP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. SPA modular segura para BomERP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S07_Creacion_Arquitectura_SPA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Creación y arquitectura de la SPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S08_CRUD_Tablas_Dependientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - CRUD de tablas dependientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S09_Formularios_Transaccionales_Cabecera_Detalle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Formularios transaccionales cabecera-detalle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S10_Seguridad_Backend_JWT_Roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Seguridad backend JWT y roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S10b_Seguridad_Backend_Keycloak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 (referencia) - Reemplazo de seguridad por Keycloak
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-presentacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Presentación de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-proposito-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Propósito de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-producto-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Producto de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Metodología
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-motivacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Motivación de la sesión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Motivación de la sesión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-caso-la-vista-que-existia-pero-no-para-todos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 Caso: la vista que existía, pero no para todos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ubicacion-en-el-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ubicación en el curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-explica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Explica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Explica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-arquitectura-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Arquitectura de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-arquitectura-de-una-instancia-oracle-sga-y-pga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Arquitectura de una instancia Oracle: SGA y PGA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-procesos-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Procesos background
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-variables-de-entorno-oracle_home-y-oracle_sid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Variables de entorno: ORACLE_HOME y ORACLE_SID
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-administracion-como-sysdba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Administración como SYSDBA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-como-lo-hace-la-industria-configuracion-persistida-y-el-alert-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Cómo lo hace la industria: configuración persistida y el alert log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aplica-actividad-practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aplica: actividad práctica guiada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Aplica: actividad práctica guiada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-verificar-el-punto-de-partida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Verificar el punto de partida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-consultar-la-memoria-sga-y-pga-de-la-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Consultar la memoria SGA y PGA de la instancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-identificar-los-procesos-background-activos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Identificar los procesos background activos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-consultar-variables-de-entorno-y-el-nombre-de-la-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Consultar variables de entorno y el nombre de la instancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-conectar-como-sysdba-y-comparar-privilegios-frente-a-bom_catalogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Conectar como SYSDBA y comparar privilegios frente a BOM_CATALOGO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-verificar-la-configuracion-persistida-y-el-alert-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Verificar la configuración persistida y el alert log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-documentar-la-arquitectura-de-la-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Documentar la arquitectura de la instancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-relacionar-con-ads-y-lp2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Relacionar con ADS y LP2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crea-actividad-autonoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crea: actividad autónoma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crea: actividad autónoma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Actividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-indicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Indicaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Indicaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-estructura-del-informe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 Estructura del informe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-criterios-minimos-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Criterios mínimos de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-preguntas-de-defensa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Preguntas de defensa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliografía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="s7-arquitectura-oracle-e-instancia">S7 - Arquitectura Oracle e Instancia<a class="headerlink" href="#s7-arquitectura-oracle-e-instancia" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion">1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 20 min.</p>
+<h3 id="11-presentacion-de-la-sesion">1.1 Presentación de la sesión<a class="headerlink" href="#11-presentacion-de-la-sesion" title="Permanent link">&para;</a></h3>
+<p>Hasta S6, cada sesión trabajó <strong>dentro</strong> de un esquema: procedimientos, triggers, excepciones, consultas, índices — siempre como <code>BOM_CATALOGO</code>, un usuario con privilegios acotados a sus propios objetos. Esta sesión cambia de nivel: en vez de programar dentro de la base de datos, se explora la instancia que la sostiene por fuera — la memoria que Oracle reserva al arrancar, los procesos que la mantienen viva, y la conexión privilegiada que un usuario de aplicación nunca debería tener. El porqué de necesitar esa distinción se desarrolla en 1.6, a partir del caso.</p>
+<h3 id="12-indice">1.2 Índice<a class="headerlink" href="#12-indice" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Arquitectura de una instancia Oracle: SGA y PGA.</li>
+<li>Procesos background.</li>
+<li>Variables de entorno: <code>ORACLE_HOME</code> y <code>ORACLE_SID</code>.</li>
+<li>Administración como SYSDBA.</li>
+</ol>
+<h3 id="13-proposito-de-aprendizaje">1.3 Propósito de aprendizaje<a class="headerlink" href="#13-proposito-de-aprendizaje" title="Permanent link">&para;</a></h3>
+<p>Al concluir la clase, estarás en condiciones de:</p>
+<ul>
+<li><strong>Explorar y documentar</strong> la arquitectura de una instancia Oracle real (memoria SGA/PGA, procesos background, variables de entorno), y <strong>administrarla con una conexión SYSDBA</strong>, distinguiéndola con evidencia de una conexión de aplicación de mínimo privilegio.</li>
+</ul>
+<h3 id="14-producto-de-sesion">1.4 Producto de sesión<a class="headerlink" href="#14-producto-de-sesion" title="Permanent link">&para;</a></h3>
+<p>Informe de arquitectura de la instancia <code>bomerp-oracle</code>: componentes de SGA y PGA medidos con vistas dinámicas, procesos background activos identificados, variables de entorno documentadas, y evidencia de una conexión SYSDBA distinguida de una conexión de aplicación (<code>BOM_CATALOGO</code>).</p>
+<h3 id="15-metodologia">1.5 Metodología<a class="headerlink" href="#15-metodologia" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 1. Metodología de la sesión</strong></p>
+<table>
+<thead>
+<tr>
+<th>Actividades a Realizar en el Periodo</th>
+<th>Orientaciones generales (Orientaciones Metodológicas)</th>
+<th>Material de estudio recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisión previa individual</td>
+<td>Repasar cómo se conecta hoy la aplicación (<code>BOMERP_APP</code>, mínimo privilegio) frente al usuario propietario del esquema (<code>BOM_CATALOGO</code>), ambos de S1. Trabajo individual, antes de clase.</td>
+<td>S1 (3.2-3.3).</td>
+</tr>
+<tr>
+<td>Clase presencial</td>
+<td>Exploración guiada de la memoria SGA/PGA, los procesos background activos, las variables de entorno de la instancia, y una primera conexión administrativa como SYSDBA. Trabajo individual en la propia laptop, siguiendo al docente paso a paso.</td>
+<td>Contenedor <code>bomerp-oracle</code> corriendo (S1).</td>
+</tr>
+<tr>
+<td>Evaluación formativa</td>
+<td>Verificación en clase del informe de arquitectura de instancia, con la conexión SYSDBA evidenciada frente al intento fallido de la misma consulta como <code>BOM_CATALOGO</code>. La evidencia se completa y sustenta de forma individual, fuera del aula, según los criterios mínimos de la sección 4.4.</td>
+<td>Indicaciones de entrega (4.3), rúbrica de evaluación (4.6).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
+<h4 id="161-caso-la-vista-que-existia-pero-no-para-todos">1.6.1 Caso: la vista que existía, pero no para todos<a class="headerlink" href="#161-caso-la-vista-que-existia-pero-no-para-todos" title="Permanent link">&para;</a></h4>
+<p>Un integrante del equipo quiere justificar ante el cliente cuánta memoria RAM necesita el servidor de producción, y para eso intenta consultar cuánta SGA usa la instancia real, conectado como <code>BOM_CATALOGO</code> — el mismo usuario que ya usó en S1-S6 para todo lo demás. Oracle responde <code>ORA-00942: table or view does not exist</code>. No es un error de tipeo: la vista <code>V$SGA</code> existe, y <code>BOM_CATALOGO</code> nunca tuvo, ni debía tener, permiso para verla — las vistas de rendimiento (<code>V$...</code>) exponen el estado interno de <em>toda</em> la instancia, no de un esquema en particular, y por eso exigen un nivel de privilegio distinto al de cualquier usuario de aplicación.</p>
+<p>Esta sesión no cambia ningún privilegio de <code>BOM_CATALOGO</code> — sería un error hacerlo, mínimo privilegio sigue siendo la regla (S1). Lo que cambia es que, por primera vez, alguien del equipo se conecta con un usuario administrativo real, separado del usuario de la aplicación, exactamente para responder preguntas que la aplicación no necesita responder.</p>
+<p><strong>Preguntas de análisis</strong></p>
+<p><strong>Activación de conocimientos previos</strong></p>
+<ol>
+<li>En S1, ¿qué diferencia había entre el usuario propietario del esquema (<code>BOM_CATALOGO</code>) y el usuario técnico de la aplicación (<code>BOMERP_APP</code>)? ¿Por qué ninguno de los dos es SYSDBA?</li>
+</ol>
+<p><strong>Comprensión de arquitectura de instancia</strong></p>
+<ol>
+<li>¿Por qué un desarrollador de aplicación normalmente nunca necesita saber cuánta memoria tiene la SGA de la instancia contra la que trabaja?</li>
+<li>¿Qué diferencia hay entre "la base de datos" (los archivos en disco) y "la instancia" (memoria y procesos)? ¿Puede existir una sin la otra, aunque sea por un momento?</li>
+</ol>
+<h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Unidad: U2 - Administración, almacenamiento, seguridad y optimización.</li>
+<li>Producto del curso: base de datos empresarial Oracle operativa, administrada, optimizada, auditada y resiliente.</li>
+<li>Producto de unidad: base de datos empresarial administrada, optimizada y asegurada.</li>
+<li>Avance del producto en esta sesión: arquitectura de la instancia explorada y documentada; primera conexión administrativa (SYSDBA) distinguida de las conexiones de aplicación.</li>
+</ul>
+<p>Roadmap del producto de la unidad:</p>
+<p><strong>Figura 1. Roadmap del producto de la unidad</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    S7["`**S7:** Arquitectura Oracle e instancia`"]
+    S8["`**S8:** Usuarios, roles y privilegios`"]
+    S9["`**S9:** Almacenamiento y seguridad`"]
+    S10["`**S10:** Optimización del rendimiento`"]
+    S11["`**S11:** Particionamiento y escalabilidad`"]
+    S12["`**S12:** Producto U2`"]
+
+    S7 --&gt; S8 --&gt; S9 --&gt; S10 --&gt; S11 --&gt; S12
+
+    classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
+    class S7 today;</code></pre>
+<p><strong>Sobre el ambiente de esta sesión.</strong> El sílabo declara Oracle Database 19c EE sobre Oracle Linux como ambiente de esta unidad — ese ambiente todavía no está aprovisionado en este repositorio. Esta guía explora la arquitectura de instancia sobre <code>bomerp-oracle</code> (Oracle Database Free, el mismo contenedor usado desde S1 — la edición gratuita vigente desde Oracle 23c, que reemplazó a Oracle XE): los conceptos (SGA, PGA, procesos background, <code>ORACLE_HOME</code>/<code>ORACLE_SID</code>, SYSDBA) y las consultas de esta sesión son los mismos en cualquier instancia Oracle — lo único que cambiaría al migrar al ambiente oficial de la unidad son los comandos de conexión al sistema operativo, no las vistas ni los conceptos.</p>
+<h2 id="2-explica">2. Explica<a class="headerlink" href="#2-explica" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 25 min.</p>
+<h3 id="21-arquitectura-de-la-sesion">2.1 Arquitectura de la sesión<a class="headerlink" href="#21-arquitectura-de-la-sesion" title="Permanent link">&para;</a></h3>
+<p><strong>Figura 2. Instancia y base de datos: memoria, procesos y archivos</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph INST["Instancia (memoria + procesos, se pierde al apagar)"]
+        subgraph SGA["SGA (memoria compartida)"]
+            SP[Shared Pool]
+            BC[Buffer Cache]
+            RLB[Redo Log Buffer]
+        end
+        PGA[("PGA&lt;br/&gt;memoria privada,&lt;br/&gt;una por proceso")]
+        PMON[PMON]
+        SMON[SMON]
+        DBWn[DBWn]
+        LGWR[LGWR]
+        CKPT[CKPT]
+    end
+    subgraph DB["Base de datos (archivos en disco, persiste)"]
+        DF[(Datafiles)]
+        RL[(Redo Log Files)]
+        CF[(Control Files)]
+    end
+
+    DBWn --&gt;|"escribe bloques modificados"| DF
+    LGWR --&gt;|"escribe el redo"| RL
+    CKPT --&gt;|"actualiza cabeceras"| DF
+    CKPT --&gt;|"actualiza"| CF</code></pre>
+<p>Lectura del diagrama: la <strong>instancia</strong> (SGA + procesos background) es efímera — se crea al arrancar Oracle y desaparece al apagarlo; la <strong>base de datos</strong> (datafiles, redo logs, control files) es persistente — sobrevive aunque la instancia se caiga. Cada apartado siguiente desarrolla uno de sus componentes, en el mismo orden del Índice (1.2).</p>
+<h3 id="22-arquitectura-de-una-instancia-oracle-sga-y-pga">2.2 Arquitectura de una instancia Oracle: SGA y PGA<a class="headerlink" href="#22-arquitectura-de-una-instancia-oracle-sga-y-pga" title="Permanent link">&para;</a></h3>
+<p>Una <strong>instancia</strong> Oracle es la combinación de un área de memoria compartida (la SGA) y el conjunto de procesos background que la administran; se crea al arrancar la base de datos y no sobrevive a un reinicio (Oracle Corporation, 2024a). La <strong>SGA</strong> (<em>System Global Area</em>) es memoria compartida entre todos los procesos de la instancia — server y background por igual —, con varios componentes: el <em>Shared Pool</em> (cachea sentencias SQL ya parseadas y metadatos del diccionario de datos), el <em>Buffer Cache</em> (bloques de datos leídos recientemente, para no volver a leer disco) y el <em>Redo Log Buffer</em> (cambios pendientes de escribirse al redo log).</p>
+<p>La <strong>PGA</strong> (<em>Program Global Area</em>), en cambio, es memoria privada — cada proceso servidor tiene la suya propia, y ningún otro proceso puede leerla. Guarda el estado de una sesión específica: variables de la sesión, áreas de trabajo para ordenar (<code>ORDER BY</code>) o agrupar (<code>GROUP BY</code>) resultados.</p>
+<p><strong>Error frecuente</strong>: confundir "instancia" con "base de datos" y usar los términos indistintamente. La instancia es memoria y procesos (se pierde al apagar); la base de datos son los archivos físicos en disco (persiste). Una instancia puede arrancar sin haber montado ninguna base de datos todavía (estado <code>NOMOUNT</code>) — prueba de que son dos cosas distintas, no sinónimos.</p>
+<h3 id="23-procesos-background">2.3 Procesos background<a class="headerlink" href="#23-procesos-background" title="Permanent link">&para;</a></h3>
+<p>Oracle no resuelve el mantenimiento de una instancia con un único programa monolítico: reparte responsabilidades específicas entre varios procesos del sistema operativo, cada uno con un trabajo acotado (Oracle Corporation, 2024a). Esa separación permite que, por ejemplo, escribir el redo log (<code>LGWR</code>) no espere a que termine de escribirse un bloque de datos (<code>DBWn</code>) — son procesos independientes, coordinados, no secuenciales.</p>
+<p><strong>Tabla 2. Procesos background principales</strong></p>
+<table>
+<thead>
+<tr>
+<th>Proceso</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PMON</code></td>
+<td>Limpia sesiones y procesos que terminaron de forma anormal, liberando los recursos que dejaron ocupados.</td>
+</tr>
+<tr>
+<td><code>SMON</code></td>
+<td>Recuperación de instancia al arrancar (aplica el redo pendiente) y limpieza de segmentos temporales.</td>
+</tr>
+<tr>
+<td><code>DBWn</code></td>
+<td>Escribe bloques modificados (<em>dirty buffers</em>) del Buffer Cache hacia los datafiles.</td>
+</tr>
+<tr>
+<td><code>LGWR</code></td>
+<td>Escribe el contenido del Redo Log Buffer hacia los archivos de redo log, antes de confirmar un <code>COMMIT</code>.</td>
+</tr>
+<tr>
+<td><code>CKPT</code></td>
+<td>Actualiza las cabeceras de los datafiles y el control file, marcando hasta dónde ya se escribió.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Error frecuente</strong>: asumir que un <code>COMMIT</code> espera a que <code>DBWn</code> escriba los bloques de datos en disco. No es así: <code>COMMIT</code> solo espera a <code>LGWR</code> (el redo ya está a salvo); <code>DBWn</code> escribe los bloques de datos después, de forma diferida — es exactamente lo que hace posible la recuperación de instancia (<code>SMON</code>) si el sistema se cae entre medio.</p>
+<h3 id="24-variables-de-entorno-oracle_home-y-oracle_sid">2.4 Variables de entorno: <code>ORACLE_HOME</code> y <code>ORACLE_SID</code><a class="headerlink" href="#24-variables-de-entorno-oracle_home-y-oracle_sid" title="Permanent link">&para;</a></h3>
+<p>Un mismo servidor puede tener varias instalaciones de Oracle (<code>ORACLE_HOME</code>, la ruta del software) y varias instancias corriendo al mismo tiempo (<code>ORACLE_SID</code>, el nombre que identifica a una en particular) — ambas variables de entorno del sistema operativo le dicen a herramientas como <code>sqlplus</code> con qué instalación y con qué instancia trabajar cuando hay más de una disponible (Oracle Corporation, 2024a).</p>
+<p><code>ORACLE_SID</code> no es cosmético: si apunta a la instancia equivocada, <code>sqlplus</code> se conecta sin ningún error — a una base de datos real, solo que no es la que la persona esperaba. Verificar qué instancia responde de verdad (2.5, <code>V$INSTANCE</code>) es la forma de confirmarlo, no asumir que el nombre de la variable es correcto porque nadie lo tocó a mano.</p>
+<h3 id="25-administracion-como-sysdba">2.5 Administración como SYSDBA<a class="headerlink" href="#25-administracion-como-sysdba" title="Permanent link">&para;</a></h3>
+<p><strong>SYSDBA</strong> no es un rol ni un privilegio de objeto — es un privilegio administrativo especial, separado por completo del sistema de privilegios normal, que habilita operaciones que ningún otro conjunto de privilegios permite: arrancar y apagar la instancia, crear la base de datos, y acceder a las vistas dinámicas de rendimiento (<code>V$...</code>) que exponen el estado interno de toda la instancia (Oracle Corporation, 2024b). Por eso puede autenticarse incluso cuando la base de datos todavía no está abierta — antes de que exista cualquier usuario "normal" para validar contra la base.</p>
+<p>Esto es, a propósito, la excepción al mínimo privilegio que el proyecto sigue desde S1: <code>BOMERP_APP</code> y <code>BOM_CATALOGO</code> nunca deben tener SYSDBA — es un privilegio de administración de la instancia, no de operación de la aplicación. El caso de 1.6.1 (<code>ORA-00942</code> sobre <code>V$SGA</code>) es exactamente esta separación funcionando como debe.</p>
+<p><strong>Error frecuente</strong>: conectar como SYSDBA para hacer trabajo cotidiano de aplicación (consultas de negocio, pruebas de la API) "porque es más simple y no falla por permisos". Eso invierte la razón de ser del mínimo privilegio: la conexión SYSDBA queda reservada para administración real de la instancia, nunca como atajo para evitar configurar el privilegio correcto.</p>
+<h3 id="26-como-lo-hace-la-industria-configuracion-persistida-y-el-alert-log">2.6 Cómo lo hace la industria: configuración persistida y el alert log<a class="headerlink" href="#26-como-lo-hace-la-industria-configuracion-persistida-y-el-alert-log" title="Permanent link">&para;</a></h3>
+<p>Todo lo explorado hasta aquí (2.2-2.5) alcanza para entender la arquitectura de una instancia — pero un DBA real, en producción, todavía depende de dos piezas que esta sesión no ha tocado.</p>
+<p><strong>La configuración de una instancia real no vive solo en memoria.</strong> Un <code>ALTER SYSTEM SET</code> cambia un parámetro de la instancia en caliente, pero por defecto ese cambio se pierde en el próximo reinicio — para que sobreviva, tiene que persistirse en el <strong>SPFILE</strong> (<em>server parameter file</em>, un archivo binario que Oracle lee al arrancar), no en el PFILE de texto plano que usaban las versiones antiguas (Oracle Corporation, 2024g). Por eso <code>ALTER SYSTEM SET</code> acepta <code>SCOPE=MEMORY</code> (solo en caliente, se pierde al reiniciar), <code>SCOPE=SPFILE</code> (se persiste, pero no aplica hasta el próximo arranque) o <code>SCOPE=BOTH</code> (las dos cosas a la vez) — un cambio hecho solo con <code>SCOPE=MEMORY</code> es exactamente el error que deja a alguien preguntándose, semanas después, por qué "el ajuste que hice ya no está" tras un reinicio de mantenimiento.</p>
+<p>Esa misma configuración persistida decide, además, <strong>cómo se reparte la memoria entre los componentes de la SGA</strong> (2.2): de forma manual (cada componente con su propio tamaño fijo, <code>shared_pool_size</code>, <code>db_cache_size</code>, etc.), con <strong>Automatic Shared Memory Management</strong> (ASMM, un solo <code>sga_target</code> que Oracle redistribuye solo entre los componentes) o con <strong>Automatic Memory Management</strong> (AMM, un <code>memory_target</code> único que ya reparte automáticamente entre SGA y PGA juntas) (Oracle Corporation, 2024g). Una instancia real casi nunca fija cada componente a mano — depende de cuál de las tres estrategias tenga activa, verificable con la misma vista que ya usaste en 3.2:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$PARAMETER</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'spfile'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sga_target'</span><span class="p">,</span><span class="w"> </span><span class="s1">'memory_target'</span><span class="p">,</span><span class="w"> </span><span class="s1">'pga_aggregate_target'</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>El alert log es lo primero que revisa un DBA real, antes que cualquier vista <code>V$</code>.</strong> Es un archivo de texto (<code>alert_&lt;SID&gt;.log</code>) que registra, en orden cronológico, cada evento relevante de la instancia: arranques, apagados, cambios de parámetros persistidos, errores <code>ORA-</code> graves, y los propios cambios de redo log que ya hace <code>LGWR</code> (2.3, Tabla 2) — el mismo proceso que ya conoces, ahora visible como texto real, no solo como fila de una tabla. Vive dentro del <strong>ADR</strong> (<em>Automatic Diagnostic Repository</em>), la carpeta donde Oracle organiza todos sus diagnósticos, cuya raíz es el parámetro <code>diagnostic_dest</code> (Oracle Corporation, 2024h):</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$DIAG_INFO</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Diag Trace'</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Más allá de esta sesión.</strong> Una sola instancia (lo que existe hoy en <code>bomerp-oracle</code>) es el caso más simple de Oracle en producción — a mayor escala, la industria usa <strong>RAC</strong> (<em>Real Application Clusters</em>, varias instancias compartiendo una misma base de datos, para alta disponibilidad y escalabilidad horizontal, Oracle Corporation, 2024h) y <strong>Data Guard</strong> (una base de datos réplica en espera, lista para tomar el lugar de la principal ante una caída). Ninguna de las dos es parte de esta unidad ni de este curso — se nombran para que quede claro que "una instancia" es el bloque fundamental sobre el que se construyen arquitecturas más grandes, no el límite superior de lo que Oracle puede hacer.</p>
+<h2 id="3-aplica-actividad-practica-guiada">3. Aplica: actividad práctica guiada<a class="headerlink" href="#3-aplica-actividad-practica-guiada" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 90 min.</p>
+<h3 id="31-verificar-el-punto-de-partida">3.1 Verificar el punto de partida<a class="headerlink" href="#31-verificar-el-punto-de-partida" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> confirmación de que <code>bomerp-oracle</code> sigue corriendo, punto de partida de toda la sesión.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>bomerp-oracle
+</code></pre></div>
+<p>Si el contenedor no aparece, levántalo como en S1 antes de continuar — el resto de esta sesión asume que la instancia ya está arriba.</p>
+<h3 id="32-consultar-la-memoria-sga-y-pga-de-la-instancia">3.2 Consultar la memoria SGA y PGA de la instancia<a class="headerlink" href="#32-consultar-la-memoria-sga-y-pga-de-la-instancia" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> el tamaño real de cada componente de la SGA y el uso actual de la PGA de la instancia.</p>
+<p>Conecta como SYSDBA, con la misma contraseña que ya usa <code>system</code> desde S1 (en la mayoría de imágenes Oracle en Docker, <code>ORACLE_PASSWORD</code> fija la misma contraseña para <code>sys</code>, <code>system</code> y el admin de la PDB):</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>bomerp-oracle<span class="w"> </span>sqlplus<span class="w"> </span>sys/123456@localhost:1521/FREEPDB1<span class="w"> </span>as<span class="w"> </span>sysdba
+</code></pre></div>
+<p>Si tu contenedor corre como el usuario del sistema operativo <code>oracle</code> (lo más común en imágenes Oracle oficiales), también puedes conectarte sin contraseña, por autenticación del sistema operativo:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>bomerp-oracle<span class="w"> </span>sqlplus<span class="w"> </span>/<span class="w"> </span>as<span class="w"> </span>sysdba
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$SGA</span><span class="p">;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NAME</span><span class="p">,</span><span class="w"> </span><span class="n">ROUND</span><span class="p">(</span><span class="n">BYTES</span><span class="o">/</span><span class="mi">1024</span><span class="o">/</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">MB</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$SGAINFO</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">BYTES</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NAME</span><span class="p">,</span><span class="w"> </span><span class="n">ROUND</span><span class="p">(</span><span class="n">VALUE</span><span class="o">/</span><span class="mi">1024</span><span class="o">/</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">MB</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$PGASTAT</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">NAME</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'total PGA allocated'</span><span class="p">,</span><span class="w"> </span><span class="s1">'total PGA used for auto workareas'</span><span class="p">,</span><span class="w"> </span><span class="s1">'maximum PGA allocated'</span><span class="p">);</span>
+</code></pre></div>
+<p><code>V$SGA</code> da el resumen de más alto nivel (Fixed Size, Variable Size, Database Buffers, Redo Buffers); <code>V$SGAINFO</code> desglosa la parte variable en sus componentes reales (Shared Pool, Buffer Cache, Large Pool, entre otros) — la tabla que respalda la explicación de 2.2.</p>
+<p><strong>Precisión importante</strong>: aunque te conectaste vía el servicio de <code>FREEPDB1</code> (una PDB, <em>pluggable database</em>), la SGA que acabas de consultar no es "de FREEPDB1" — es de la instancia completa (el CDB, <em>container database</em>), compartida por todas las PDB que administre esa instancia. <code>bomerp-oracle</code> hoy solo tiene una PDB, así que en la práctica es lo mismo; en una instancia con varias PDB, seguiría siendo una sola SGA para todas.</p>
+<p><strong>Error frecuente</strong>: ejecutar la misma consulta conectado como <code>BOM_CATALOGO</code> en vez de SYSDBA. El resultado es <code>ORA-00942: table or view does not exist</code> — exactamente el caso de 1.6.1, reproducido a propósito para confirmarlo de primera mano.</p>
+<h3 id="33-identificar-los-procesos-background-activos">3.3 Identificar los procesos background activos<a class="headerlink" href="#33-identificar-los-procesos-background-activos" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> la lista real de procesos background corriendo en la instancia, contrastada contra la Tabla 2.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NAME</span><span class="p">,</span><span class="w"> </span><span class="n">DESCRIPTION</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$BGPROCESS</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">PADDR</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'00'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">NAME</span><span class="p">;</span>
+</code></pre></div>
+<p><code>PADDR &lt;&gt; '00'</code> filtra solo los procesos efectivamente en ejecución — <code>V$BGPROCESS</code> sin ese filtro lista también procesos que Oracle <em>podría</em> usar según la configuración actual, pero que no están corriendo ahora (por ejemplo, <code>ARCn</code> si la base no está en modo <code>ARCHIVELOG</code>).</p>
+<h3 id="34-consultar-variables-de-entorno-y-el-nombre-de-la-instancia">3.4 Consultar variables de entorno y el nombre de la instancia<a class="headerlink" href="#34-consultar-variables-de-entorno-y-el-nombre-de-la-instancia" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> <code>ORACLE_HOME</code>, <code>ORACLE_SID</code> documentados, y confirmación de que el nombre de la instancia real coincide con lo esperado.</p>
+<p>Desde el sistema operativo del contenedor:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>bomerp-oracle<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'echo ORACLE_HOME=$ORACLE_HOME; echo ORACLE_SID=$ORACLE_SID'</span>
+</code></pre></div>
+<p>Desde SQL, el equivalente que sí se puede verificar sin salir de <code>sqlplus</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">INSTANCE_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">HOST_NAME</span><span class="p">,</span><span class="w"> </span><span class="k">VERSION</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="p">,</span><span class="w"> </span><span class="n">STARTUP_TIME</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$INSTANCE</span><span class="p">;</span>
+</code></pre></div>
+<p><code>INSTANCE_NAME</code> (SQL) y <code>ORACLE_SID</code> (sistema operativo) deben coincidir — son, en la práctica, el mismo nombre visto desde dos capas distintas. Si no coinciden, alguien conectó por una ruta distinta a la que la variable de entorno sugiere (2.4).</p>
+<h3 id="35-conectar-como-sysdba-y-comparar-privilegios-frente-a-bom_catalogo">3.5 Conectar como SYSDBA y comparar privilegios frente a <code>BOM_CATALOGO</code><a class="headerlink" href="#35-conectar-como-sysdba-y-comparar-privilegios-frente-a-bom_catalogo" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> evidencia lado a lado de qué puede ver una conexión SYSDBA que una conexión de aplicación no puede.</p>
+<p>Con la sesión SYSDBA todavía abierta (3.2), confirma quién tiene ese privilegio otorgado:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">USERNAME</span><span class="p">,</span><span class="w"> </span><span class="n">SYSDBA</span><span class="p">,</span><span class="w"> </span><span class="n">SYSOPER</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$PWFILE_USERS</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Error frecuente</strong>: si esta consulta no devuelve ninguna fila, no es que nadie tenga SYSDBA — significa que la instancia todavía no tiene un archivo de contraseñas (<code>orapwd</code>), el mecanismo que registra qué usuarios pueden autenticarse <code>AS SYSDBA</code> con contraseña (Oracle Corporation, 2024f). La mayoría de imágenes Oracle en Docker ya lo crean automáticamente para <code>sys</code>; si no aparece, es un dato real que vale la pena documentar en el hallazgo (4.3.1), no un error a ocultar.</p>
+<p>Confirma la identidad de la sesión actual:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="k">USER</span>
+</code></pre></div>
+<p><code>SHOW USER</code> muestra <code>SYS</code>, sin importar si te conectaste escribiendo <code>sqlplus / as sysdba</code> o <code>sqlplus system/123456 as sysdba</code> — conectar <code>AS SYSDBA</code> siempre aterriza en el esquema <code>SYS</code>, distinto de conectarse como <code>system</code> sin ese calificador.</p>
+<p>Ahora reproduce el caso de 1.6.1 a propósito, conectado como <code>BOM_CATALOGO</code> (S1):</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>bomerp-oracle<span class="w"> </span>sqlplus<span class="w"> </span>BOM_CATALOGO/123456@localhost:1521/FREEPDB1
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$SGA</span><span class="p">;</span>
+</code></pre></div>
+<p>El resultado esperado es <code>ORA-00942</code>, no una lista de valores — la misma consulta de 3.2, con un usuario sin el privilegio administrativo, falla por diseño.</p>
+<h3 id="36-verificar-la-configuracion-persistida-y-el-alert-log">3.6 Verificar la configuración persistida y el alert log<a class="headerlink" href="#36-verificar-la-configuracion-persistida-y-el-alert-log" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> confirmación de qué estrategia de memoria usa la instancia real, y evidencia real del alert log.</p>
+<p>Con la sesión SYSDBA todavía abierta (3.2), confirma qué estrategia de memoria (2.6) tiene activa la instancia:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$PARAMETER</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'spfile'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sga_target'</span><span class="p">,</span><span class="w"> </span><span class="s1">'memory_target'</span><span class="p">,</span><span class="w"> </span><span class="s1">'pga_aggregate_target'</span><span class="p">);</span>
+</code></pre></div>
+<p><code>spfile</code> con una ruta real confirma que la instancia arrancó con un server parameter file, no con un PFILE de texto. <code>sga_target</code>/<code>memory_target</code> en <code>0</code> significa que ninguna de las dos automatizaciones (ASMM, AMM) está activa — la instancia reparte la SGA de forma manual, componente por componente; si tu instancia muestra un valor distinto de <code>0</code> en cualquiera de los dos, esa es la estrategia que sí tiene activa (2.6).</p>
+<p>Ubica el alert log a través del ADR:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">V$DIAG_INFO</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Diag Trace'</span><span class="p">;</span>
+</code></pre></div>
+<p>Y revísalo directamente desde el sistema operativo del contenedor (no es una vista <code>V$</code>, es un archivo de texto real):</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>bomerp-oracle<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"tail -20 /opt/oracle/diag/rdbms/free/FREE/trace/alert_FREE.log"</span>
+</code></pre></div>
+<p>Busca en el resultado una línea con <code>Thread 1 advanced to log sequence</code> — es <code>LGWR</code> (2.3, Tabla 2) cambiando de redo log, exactamente el mismo proceso ya conocido, ahora visible como texto real en vez de una fila de <code>V$LOG</code>.</p>
+<p><strong>Error frecuente</strong>: buscar el alert log con una consulta SQL (<code>SELECT ... FROM alert_log</code> o similar). No existe como tabla ni como vista — es un archivo del sistema operativo dentro del ADR; se lee con herramientas de archivo (<code>tail</code>, <code>grep</code>, <code>cat</code>), nunca con <code>sqlplus</code>.</p>
+<h3 id="37-documentar-la-arquitectura-de-la-instancia">3.7 Documentar la arquitectura de la instancia<a class="headerlink" href="#37-documentar-la-arquitectura-de-la-instancia" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> el informe de arquitectura, consolidando 3.2-3.6 en un solo documento.</p>
+<p><strong>Tabla 3. Informe de arquitectura de la instancia <code>bomerp-oracle</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Evidencia (paso)</th>
+<th>Valor observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SGA total y por componente</td>
+<td>3.2</td>
+<td>(completar con los MB reales de tu instancia)</td>
+</tr>
+<tr>
+<td>PGA en uso</td>
+<td>3.2</td>
+<td>(completar con los MB reales de tu instancia)</td>
+</tr>
+<tr>
+<td>Procesos background activos</td>
+<td>3.3</td>
+<td>(completar con la lista real, comparada contra la Tabla 2)</td>
+</tr>
+<tr>
+<td><code>ORACLE_HOME</code> / <code>ORACLE_SID</code></td>
+<td>3.4</td>
+<td>(completar con los valores reales del contenedor)</td>
+</tr>
+<tr>
+<td>Usuarios con SYSDBA otorgado</td>
+<td>3.5</td>
+<td>(completar con la salida real de <code>V$PWFILE_USERS</code>)</td>
+</tr>
+<tr>
+<td>Acceso a <code>V$SGA</code> como <code>BOM_CATALOGO</code></td>
+<td>3.5</td>
+<td><code>ORA-00942</code> (esperado, confirma mínimo privilegio)</td>
+</tr>
+<tr>
+<td>Estrategia de memoria (<code>spfile</code>/<code>sga_target</code>/<code>memory_target</code>)</td>
+<td>3.6</td>
+<td>(completar con los valores reales de tu instancia)</td>
+</tr>
+<tr>
+<td>Hallazgo real en el alert log</td>
+<td>3.6</td>
+<td>(completar con una línea real encontrada, por ejemplo un cambio de redo log)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="38-relacionar-con-ads-y-lp2">3.8 Relacionar con ADS y LP2<a class="headerlink" href="#38-relacionar-con-ads-y-lp2" title="Permanent link">&para;</a></h3>
+<p>Sesión equivalente en los otros dos cursos, misma semana: ADS S7 construye el diagrama de clases completo del dominio (atributos, operaciones, relaciones, multiplicidades, agregación, composición, herencia y restricciones) — sin relación directa con la arquitectura de instancia de hoy, ambos cursos avanzan temas independientes de su propia Unidad II. LP2 S7 construye el proyecto frontend (Angular) y sigue conectándose a Oracle exactamente igual que desde S1 (<code>jdbc:oracle:thin:@localhost:1521/FREEPDB1</code>, usuario <code>BOMERP_APP</code>) — nada de lo explorado hoy cambia esa conexión: <code>BOMERP_APP</code> sigue sin SYSDBA, y así debe quedarse.</p>
+<h2 id="4-crea-actividad-autonoma">4. Crea: actividad autónoma<a class="headerlink" href="#4-crea-actividad-autonoma" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 2h fuera del aula.</p>
+<h3 id="41-actividad">4.1 Actividad<a class="headerlink" href="#41-actividad" title="Permanent link">&para;</a></h3>
+<p>Exploración autónoma de la arquitectura de instancia del proyecto propio del equipo, documentada en evidencia individual.</p>
+<p>Completa y evidencia estas tareas:</p>
+<ol>
+<li>Consultar la SGA y la PGA de tu propia instancia Oracle.</li>
+<li>Identificar los procesos background activos, contrastados contra sus responsabilidades.</li>
+<li>Documentar <code>ORACLE_HOME</code> y <code>ORACLE_SID</code> (o su equivalente en tu ambiente), verificados contra <code>V$INSTANCE</code>.</li>
+<li>Conectar como SYSDBA y reproducir, con un usuario de aplicación propio, el caso de acceso restringido a una vista <code>V$</code> (1.6.1, 3.5).</li>
+<li>Verificar qué estrategia de memoria usa tu instancia (<code>spfile</code>/<code>sga_target</code>/<code>memory_target</code>) y ubicar tu propio alert log (2.6, 3.6).</li>
+<li>Documentar un hallazgo real — el alert log del paso anterior suele ser la fuente más rica para encontrar uno.</li>
+</ol>
+<h3 id="42-proposito">4.2 Propósito<a class="headerlink" href="#42-proposito" title="Permanent link">&para;</a></h3>
+<p>Que cada estudiante demuestre, de forma individual y fuera del aula, que puede explorar la arquitectura de una instancia Oracle real y distinguir una conexión administrativa de una conexión de aplicación, sin el acompañamiento del docente.</p>
+<p>Cada estudiante documenta la arquitectura de instancia de su propio proyecto.</p>
+<h3 id="43-indicaciones">4.3 Indicaciones<a class="headerlink" href="#43-indicaciones" title="Permanent link">&para;</a></h3>
+<p>Entrega un PDF con el siguiente nombre:</p>
+<div class="highlight"><pre><span></span><code>S07_BD2_Equipo##_ApellidoNombre.pdf
+</code></pre></div>
+<p>Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla — es lo que permite verificar que la evidencia es tuya y que corresponde al momento real de tu trabajo.</p>
+<h4 id="431-estructura-del-informe">4.3.1 Estructura del informe<a class="headerlink" href="#431-estructura-del-informe" title="Permanent link">&para;</a></h4>
+<p><strong>Datos del estudiante</strong></p>
+<ul>
+<li>Nombre:</li>
+<li>Equipo:</li>
+<li>Sesión: S07 - Arquitectura Oracle e Instancia</li>
+<li>Rol o aporte realizado:</li>
+<li>Link de GitHub:</li>
+</ul>
+<p><strong>Evidencia técnica</strong></p>
+<p>Incluye capturas o salidas con una breve explicación debajo de cada una, organizadas en los mismos 4 bloques de la rúbrica (4.6):</p>
+<ol>
+<li><em>SGA y PGA</em><ul>
+<li>Consulta y resultado de <code>V$SGA</code>/<code>V$SGAINFO</code> y <code>V$PGASTAT</code> sobre tu propia instancia, y la estrategia de memoria activa (<code>spfile</code>/<code>sga_target</code>/<code>memory_target</code>).</li>
+</ul>
+</li>
+<li><em>Procesos background</em><ul>
+<li>Lista de procesos activos (<code>V$BGPROCESS</code>), contrastada contra sus responsabilidades.</li>
+</ul>
+</li>
+<li><em>Variables de entorno</em><ul>
+<li><code>ORACLE_HOME</code>/<code>ORACLE_SID</code> (o equivalente), verificados contra <code>V$INSTANCE</code>.</li>
+</ul>
+</li>
+<li><em>SYSDBA vs. usuario de aplicación</em><ul>
+<li><code>V$PWFILE_USERS</code>, y el caso reproducido de acceso restringido a una vista <code>V$</code> con tu propio usuario de aplicación.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Error o hallazgo</strong></p>
+<p>Describe un hallazgo real: una variable de entorno que no coincidía con lo esperado, un proceso background que no imaginabas que existía, un intento fallido de acceder a una vista <code>V$</code> que te ayudó a entender el privilegio SYSDBA, o una línea real de tu alert log (3.6) que no esperabas encontrar.</p>
+<p><strong>Reflexión técnica breve</strong></p>
+<p>Responde en 5 a 8 líneas:</p>
+<div class="highlight"><pre><span></span><code>¿Por qué SYSDBA rompe, a propósito, el principio de mínimo privilegio
+que el proyecto sigue desde S1 — y por qué esa excepción está bien?
+</code></pre></div>
+<p><strong>Anexo: Feedback de la sesión</strong></p>
+<p>Pega esta página como la última hoja del PDF, con tus respuestas.</p>
+<ol>
+<li>¿Cuál es el aprendizaje más importante que te llevas de la clase de hoy?</li>
+<li>¿Qué punto de la clase te resultó más confuso o te dejó con dudas?</li>
+<li>¿Tienes alguna pregunta que te gustaría que sea respondida la siguiente clase?</li>
+<li>Sobre tu nivel de comprensión de la clase de hoy, marca una opción:<ul>
+<li>¡Entendido! - Lo domino y podría explicarlo.</li>
+<li>Más o menos. - Entendí la idea general, pero tengo dudas.</li>
+<li>Necesito ayuda. - Me siento perdido/a con este tema.</li>
+</ul>
+</li>
+<li>¿Cómo puedo ayudarte a comprender mejor el tema?</li>
+<li>Pensando en tu participación y esfuerzo en la clase de hoy, ¿cómo te autoevaluarías? Marca una opción:<ul>
+<li>Muy Comprometido/a: Me esforcé al máximo.</li>
+<li>Comprometido/a: Sé que podría haberme esforzado un poco más.</li>
+<li>Poco Comprometido/a: Hoy no di mi mejor esfuerzo.</li>
+</ul>
+</li>
+<li>Mi satisfacción con la clase fue... (califica del 1 al 10, donde 1 es insatisfecho y 10 es muy satisfecho).</li>
+</ol>
+<h3 id="44-criterios-minimos-de-aceptacion">4.4 Criterios mínimos de aceptación<a class="headerlink" href="#44-criterios-minimos-de-aceptacion" title="Permanent link">&para;</a></h3>
+<p>La evidencia individual se considera completa si:</p>
+<ul>
+<li>El archivo respeta el nombre solicitado.</li>
+<li>Consulta y documenta SGA y PGA reales de su propia instancia, incluida la estrategia de memoria activa.</li>
+<li>Identifica los procesos background activos, contrastados contra sus responsabilidades.</li>
+<li>Documenta <code>ORACLE_HOME</code>/<code>ORACLE_SID</code> (o equivalente), verificados contra <code>V$INSTANCE</code>.</li>
+<li>Evidencia una conexión SYSDBA distinta de una conexión de aplicación, con el caso de acceso restringido reproducido.</li>
+<li>Cada captura de la evidencia técnica muestra el reloj del sistema y el usuario/perfil visible, sin recortar.</li>
+<li>Las fechas y horas de las capturas son coherentes con el historial de commits de su repositorio en GitHub.</li>
+<li>Incluye un error o hallazgo técnico diagnosticado.</li>
+<li>Incluye la reflexión técnica breve solicitada.</li>
+<li>Incluye el Anexo de feedback de la sesión respondido, como última página del PDF.</li>
+</ul>
+<h3 id="45-preguntas-de-defensa">4.5 Preguntas de defensa<a class="headerlink" href="#45-preguntas-de-defensa" title="Permanent link">&para;</a></h3>
+<ol>
+<li>¿Por qué <code>ORA-00942</code> al consultar <code>V$SGA</code> como <code>BOM_CATALOGO</code> no es un error de la vista, sino del privilegio de quien consulta?</li>
+<li>¿Qué diferencia hay entre la instancia y la base de datos? ¿Cuál de las dos persiste si Oracle se cae de golpe?</li>
+<li>¿Por qué <code>LGWR</code> no espera a <code>DBWn</code> para que un <code>COMMIT</code> se confirme?</li>
+<li>¿Por qué <code>BOMERP_APP</code> (LP2) nunca debería tener el privilegio SYSDBA?</li>
+<li>En tu propio proyecto (4.1), ¿qué proceso background te sorprendió encontrar activo, y qué responsabilidad cumple?</li>
+<li>Un compañero cambia un parámetro con <code>ALTER SYSTEM SET ... SCOPE=MEMORY</code> y, tras reiniciar la instancia para aplicar otro cambio, el primero "desaparece". ¿Qué pasó, y qué <code>SCOPE</code> debió usar?</li>
+</ol>
+<h3 id="46-rubrica-de-evaluacion">4.6 Rúbrica de evaluación<a class="headerlink" href="#46-rubrica-de-evaluacion" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 4. Rúbrica de evaluación</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Peso (%)</th>
+<th>A (20 pts)</th>
+<th>B (15 pts)</th>
+<th>C (10 pts)</th>
+<th>D (5 pts)</th>
+<th style="text-align: right;">Nivel obtenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. SGA y PGA*</td>
+<td style="text-align: right;">25</td>
+<td>Consulta y documenta SGA/PGA reales, con los componentes principales identificados correctamente y la estrategia de memoria (manual/ASMM/AMM) reconocida.</td>
+<td>SGA/PGA consultadas, con algún componente o la estrategia de memoria sin identificar.</td>
+<td>Consulta parcial o sin distinguir SGA de PGA.</td>
+<td>No consulta SGA ni PGA.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>2. Procesos background*</td>
+<td style="text-align: right;">25</td>
+<td>Identifica los procesos activos y explica correctamente la responsabilidad de cada uno.</td>
+<td>Procesos identificados, con alguna responsabilidad incompleta.</td>
+<td>Lista de procesos sin explicación real.</td>
+<td>No identifica procesos background.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>3. Variables de entorno*</td>
+<td style="text-align: right;">25</td>
+<td><code>ORACLE_HOME</code>/<code>ORACLE_SID</code> documentados y verificados contra <code>V$INSTANCE</code>, con coincidencia confirmada.</td>
+<td>Variables documentadas, sin verificación cruzada contra <code>V$INSTANCE</code>.</td>
+<td>Variables mencionadas sin evidencia real.</td>
+<td>No documenta variables de entorno.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>4. SYSDBA vs. aplicación*</td>
+<td style="text-align: right;">25</td>
+<td>Conexión SYSDBA evidenciada, con el caso de acceso restringido reproducido y explicado correctamente.</td>
+<td>Conexión SYSDBA evidenciada, con el caso reproducido de forma parcial.</td>
+<td>Menciona SYSDBA sin reproducir el caso de acceso restringido.</td>
+<td>No evidencia ninguna conexión SYSDBA.</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>* Agregado manual.</p>
+<p>Nota final = suma de (<code>Peso</code> / 100 × <code>Puntos del nivel obtenido</code>) = ____ / 20.</p>
+<p>Para usar la rúbrica con IA, solicita:</p>
+<div class="highlight"><pre><span></span><code>Evalúa el PDF usando la rúbrica de la sesión.
+Para cada criterio selecciona el nivel obtenido usando la escala A=20, B=15, C=10, D=5 puntos.
+Justifica brevemente cada nivel asignado.
+Verifica que cada captura muestre reloj del sistema y usuario/perfil visible, y que las fechas sean coherentes con el historial de commits de GitHub. Si falta esta evidencia o hay inconsistencias, indícalo explícitamente antes de calificar.
+Calcula la nota final con la fórmula: suma de (Peso/100 × Puntos del nivel obtenido), directamente sobre 20.
+Indica 2 fortalezas y 2 recomendaciones.
+</code></pre></div>
+<h2 id="5-cierre">5. Cierre<a class="headerlink" href="#5-cierre" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 5 min.</p>
+<p><strong>Resumen breve:</strong> hoy el proyecto pasó de programar dentro de un esquema a explorar la instancia que lo sostiene: memoria SGA y PGA medidas con vistas dinámicas, procesos background identificados, variables de entorno documentadas, y una conexión SYSDBA evidenciada frente al mismo intento, fallido por diseño, desde un usuario de aplicación.</p>
+<p><strong>Dinámica participativa:</strong> en una ronda rápida, cada estudiante comparte en una frase qué proceso background le pareció más importante de los que vio activos hoy, y por qué.</p>
+<p><strong>Metacognición:</strong> cada estudiante responde el Anexo de feedback de la sesión, incluido en su evidencia individual (ver 4.3.1). El docente analiza esas respuestas con IA para identificar temas recurrentes o dudas comunes del equipo, y con esos indicadores construye el cierre real de la sesión — que se entrega al inicio de S8, no al final de esta clase.</p>
+<p><strong>Proyección:</strong> S8 retoma exactamente la distinción de hoy (SYSDBA frente a usuario de aplicación) para formalizarla en usuarios, roles y privilegios propios del proyecto — el principio de mínimo privilegio que hoy solo se observó (<code>BOM_CATALOGO</code>/<code>BOMERP_APP</code>, S1) se diseña desde cero en S8 para un caso empresarial completo.</p>
+<h2 id="bibliografia">Bibliografía<a class="headerlink" href="#bibliografia" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Oracle Corporation. (2024a). <em>Process Architecture</em>. Database Concepts. https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/process-architecture.html</li>
+<li>Oracle Corporation. (2024b). <em>Getting Started with Database Administration</em>. Database Administrator's Guide. https://docs.oracle.com/en/database/oracle/oracle-database/23/admin/getting-started-with-database-administration.html</li>
+<li>Oracle Corporation. (2024c). <em>V$SGA</em>. Database Reference. https://docs.oracle.com/en/database/oracle/oracle-database/23/refrn/V-SGA.html</li>
+<li>Oracle Corporation. (2024d). <em>V$BGPROCESS</em>. Database Reference. https://docs.oracle.com/en/database/oracle/oracle-database/23/refrn/V-BGPROCESS.html</li>
+<li>Oracle Corporation. (2024e). <em>V$INSTANCE</em>. Database Reference. https://docs.oracle.com/en/database/oracle/oracle-database/23/refrn/V-INSTANCE.html</li>
+<li>Oracle Corporation. (2024f). <em>V$PWFILE_USERS</em>. Database Reference. https://docs.oracle.com/en/database/oracle/oracle-database/23/refrn/V-PWFILE_USERS.html</li>
+<li>Oracle Corporation. (2024g). <em>Managing Memory</em>. Database Administrator's Guide. https://docs.oracle.com/en/database/oracle/oracle-database/23/admin/managing-memory.html</li>
+<li>Oracle Corporation. (2024h). <em>Diagnosing and Resolving Problems</em>. Database Administrator's Guide. https://docs.oracle.com/en/database/oracle/oracle-database/23/admin/diagnosing-and-resolving-problems.html</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Angel Sullon @asullom - UPeU 2026
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.top", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

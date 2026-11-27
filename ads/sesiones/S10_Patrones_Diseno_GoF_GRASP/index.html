@@ -1,0 +1,5658 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Entorno integrado de desarrollo academico para construir modulos ERP con ADS, BD2 y LP2.">
+      
+      
+        <meta name="author" content="UPeU">
+      
+      
+      
+        <link rel="prev" href="../S09_Diagramas_Dinamicos_UML/">
+      
+      
+        <link rel="next" href="../S11_Integracion_Sistemas_Empresariales/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>BOM ERP - S10 - Patrones de diseño GoF y GRASP</title>
+  
+
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s10-patrones-de-diseno-gof-y-grasp" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="BOM ERP" class="md-header__button md-logo" aria-label="BOM ERP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BOM ERP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S10 - Patrones de diseño GoF y GRASP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/262ciclo4/bomerp" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    262ciclo4/bomerp
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../proyecto-integrador/" class="md-tabs__link">
+          
+  
+  
+  Guía del Proyecto Integrador
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  ADS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../bd2/" class="md-tabs__link">
+          
+  
+  
+  BD2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../lp2/" class="md-tabs__link">
+          
+  
+  
+  LP2
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="BOM ERP" class="md-nav__button md-logo" aria-label="BOM ERP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BOM ERP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/262ciclo4/bomerp" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    262ciclo4/bomerp
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía del Proyecto Integrador
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guía del Proyecto Integrador
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alineamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brief técnico (plantilla)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Diseño técnico, motor transaccional y backend inicial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Diseño técnico, motor transaccional y backend inicial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto integrado U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/ads-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS Producto U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/bd2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2 Producto U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/lp2-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2 Demo U1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/ads-matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/lp2-matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2 Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u1/bd2-matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2 Matriz de competencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Modelado UML, administración Oracle y SPA segura
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Modelado UML, administración Oracle y SPA segura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto integrado U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u2/ads-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS Producto U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u2/bd2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2 Producto U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u2/lp2-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2 Demo U2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Diseño consolidado, operación Oracle y Full-Stack integrado
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Diseño consolidado, operación Oracle y Full-Stack integrado
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto integrado U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/ads-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS Producto U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/bd2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2 Producto U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/lp2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2 Producto U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/checklist-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/u3/guia-sustentacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de sustentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexos - SPA en otros frameworks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexos - SPA en otros frameworks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/anexos/S07_Creacion_Arquitectura_SPA_Vue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S07 con Vue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proyecto-integrador/anexos/S07_Creacion_Arquitectura_SPA_React/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S07 con React
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_ads_2026_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_ads_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Arquitectura y Diseño Estructural
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Arquitectura y Diseño Estructural
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S01_Fundamentos_Arquitectura_Software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Fundamentos de arquitectura de software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S02_Modelo_C4_Vistas_Arquitectonicas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Modelo C4 y vistas arquitectónicas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S03_Diseno_Estructural_Principios_SOLID/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Diseño estructural y principios SOLID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S04_Arquitecturas_Modernas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Arquitecturas modernas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S05_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Diseño Dinámico, Modelado UML y Patrones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Diseño Dinámico, Modelado UML y Patrones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S06_Descubrimiento_Modelado_Dominio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Descubrimiento y modelado del dominio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S07_Diseno_Clases_Dominio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Diseño de clases del dominio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S08_Diseno_Clases_Avanzado_Transformacion_Objeto_Relacional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Diseño de clases avanzado y transformación objeto-relacional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S09_Diagramas_Dinamicos_UML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Diagramas dinámicos UML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Patrones de diseño GoF y GRASP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Patrones de diseño GoF y GRASP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-presentacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Presentación de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-proposito-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Propósito de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-producto-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Producto de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Metodología
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-motivacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Motivación de la sesión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Motivación de la sesión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-caso-el-antipatron-que-martin-fowler-le-puso-nombre-y-que-ventas-tiene-hoy-mismo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 Caso: el antipatrón que Martin Fowler le puso nombre, y que ventas tiene hoy mismo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ubicacion-en-el-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ubicación en el curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-explica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Explica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Explica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-arquitectura-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Arquitectura de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-patrones-creacionales-gof-factory-method-builder-y-singleton" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Patrones creacionales GoF: Factory Method, Builder y Singleton
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-patrones-estructurales-gof-facade-proxy-adapter-y-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Patrones estructurales GoF: Facade, Proxy, Adapter y Bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-patrones-de-comportamiento-gof-strategy-state-chain-of-responsibility-y-observer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Patrones de comportamiento GoF: Strategy, State, Chain of Responsibility y Observer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-grasp-asignacion-de-responsabilidades-information-expert-creator-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 GRASP — asignación de responsabilidades: Information Expert, Creator, Controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-grasp-acoplamiento-y-cohesion-low-coupling-high-cohesion-polymorphism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 GRASP — acoplamiento y cohesión: Low Coupling, High Cohesion, Polymorphism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-grasp-patrones-de-proteccion-pure-fabrication-indirection-protected-variations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 GRASP — patrones de protección: Pure Fabrication, Indirection, Protected Variations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-dependency-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Dependency Injection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aplica-actividad-practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aplica: actividad práctica guiada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Aplica: actividad práctica guiada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-resolver-el-hueco-de-creator-con-un-factory-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Resolver el hueco de Creator con un Factory Method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-reconocer-proxy-singleton-abstract-factory-y-adapter-en-el-codigo-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Reconocer Proxy, Singleton, Abstract Factory y Adapter en el código real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-decidir-si-venta-necesita-el-patron-state-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Decidir si Venta necesita el patrón State completo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-disenar-la-cadena-de-autorizacion-de-ventas-chain-of-responsibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Diseñar la cadena de autorización de ventas (Chain of Responsibility)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-diagnosticar-y-refactorizar-con-information-expert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Diagnosticar y refactorizar con Information Expert
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-disenar-el-polimorfismo-de-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Diseñar el polimorfismo de Cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-catalogar-acoplamientocohesion-y-verificar-los-patrones-de-proteccion-y-dependency-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Catalogar acoplamiento/cohesión y verificar los patrones de protección y Dependency Injection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crea-actividad-autonoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crea: actividad autónoma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crea: actividad autónoma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Actividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-indicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Indicaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Indicaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-estructura-del-informe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 Estructura del informe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-criterios-minimos-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Criterios mínimos de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-preguntas-de-defensa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Preguntas de defensa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliografía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S11_Integracion_Sistemas_Empresariales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 - Integración y sistemas empresariales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BD2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BD2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/silabo_bd2_2026_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/silabo_bd2_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Programación y optimización (Oracle XE)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Programación y optimización (Oracle XE)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S01_PLSQL_Aplicado_Negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - PL/SQL aplicado al negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S02_Triggers_DML_Auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Triggers DML y auditoría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S03_Excepciones_Robustez/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Manejo de excepciones y robustez
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S04_Optimizacion_Consultas_SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Optimización de consultas SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S05_Indices_Optimizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Índices para optimización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S06_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Administración, almacenamiento, seguridad y optimización
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Administración, almacenamiento, seguridad y optimización
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S07_Arquitectura_Oracle_Instancia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Arquitectura Oracle e instancia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S08_Usuarios_Roles_Privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Gestión de usuarios, roles y privilegios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S09_Almacenamiento_Seguridad_Auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Administración del almacenamiento y seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../bd2/sesiones/S10_Optimizacion_Rendimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Optimización del rendimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LP2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LP2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/silabo_lp2_2026_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/silabo_lp2_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisiones de arquitectura
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisiones de arquitectura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-001-arquitectura-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001 - Arquitectura del backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-002-spring-modulith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002 - Spring Modulith
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-003-spring-boot-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003 - Versión exacta de Spring Boot 4.0.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-004-jwt-diferido/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-004 - JWT diferido a S10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/adr/ADR-005-seguridad-jwt-propio-listo-para-reemplazo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-005 - Seguridad JWT propia, lista para reemplazo en U3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Base backend REST modular de BomERP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Base backend REST modular de BomERP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S01_Arquitectura_Backend_REST_Profesional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Arquitectura backend REST profesional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S02_CRUD_REST_Completo_Producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - CRUD REST completo de Producto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S03_Objetos_Relacionados_Categoria_Producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Objetos relacionados Categoria-Producto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S04_Operacion_Cabecera_Detalle_Venta_DetalleVenta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Operación cabecera-detalle Venta-DetalleVenta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S05_Consultas_Empresariales_Reportes_CORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Consultas empresariales, reportes REST y CORS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S06_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. SPA modular segura para BomERP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. SPA modular segura para BomERP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S07_Creacion_Arquitectura_SPA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Creación y arquitectura de la SPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S08_CRUD_Tablas_Dependientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - CRUD de tablas dependientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S09_Formularios_Transaccionales_Cabecera_Detalle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Formularios transaccionales cabecera-detalle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S10_Seguridad_Backend_JWT_Roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Seguridad backend JWT y roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lp2/sesiones/S10b_Seguridad_Backend_Keycloak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 (referencia) - Reemplazo de seguridad por Keycloak
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-presentacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Presentación de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-proposito-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Propósito de aprendizaje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-producto-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Producto de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-metodologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Metodología
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-motivacion-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Motivación de la sesión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Motivación de la sesión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-caso-el-antipatron-que-martin-fowler-le-puso-nombre-y-que-ventas-tiene-hoy-mismo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 Caso: el antipatrón que Martin Fowler le puso nombre, y que ventas tiene hoy mismo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ubicacion-en-el-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ubicación en el curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-explica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Explica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Explica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-arquitectura-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Arquitectura de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-patrones-creacionales-gof-factory-method-builder-y-singleton" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Patrones creacionales GoF: Factory Method, Builder y Singleton
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-patrones-estructurales-gof-facade-proxy-adapter-y-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Patrones estructurales GoF: Facade, Proxy, Adapter y Bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-patrones-de-comportamiento-gof-strategy-state-chain-of-responsibility-y-observer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Patrones de comportamiento GoF: Strategy, State, Chain of Responsibility y Observer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-grasp-asignacion-de-responsabilidades-information-expert-creator-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 GRASP — asignación de responsabilidades: Information Expert, Creator, Controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-grasp-acoplamiento-y-cohesion-low-coupling-high-cohesion-polymorphism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 GRASP — acoplamiento y cohesión: Low Coupling, High Cohesion, Polymorphism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-grasp-patrones-de-proteccion-pure-fabrication-indirection-protected-variations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 GRASP — patrones de protección: Pure Fabrication, Indirection, Protected Variations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-dependency-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Dependency Injection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-aplica-actividad-practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Aplica: actividad práctica guiada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Aplica: actividad práctica guiada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-resolver-el-hueco-de-creator-con-un-factory-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Resolver el hueco de Creator con un Factory Method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-reconocer-proxy-singleton-abstract-factory-y-adapter-en-el-codigo-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Reconocer Proxy, Singleton, Abstract Factory y Adapter en el código real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-decidir-si-venta-necesita-el-patron-state-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Decidir si Venta necesita el patrón State completo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-disenar-la-cadena-de-autorizacion-de-ventas-chain-of-responsibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Diseñar la cadena de autorización de ventas (Chain of Responsibility)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-diagnosticar-y-refactorizar-con-information-expert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Diagnosticar y refactorizar con Information Expert
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-disenar-el-polimorfismo-de-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Diseñar el polimorfismo de Cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-catalogar-acoplamientocohesion-y-verificar-los-patrones-de-proteccion-y-dependency-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Catalogar acoplamiento/cohesión y verificar los patrones de protección y Dependency Injection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crea-actividad-autonoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crea: actividad autónoma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crea: actividad autónoma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Actividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-indicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Indicaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Indicaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-estructura-del-informe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1 Estructura del informe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-criterios-minimos-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Criterios mínimos de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-preguntas-de-defensa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Preguntas de defensa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-rubrica-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Rúbrica de evaluación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliografía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="s10-patrones-de-diseno-gof-y-grasp">S10 - Patrones de Diseño GoF y GRASP<a class="headerlink" href="#s10-patrones-de-diseno-gof-y-grasp" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion">1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 20 min.</p>
+<h3 id="11-presentacion-de-la-sesion">1.1 Presentación de la sesión<a class="headerlink" href="#11-presentacion-de-la-sesion" title="Permanent link">&para;</a></h3>
+<p>S9 modeló el <strong>comportamiento</strong> del módulo <code>ventas</code> sin cuestionar su estructura: los diagramas de secuencia, actividades y comunicación reutilizaron tal cual las clases que S8 ya había organizado por capas. Esta sesión hace la pregunta que S8 y S9 dejaron pendiente a propósito: <strong>¿por qué</strong> esas clases están organizadas así, y no de otra forma? El catálogo GoF (<em>Gang of Four</em>) describe 23 patrones de diseño de propósito general; GRASP (<em>General Responsibility Assignment Software Patterns</em>) describe 9. Ningún sistema real usa los 32 a la vez, y memorizarlos de memoria no sirve de nada si no se sabe reconocer <strong>cuándo</strong> cada uno resuelve un problema real. Esta sesión no intenta cubrir el catálogo completo — se concentra en los patrones que más aparecen en sistemas empresariales reales (ERP, <em>Enterprise Resource Planning</em>, y cualquier backend con reglas de negocio, no solo BomERP), con la profundidad suficiente para reconocerlos y aplicarlos en <strong>cualquier</strong> proyecto futuro, no solo para etiquetar las clases que <code>ventas</code> ya tiene.</p>
+<p>Esta sesión también confronta una tensión real que BomERP tiene <strong>hoy</strong>, no en una hipótesis: S7 diseñó <code>Venta.calcularTotal()</code> y <code>Producto.descontarStock(cantidad)</code> como operaciones del dominio, y el código real de LP2 (Lenguaje de Programación II) las implementó como lógica de servicio, dejando las entidades <code>Venta</code> y <code>Producto</code> sin un solo método propio. El porqué de que esto importe, con la fuente que le puso nombre al problema, se desarrolla en 1.6.</p>
+<h3 id="12-indice">1.2 Índice<a class="headerlink" href="#12-indice" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Patrones creacionales GoF: Factory Method, Builder, Singleton y Abstract Factory.</li>
+<li>Patrones estructurales GoF: Facade, Proxy, Adapter y Bridge.</li>
+<li>Patrones de comportamiento GoF: Strategy, State, Chain of Responsibility y Observer.</li>
+<li>GRASP — asignación de responsabilidades: Information Expert, Creator, Controller.</li>
+<li>GRASP — acoplamiento y cohesión: Low Coupling, High Cohesion, Polymorphism.</li>
+<li>GRASP — patrones de protección: Pure Fabrication, Indirection, Protected Variations.</li>
+<li>Dependency Injection.</li>
+</ol>
+<h3 id="13-proposito-de-aprendizaje">1.3 Propósito de aprendizaje<a class="headerlink" href="#13-proposito-de-aprendizaje" title="Permanent link">&para;</a></h3>
+<p>Al concluir la clase, estarás en condiciones de:</p>
+<ul>
+<li><strong>Reconocer y aplicar</strong>, en cualquier sistema —no solo BomERP—, los patrones GoF y GRASP más frecuentes en software empresarial, <strong>decidir con criterio</strong> cuándo un patrón resuelve un problema real y cuándo es sobreingeniería, y <strong>diagnosticar</strong> con Information Expert si un dominio es anémico o rico.</li>
+</ul>
+<h3 id="14-producto-de-sesion">1.4 Producto de sesión<a class="headerlink" href="#14-producto-de-sesion" title="Permanent link">&para;</a></h3>
+<p>Catálogo de patrones aplicado a <code>ventas</code>, con cada patrón explicado primero en general y después aplicado al caso: Factory Method resolviendo el hueco de Creator en <code>Venta.agregarDetalle(...)</code>, Proxy, Singleton y Abstract Factory reconocidos en el código real (carga perezosa de JPA, <em>Java Persistence API</em>, el <em>proxy</em> transaccional de Spring, el <em>scope</em> por defecto de todo bean, y <code>EntityManagerFactory</code>), Adapter identificado en <code>VentaMapper</code> y Bridge diseñado como previsto para reportes multi-formato, decisión justificada de si <code>Venta</code> necesita el patrón State completo o un <code>enum</code> simple basta, cadena de autorización de ventas por monto diseñada con Chain of Responsibility, el evento de dominio identificado como Observer (previsto, formalizado en S11), diagnóstico de Information Expert sobre el modelo anémico de <code>Venta</code>/<code>Producto</code> con su refactor, diseño del polimorfismo previsto de <code>Cliente</code>, y verificación de Dependency Injection, Indirection y Protected Variations ya aplicados en el código real.</p>
+<h3 id="15-metodologia">1.5 Metodología<a class="headerlink" href="#15-metodologia" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 1. Metodología de la sesión</strong></p>
+<table>
+<thead>
+<tr>
+<th>Actividades a Realizar en el Periodo</th>
+<th>Orientaciones generales (Orientaciones Metodológicas)</th>
+<th>Material de estudio recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisión previa individual</td>
+<td>Releer la Tabla 2 de S3 (los cinco principios SOLID), la Figura 6 de S8 (diagrama de código por capas), el diagrama de clases del dominio de S7 (<code>calcularTotal()</code>, <code>descontarStock()</code>) y la jerarquía <code>Cliente</code>. Trabajo individual, antes de clase.</td>
+<td>S3 (Tabla 2, Figura 3), S7 (2.2, Figura de clases del dominio), S8 (Figura 6, Tablas 12-15).</td>
+</tr>
+<tr>
+<td>Clase presencial</td>
+<td>Reconocimiento guiado de los patrones GoF más usados en sistemas empresariales, catalogación de GRASP, diagnóstico con Information Expert y diseño del refactor, la cadena de autorización y el polimorfismo. Trabajo individual, siguiendo al docente paso a paso; consulta inmediata ante dudas sobre cuándo un patrón aplica de verdad.</td>
+<td>Pasos 3.1 a 3.7 de esta guía.</td>
+</tr>
+<tr>
+<td>Evaluación formativa</td>
+<td>Revisión en clase del catálogo completo de patrones y del diagnóstico de Information Expert, con su justificación. La evidencia se completa y sustenta de forma individual, fuera del aula, según los criterios mínimos de la sección 4.4.</td>
+<td>Indicaciones de entrega (4.3), rúbrica de evaluación (4.6).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
+<h4 id="161-caso-el-antipatron-que-martin-fowler-le-puso-nombre-y-que-ventas-tiene-hoy-mismo">1.6.1 Caso: el antipatrón que Martin Fowler le puso nombre, y que <code>ventas</code> tiene hoy mismo<a class="headerlink" href="#161-caso-el-antipatron-que-martin-fowler-le-puso-nombre-y-que-ventas-tiene-hoy-mismo" title="Permanent link">&para;</a></h4>
+<p>En 2003, Martin Fowler publicó un ensayo corto que nombró un problema que llevaba años viendo en proyectos reales: el <strong>Anemic Domain Model</strong> (modelo de dominio anémico). Describe entidades que parecen objetos de dominio —tienen atributos, relaciones, hasta nombres del negocio— pero que no son más que "bolsas de getters y setters", porque toda la lógica de negocio vive afuera, en clases de servicio.</p>
+<p>Fuente: Fowler, M. (2003). <em>AnemicDomainModel</em>. martinfowler.com. https://martinfowler.com/bliki/AnemicDomainModel.html</p>
+<p>Su argumento central, textual: <em>"el problema de fondo con los modelos de dominio anémicos es que incurren en todos los costos de un modelo de dominio, sin producir ninguno de sus beneficios"</em> (traducción propia). Larman (2004) le da a este problema un nombre operativo: <strong>Information Expert</strong> (2.5) dice que la responsabilidad de una operación debe asignarse a la clase que tiene la información necesaria para cumplirla. <code>Venta</code> tiene su propia lista de <code>detalles</code> — es la experta en calcular su propio total; <code>Producto</code> tiene su propio <code>stock</code> — es el experto en decidir si puede descontarse. BomERP tiene este problema hoy, no como hipótesis: <code>Venta.java</code> y <code>Producto.java</code>, en el código real de LP2, son exactamente lo que Fowler describe — <code>@Getter @Setter</code>, sin un solo método propio —, aunque S7 ya había diseñado <code>calcularTotal()</code> y <code>descontarStock(cantidad)</code> como operaciones reales.</p>
+<p><strong>Preguntas de análisis</strong></p>
+<p><strong>Activación de conocimientos previos</strong></p>
+<ol>
+<li>Antes de leer el argumento de Fowler, ¿qué significa que una clase "incurra en los costos de un modelo de dominio sin sus beneficios"?</li>
+</ol>
+<p><strong>Comprensión de Information Expert</strong></p>
+<ol>
+<li>Según el caso, ¿por qué <code>Venta</code> —y no <code>VentaServiceImpl</code>— es la "experta en información" para calcular su propio total?</li>
+<li>En tu propio proyecto, ¿tus entidades tienen algún método propio además de getters/setters, o toda la lógica vive en los servicios?</li>
+</ol>
+<h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Producto del curso: Diseño Técnico Profesional Documentado.</li>
+<li>Producto de unidad: Catálogo UML con patrones de diseño e integración aplicados.</li>
+<li>Avance del producto en esta sesión: catálogo de los patrones GoF y GRASP más usados en sistemas empresariales, aplicados a <code>ventas</code>, con el diagnóstico de Information Expert y el diseño del polimorfismo previsto de <code>Cliente</code>.</li>
+</ul>
+<p><strong>Figura 1. Roadmap del producto de la unidad</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    S6["`**S6:** Descubrimiento y modelado del dominio`"]
+    S7["`**S7:** Diseño de clases del dominio`"]
+    S8["`**S8:** Diseño de clases avanzado y transformación OR`"]
+    S9["`**S9:** Diagramas dinámicos UML`"]
+    S10["`**S10:** Patrones de diseño GoF y GRASP`"]
+    S11["`**S11:** Integración y sistemas empresariales`"]
+    S12["`**S12:** Producto U2`"]
+
+    S6 --&gt; S7 --&gt; S8 --&gt; S9 --&gt; S10 --&gt; S11 --&gt; S12
+
+    classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
+    class S10 today;</code></pre>
+<h2 id="2-explica">2. Explica<a class="headerlink" href="#2-explica" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 55 min.</p>
+<h3 id="21-arquitectura-de-la-sesion">2.1 Arquitectura de la sesión<a class="headerlink" href="#21-arquitectura-de-la-sesion" title="Permanent link">&para;</a></h3>
+<p><strong>Figura 2. De clases con nombre a clases con patrón</strong></p>
+<pre class="mermaid"><code>flowchart TB
+    A[Figura 6 de S8:&lt;br/&gt;clases por capas] --&gt; B[GoF creacionales:&lt;br/&gt;Factory Method, Builder]
+    A --&gt; C[GoF estructurales:&lt;br/&gt;Facade, Proxy]
+    A --&gt; D[GoF de comportamiento:&lt;br/&gt;Strategy, State]
+    A --&gt; E[GRASP: asignacion&lt;br/&gt;de responsabilidades]
+    E --&gt; F{"Venta/Producto:&lt;br/&gt;Information Expert aplicado?"}
+    F -- No --&gt; G[Disenar el refactor]
+    A --&gt; H[GRASP: acoplamiento,&lt;br/&gt;cohesion, polimorfismo]
+    A --&gt; I[GRASP: patrones&lt;br/&gt;de proteccion]
+    I --&gt; J[Verificar Dependency&lt;br/&gt;Injection]
+    B --&gt; K[Catalogo completo&lt;br/&gt;de patrones]
+    C --&gt; K
+    D --&gt; K
+    G --&gt; K
+    H --&gt; K
+    J --&gt; K</code></pre>
+<p>Lectura del diagrama: esta sesión no dibuja clases nuevas — reconoce, en las que S8 ya construyó, los patrones que más aparecen en cualquier sistema empresarial, y decide dónde falta aplicar uno. Cada apartado siguiente desarrolla uno de los bloques del Índice (1.2), abriendo siempre con la definición general del patrón —aplicable a cualquier sistema— antes de llegar al caso concreto de <code>ventas</code>.</p>
+<p>Antes de entrar al detalle de cada uno, las Tablas 2 y 3 ubican el catálogo completo: todos los patrones de GoF (23), organizados por familia, y todos los de GRASP (9), organizados por las mismas tres categorías que usa esta guía. Solo los marcados "Sí" se desarrollan en esta sesión — el resto existe, es válido, y queda fuera de alcance por curación deliberada (1.1), no por descuido.</p>
+<p><strong>Tabla 2. Catálogo completo de patrones GoF (23), por familia (Gamma et al., 1994)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Familia</th>
+<th>Patrón</th>
+<th>¿Desarrollado en esta sesión?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creacionales (5)</td>
+<td>Abstract Factory</td>
+<td>Sí (2.2)</td>
+</tr>
+<tr>
+<td>Creacionales (5)</td>
+<td>Builder</td>
+<td>Sí (2.2)</td>
+</tr>
+<tr>
+<td>Creacionales (5)</td>
+<td>Factory Method</td>
+<td>Sí (2.2)</td>
+</tr>
+<tr>
+<td>Creacionales (5)</td>
+<td>Prototype</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Creacionales (5)</td>
+<td>Singleton</td>
+<td>Sí (2.2)</td>
+</tr>
+<tr>
+<td>Estructurales (7)</td>
+<td>Adapter</td>
+<td>Sí (2.3)</td>
+</tr>
+<tr>
+<td>Estructurales (7)</td>
+<td>Bridge</td>
+<td>Sí (2.3, previsto)</td>
+</tr>
+<tr>
+<td>Estructurales (7)</td>
+<td>Composite</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Estructurales (7)</td>
+<td>Decorator</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Estructurales (7)</td>
+<td>Facade</td>
+<td>Sí (2.3)</td>
+</tr>
+<tr>
+<td>Estructurales (7)</td>
+<td>Flyweight</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Estructurales (7)</td>
+<td>Proxy</td>
+<td>Sí (2.3)</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Chain of Responsibility</td>
+<td>Sí (2.4)</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Command</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Interpreter</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Iterator</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Mediator</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Memento</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Observer</td>
+<td>Sí (2.4)</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>State</td>
+<td>Sí (2.4, evaluado y descartado para <code>Venta</code>)</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Strategy</td>
+<td>Sí (2.4)</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Template Method</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Comportamiento (11)</td>
+<td>Visitor</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabla 3. Catálogo completo de patrones GRASP (9) (Larman, 2004)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Patrón</th>
+<th>¿Desarrollado en esta sesión?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asignación de responsabilidades</td>
+<td>Information Expert</td>
+<td>Sí (2.5)</td>
+</tr>
+<tr>
+<td>Asignación de responsabilidades</td>
+<td>Creator</td>
+<td>Sí (2.5)</td>
+</tr>
+<tr>
+<td>Asignación de responsabilidades</td>
+<td>Controller</td>
+<td>Sí (2.5)</td>
+</tr>
+<tr>
+<td>Acoplamiento y cohesión</td>
+<td>Low Coupling</td>
+<td>Sí (2.6)</td>
+</tr>
+<tr>
+<td>Acoplamiento y cohesión</td>
+<td>High Cohesion</td>
+<td>Sí (2.6)</td>
+</tr>
+<tr>
+<td>Acoplamiento y cohesión</td>
+<td>Polymorphism</td>
+<td>Sí (2.6)</td>
+</tr>
+<tr>
+<td>Patrones de protección</td>
+<td>Pure Fabrication</td>
+<td>Sí (2.7)</td>
+</tr>
+<tr>
+<td>Patrones de protección</td>
+<td>Indirection</td>
+<td>Sí (2.7)</td>
+</tr>
+<tr>
+<td>Patrones de protección</td>
+<td>Protected Variations</td>
+<td>Sí (2.7)</td>
+</tr>
+</tbody>
+</table>
+<p>A diferencia de GoF, GRASP no deja ningún patrón fuera: son solo 9, y el índice del curso (<code>docs/ads/index.md</code>) los nombra todos de forma explícita.</p>
+<p><strong>¿Estos patrones están basados en SOLID (S3)?</strong> No en ese orden — la cronología va al revés de lo que parece intuitivo. Sustitución de Liskov (Liskov, 1987) y Abierto/Cerrado (Meyer, 1988) son <strong>anteriores</strong> al catálogo GoF (1994); GRASP (Larman, 1997) y el acrónimo SOLID (consolidado por Robert C. Martin y Michael Feathers a inicios de los 2000) aparecieron casi al mismo tiempo, cada uno por su lado. Ningún patrón de hoy se diseñó "a partir de" SOLID. Lo que sí es cierto, y es la razón por la que ambos catálogos se sienten tan compatibles, es que describen la <strong>misma calidad de diseño</strong> desde ángulos distintos — y en al menos un caso, Larman lo deja explícito él mismo: describe GRASP Protected Variations (2.7) como, en esencia, el mismo principio que Abierto/Cerrado (Larman, 2001).</p>
+<p><strong>Tabla 4. Principios SOLID (S3, Tabla 2) que los patrones de esta sesión evidencian</strong></p>
+<table>
+<thead>
+<tr>
+<th>Principio SOLID (S3)</th>
+<th>Patrones de esta sesión que lo evidencian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong> — Responsabilidad única</td>
+<td>Builder (separa construir de representar, 2.2); GRASP Controller, High Cohesion, Pure Fabrication (2.5-2.7)</td>
+</tr>
+<tr>
+<td><strong>O</strong> — Abierto/cerrado</td>
+<td>Factory Method, Abstract Factory, Strategy, State, Chain of Responsibility, Observer, Adapter, Bridge (2.2-2.4); GRASP Protected Variations (2.7) — el mismo principio, según Larman (2001)</td>
+</tr>
+<tr>
+<td><strong>L</strong> — Sustitución de Liskov</td>
+<td>Proxy (sustituye al objeto real sin que el cliente note la diferencia, 2.3); GRASP Polymorphism (2.6)</td>
+</tr>
+<tr>
+<td><strong>I</strong> — Segregación de interfaces</td>
+<td>Adapter (el cliente solo ve la interfaz que espera, nunca la de <code>Venta</code>, 2.3); GRASP Low Coupling (2.6)</td>
+</tr>
+<tr>
+<td><strong>D</strong> — Inversión de dependencias</td>
+<td>Abstract Factory, Facade, Bridge, Strategy, Observer (2.2-2.4); GRASP Indirection (2.7) y Dependency Injection (2.8, el mecanismo que hace D posible en la práctica, ya citado en S3, 2.2)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Información Expert y Creator (2.5) no corresponden a una letra específica de SOLID</strong> — responden una pregunta anterior: <em>en qué clase</em> vive cada responsabilidad, antes de evaluar si esa clase cumple <strong>S</strong>.</p>
+<p><strong>Nota honesta sobre Singleton:</strong> es el único patrón de hoy con una relación <strong>tensa</strong>, no positiva, con SOLID — su punto de acceso global incentiva que el código cliente dependa de la clase concreta en vez de una abstracción, justo lo contrario de lo que <strong>D</strong> busca. Se incluye en el catálogo (2.2) porque es real y frecuente en cualquier aplicación Spring, no porque sea un ejemplo de buen cumplimiento de SOLID.</p>
+<h3 id="22-patrones-creacionales-gof-factory-method-builder-y-singleton">2.2 Patrones creacionales GoF: Factory Method, Builder y Singleton<a class="headerlink" href="#22-patrones-creacionales-gof-factory-method-builder-y-singleton" title="Permanent link">&para;</a></h3>
+<p>Los patrones <strong>creacionales</strong> resuelven cómo se construye un objeto, sin acoplar al código cliente a una clase concreta ni a los detalles de esa construcción (Gamma et al., 1994). De los cinco patrones creacionales del catálogo original, cuatro aparecen constantemente en sistemas empresariales:</p>
+<p><strong>Factory Method</strong> define un método cuya única responsabilidad es construir un objeto completo y válido, ocultando los detalles de esa construcción al código que lo llama — en cualquier sistema, úsalo cuando construir un objeto requiere combinar datos de más de una fuente, o cuando la construcción en sí misma protege un invariante (Gamma et al., 1994).</p>
+<p><strong>Figura 3. Factory Method mínimo: <code>Venta</code> como creadora de sus propios <code>DetalleVenta</code> (hueco real, resuelto en 3.1)</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class Venta {
+        &lt;&lt;agregarDetalle no existe aun en el codigo real&gt;&gt;
+        -List~DetalleVenta~ detalles
+        +agregarDetalle(productoId, cantidad, nombreProducto, precioUnitario) DetalleVenta
+    }
+    class DetalleVenta {
+        -Long productoId
+        -Integer cantidad
+        -BigDecimal subtotal
+    }
+    Venta ..&gt; DetalleVenta : crea
+    Venta "1" *-- "muchos" DetalleVenta</code></pre>
+<p>El método de fábrica vive <strong>dentro</strong> de la clase que necesita el objeto construido (<code>Venta</code>), no en una clase aparte — eso es lo que distingue a Factory Method de Builder: resuelve una construcción puntual, no un proceso paso a paso. 3.1 implementa este diagrama.</p>
+<p><strong>Builder</strong> separa la construcción de un objeto complejo —con muchos campos opcionales o un orden de inicialización que importa— de su representación final, permitiendo construirlo paso a paso (Gamma et al., 1994). Úsalo cuando un constructor tendría demasiados parámetros, o cuando no todos los campos son obligatorios en todos los casos.</p>
+<p><strong>Figura 4. Builder mínimo: <code>VentaResponse</code> construido paso a paso por Lombok</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaResponse {
+        &lt;&lt;Product&gt;&gt;
+        -Long id
+        -BigDecimal total
+        -List~DetalleVentaResponse~ detalles
+    }
+    class VentaResponseBuilder {
+        &lt;&lt;Builder, generado por @Builder&gt;&gt;
+        +id(Long) VentaResponseBuilder
+        +total(BigDecimal) VentaResponseBuilder
+        +detalles(List) VentaResponseBuilder
+        +build() VentaResponse
+    }
+    VentaResponseBuilder ..&gt; VentaResponse : build()</code></pre>
+<p>A diferencia del Builder clásico de GoF (que separa un <code>Director</code> de un <code>Builder</code> abstracto con varias implementaciones concretas), Lombok genera un único <code>Builder</code> concreto por clase — suficiente aquí porque <code>VentaResponse</code> no necesita representaciones alternativas, solo construcción paso a paso.</p>
+<p><strong>Singleton</strong> garantiza que una clase tenga una única instancia global, y da un punto de acceso centralizado a ella (Gamma et al., 1994). En cualquier sistema empresarial es, de los cinco patrones creacionales, el que más se repite — porque todo contenedor de inversión de control (Spring, en este caso) lo aplica por defecto, sin que el programador lo pida.</p>
+<p><strong>Figura 5. Singleton mínimo: una sola instancia de <code>VentaServiceImpl</code>, compartida por todo el contenedor</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaServiceImpl {
+        &lt;&lt;Singleton, bean de Spring&gt;&gt;
+    }
+    class VentaController {
+        -VentaServiceImpl ventaService
+    }
+    class ReporteController {
+        -VentaServiceImpl ventaService
+    }
+    VentaController --&gt; VentaServiceImpl : misma instancia
+    ReporteController --&gt; VentaServiceImpl : misma instancia</code></pre>
+<p>A diferencia del Singleton de libro —constructor privado y un método estático <code>getInstance()</code>—, Spring resuelve esto con el <em>scope</em> del bean (<code>singleton</code>, el valor por defecto de cada <code>@Service</code>/<code>@Repository</code>/<code>@Component</code>): la responsabilidad de garantizar una única instancia no vive en la clase misma, sino en el contenedor que la administra. <code>VentaController</code> y <code>ReporteController</code> reciben, por Dependency Injection (2.8), exactamente el mismo objeto <code>VentaServiceImpl</code> — nunca uno cada uno.</p>
+<p><strong>Abstract Factory</strong> provee una interfaz para crear <strong>familias</strong> de objetos relacionados, sin especificar sus clases concretas (Gamma et al., 1994) — a diferencia de Factory Method, que fabrica un solo objeto, Abstract Factory fabrica varios que deben ser consistentes entre sí. En el ecosistema JPA (<em>Java Persistence API</em>), <code>EntityManagerFactory</code> es exactamente esto: fabrica <code>EntityManager</code>, <code>Query</code> y el resto de objetos de persistencia de una <strong>misma familia</strong> (Hibernate, en este proyecto) — si BomERP cambiara de proveedor JPA, cambiaría de fábrica concreta, sin que <code>VentaRepository</code> ni <code>ProductoRepository</code> lo notaran.</p>
+<p><strong>Figura 6. Abstract Factory mínimo: <code>EntityManagerFactory</code> fabricando una familia de objetos JPA</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class EntityManagerFactory {
+        &lt;&lt;Abstract Factory, interfaz JPA&gt;&gt;
+        +createEntityManager() EntityManager
+    }
+    class EntityManager {
+        &lt;&lt;Product, parte de la familia&gt;&gt;
+        +createQuery(...) Query
+        +persist(Object)
+    }
+    class HibernateEntityManagerFactory {
+        &lt;&lt;ConcreteFactory, usada hoy&gt;&gt;
+    }
+    EntityManagerFactory &lt;|.. HibernateEntityManagerFactory
+    EntityManagerFactory ..&gt; EntityManager : createEntityManager()</code></pre>
+<p>Como Proxy y Singleton, <code>EntityManagerFactory</code> es un patrón que Spring Boot configura automáticamente a partir de <code>application.yml</code> — ningún código de <code>ventas</code> o <code>catalogo</code> lo instancia a mano, ni siquiera conoce su nombre.</p>
+<p><strong>Tabla 5. Factory Method, Builder, Singleton y Abstract Factory en <code>ventas</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>Dónde en <code>ventas</code></th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Builder</td>
+<td><code>VentaResponse</code>/<code>DetalleVentaResponse</code> (S8, convención de LP2)</td>
+<td><code>@Builder</code> de Lombok genera un constructor paso a paso, en vez de uno con todos los campos de una vez — varios de esos campos (<code>detalles</code>, por ejemplo) no siempre están disponibles en el mismo punto del código.</td>
+</tr>
+<tr>
+<td>Factory Method</td>
+<td><strong>Hueco real, diseñado en 3.1</strong></td>
+<td>Hoy, <code>DetalleVenta</code> lo construye <code>VentaMapper</code>, no <code>Venta</code> — 3.1 diseña un método de fábrica dentro de <code>Venta</code> que resuelve esto.</td>
+</tr>
+<tr>
+<td>Singleton</td>
+<td><code>VentaServiceImpl</code>, <code>ProductoServiceImpl</code>, <code>VentaRepository</code>, <code>VentaMapper</code> (beans de Spring)</td>
+<td>El contenedor crea una sola instancia de cada uno, la primera vez que se necesita, y la reutiliza en cada inyección — nadie escribió un constructor privado ni un <code>getInstance()</code>.</td>
+</tr>
+<tr>
+<td>Abstract Factory</td>
+<td><code>EntityManagerFactory</code> (JPA, configurado por Spring Boot)</td>
+<td>Fabrica la familia completa de objetos de persistencia de un proveedor (<code>EntityManager</code>, <code>Query</code>) de forma consistente, sin exponer la clase concreta de Hibernate.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-patrones-estructurales-gof-facade-proxy-adapter-y-bridge">2.3 Patrones estructurales GoF: Facade, Proxy, Adapter y Bridge<a class="headerlink" href="#23-patrones-estructurales-gof-facade-proxy-adapter-y-bridge" title="Permanent link">&para;</a></h3>
+<p>Los patrones <strong>estructurales</strong> resuelven cómo se componen clases y objetos para formar estructuras más grandes, sin que una dependa de los detalles internos de otra (Gamma et al., 1994). De los siete patrones estructurales del catálogo original, cuatro aparecen constantemente en sistemas empresariales:</p>
+<p><strong>Facade</strong> ofrece una interfaz simplificada a un subsistema complejo, para que quien lo usa no necesite conocer sus clases internas (Gamma et al., 1994). Es el que más aparece en cualquier backend organizado por capas: <code>ProductoService</code> es una <em>Facade</em> real — simplifica, para <code>ventas</code>, todo lo que <code>catalogo</code> hace por dentro (<code>ProductoRepository</code>, <code>CategoriaRepository</code>, validaciones).</p>
+<p><strong>Figura 7. Facade mínima: <code>ProductoService</code> oculta el subsistema <code>catalogo</code></strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaServiceImpl {
+        &lt;&lt;cliente&gt;&gt;
+    }
+    class ProductoService {
+        &lt;&lt;Facade&gt;&gt;
+        +obtener(id) ProductoResponse
+        +descontarStock(id, cantidad)
+    }
+    class ProductoRepository
+    class CategoriaRepository
+    VentaServiceImpl ..&gt; ProductoService : usa
+    ProductoService ..&gt; ProductoRepository
+    ProductoService ..&gt; CategoriaRepository</code></pre>
+<p><code>VentaServiceImpl</code> nunca importa <code>ProductoRepository</code> ni <code>CategoriaRepository</code> — ni siquiera sabe que existen. Todo lo que necesita de <code>catalogo</code> pasa por los dos métodos que <code>ProductoService</code> expone.</p>
+<p><strong>Proxy</strong> provee un sustituto o intermediario de otro objeto, para controlar el acceso a él —sin que quien lo usa note la diferencia— por razones de costo (cargarlo es caro), de seguridad (hay que verificar permisos) o de coordinación (hay que envolver la llamada con algo más) (Gamma et al., 1994). Es uno de los patrones GoF más usados <strong>sin que se note</strong>, porque casi siempre lo aplica el framework, no el programador.</p>
+<p><strong>Figura 8. Proxy mínimo: estructura clásica aplicada a la carga perezosa de <code>Categoria</code></strong></p>
+<pre class="mermaid"><code>classDiagram
+    class Categoria {
+        &lt;&lt;Subject, clase concreta&gt;&gt;
+    }
+    class CategoriaProxy {
+        &lt;&lt;Proxy, subclase generada por Hibernate&gt;&gt;
+        -boolean inicializado
+    }
+    Categoria &lt;|-- CategoriaProxy</code></pre>
+<p><code>Producto.categoria</code> nunca referencia directamente a una fila cargada de la base de datos — referencia una subclase de <code>Categoria</code>, generada por Hibernate en tiempo de ejecución (no escrita por ningún programador), que decide cuándo ir realmente a la base de datos. La línea es de <strong>herencia</strong> (sólida), no de <strong>realización</strong> (punteada): a diferencia del Proxy de libro —que suele dibujarse con un <code>Subject</code> como interfaz—, Hibernate no necesita que <code>Categoria</code> sea una interfaz; le basta con generar una subclase real de la clase concreta.</p>
+<p><strong>Figura 9. Proxy en acción: el <em>proxy</em> transaccional interceptando una llamada real</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as VentaController
+    participant P as Proxy transaccional&lt;br/&gt;(generado por Spring)
+    participant S as VentaServiceImpl (real)
+    C-&gt;&gt;P: crear(ventaRequest)
+    P-&gt;&gt;P: abrir transaccion
+    P-&gt;&gt;S: crear(ventaRequest)
+    S--&gt;&gt;P: VentaResponse
+    P-&gt;&gt;P: confirmar transaccion (commit)
+    P--&gt;&gt;C: VentaResponse</code></pre>
+<p>Este es el caso dinámico que justifica mostrar una secuencia además de la estructura: <code>VentaController</code> llama a algo que <strong>cree</strong> que es <code>VentaServiceImpl</code>, pero en realidad es el <em>proxy</em> de Spring, que envuelve la llamada real con la apertura y el cierre de la transacción — exactamente el mismo mecanismo que la Figura 8, aplicado a un segundo caso real.</p>
+<p><strong>Adapter</strong> convierte la interfaz de una clase en otra que el código cliente espera, permitiendo que colaboren clases cuyas interfaces serían, de otro modo, incompatibles (Gamma et al., 1994). <code>VentaMapper</code> cumple exactamente este rol: <code>Venta</code> (la entidad, con su forma interna de persistencia) y <code>VentaResponse</code> (el contrato HTTP que el cliente REST espera) son dos interfaces distintas — <code>VentaMapper</code> adapta una a la otra, sin que <code>VentaController</code> ni <code>Venta</code> se enteren el uno del otro.</p>
+<p><strong>Figura 10. Adapter mínimo: <code>VentaMapper</code> adaptando <code>Venta</code> al contrato que <code>VentaController</code> espera</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaController {
+        &lt;&lt;cliente, espera VentaResponse&gt;&gt;
+    }
+    class Venta {
+        &lt;&lt;Adaptee, forma interna&gt;&gt;
+    }
+    class VentaResponse {
+        &lt;&lt;interfaz esperada por el cliente&gt;&gt;
+    }
+    class VentaMapper {
+        &lt;&lt;Adapter&gt;&gt;
+        +toResponse(Venta) VentaResponse
+    }
+    VentaController ..&gt; VentaResponse
+    VentaMapper ..&gt; Venta : lee
+    VentaMapper ..&gt; VentaResponse : produce</code></pre>
+<p>A diferencia de Facade (que simplifica un subsistema completo) y de Proxy (que sustituye a un objeto sin cambiar su interfaz), Adapter existe específicamente porque las dos interfaces —la de <code>Venta</code> y la que <code>VentaResponse</code> exige— <strong>no calzan entre sí</strong>, y alguien tiene que traducir.</p>
+<p><strong>Bridge</strong> separa una abstracción de su implementación, para que ambas puedan variar de forma independiente, sin que una jerarquía de clases crezca multiplicando cada combinación posible (Gamma et al., 1994). <code>ventas</code> no lo necesita hoy, pero es el diseño natural y previsto para un requisito realista: reportes de ventas e inventario exportables en más de un formato.</p>
+<p><strong>Figura 11. Bridge mínimo: tipos de reporte y formatos de salida, variando por separado (previsto)</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class Reporte {
+        &lt;&lt;Abstraction, previsto&gt;&gt;
+        #FormatoSalida formato
+        +generar()
+    }
+    class ReporteVentas {
+        &lt;&lt;RefinedAbstraction, previsto&gt;&gt;
+    }
+    class ReporteInventario {
+        &lt;&lt;RefinedAbstraction, previsto&gt;&gt;
+    }
+    class FormatoSalida {
+        &lt;&lt;Implementor, previsto&gt;&gt;
+        +exportar(datos)
+    }
+    class FormatoPDF {
+        &lt;&lt;ConcreteImplementor, previsto&gt;&gt;
+    }
+    class FormatoExcel {
+        &lt;&lt;ConcreteImplementor, previsto&gt;&gt;
+    }
+    Reporte &lt;|-- ReporteVentas
+    Reporte &lt;|-- ReporteInventario
+    Reporte o-- FormatoSalida
+    FormatoSalida &lt;|.. FormatoPDF
+    FormatoSalida &lt;|.. FormatoExcel</code></pre>
+<p>Sin Bridge, agregar un tercer formato (CSV) obligaría a crear <code>ReporteVentasCSV</code> y <code>ReporteInventarioCSV</code> — una clase por cada combinación. Con Bridge, <code>Reporte</code> <strong>tiene</strong> (composición, no herencia) un <code>FormatoSalida</code>: agregar <code>FormatoCSV</code> no toca ninguna clase de <code>Reporte</code>, y agregar un tercer tipo de reporte no toca ningún <code>FormatoSalida</code>. Es la misma idea de Low Coupling (2.6) aplicada a dos jerarquías completas, no a una sola clase.</p>
+<p><strong>Error frecuente</strong>: confundir Bridge con Strategy. Strategy (2.4) intercambia un algoritmo dentro de una sola jerarquía; Bridge desacopla <strong>dos</strong> jerarquías independientes (qué se reporta, en qué formato) que varían por separado.</p>
+<p><strong>Tabla 6. Dos <em>Proxy</em> reales en el código de LP2, sin que nadie los haya escrito a mano</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dónde</th>
+<th>Qué intercepta</th>
+<th>Tipo de Proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Producto.categoria</code> (<code>@ManyToOne(fetch = FetchType.LAZY)</code>, S3)</td>
+<td>El acceso a <code>Categoria</code>: Hibernate entrega un objeto sustituto que solo consulta la base de datos la primera vez que se usa de verdad.</td>
+<td><em>Virtual Proxy</em> (carga perezosa)</td>
+</tr>
+<tr>
+<td><code>VentaServiceImpl</code> con <code>@Transactional</code> (S8, 2.3)</td>
+<td>Cada llamada al método real: Spring envuelve la clase en un <em>proxy</em> generado en tiempo de ejecución que abre la transacción antes de llamar al método real, y la confirma o revierte después.</td>
+<td><em>Proxy</em> de framework (intercepción transaccional)</td>
+</tr>
+</tbody>
+</table>
+<p>Ninguno de los dos <em>Proxy</em> de la Tabla 6 aparece como una clase escrita a mano en el código — eso es, precisamente, lo que distingue a Proxy de los demás patrones estructurales: su punto es ser invisible para quien usa el objeto real.</p>
+<h3 id="24-patrones-de-comportamiento-gof-strategy-state-chain-of-responsibility-y-observer">2.4 Patrones de comportamiento GoF: Strategy, State, Chain of Responsibility y Observer<a class="headerlink" href="#24-patrones-de-comportamiento-gof-strategy-state-chain-of-responsibility-y-observer" title="Permanent link">&para;</a></h3>
+<p>Los patrones <strong>de comportamiento</strong> resuelven cómo se distribuye la responsabilidad de un algoritmo o un flujo entre objetos que colaboran (Gamma et al., 1994). Es la familia GoF más grande (once patrones) y la que más se nota en sistemas con reglas de negocio reales — cuatro se repiten en casi cualquier ERP:</p>
+<p><strong>Strategy</strong> encapsula una familia de algoritmos intercambiables detrás de una misma interfaz, para que el código cliente pueda cambiar de algoritmo sin cambiar su propia estructura (Gamma et al., 1994). El parámetro <code>Sort</code> que <code>VentaServiceImpl.buscar</code> arma a partir de <code>ordenarPor</code>/<code>direccion</code> (S8) encapsula una estrategia de ordenamiento intercambiable, sin que <code>VentaRepository</code> sepa cuál.</p>
+<p><strong>Figura 12. Strategy mínimo: <code>Sort</code> como estrategia de ordenamiento intercambiable</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaServiceImpl {
+        &lt;&lt;Context&gt;&gt;
+        +buscar(ordenarPor, direccion) List~Venta~
+    }
+    class Sort {
+        &lt;&lt;Strategy, interfaz de Spring Data&gt;&gt;
+        +by(direction, properties) Sort
+    }
+    class VentaRepository {
+        +findAll(Sort) List~Venta~
+    }
+    VentaServiceImpl ..&gt; Sort : construye segun ordenarPor/direccion
+    VentaRepository ..&gt; Sort : recibe, nunca sabe cual es</code></pre>
+<p>Una diferencia honesta con el Strategy de libro: GoF propone una jerarquía de clases concretas (<code>OrdenPorFecha</code>, <code>OrdenPorTotal</code>...); Spring Data construye su estrategia de forma dinámica, con datos (<code>ordenarPor</code>, <code>direccion</code>), sin una subclase por cada criterio. El principio es el mismo —<code>VentaRepository</code> nunca pregunta cuál estrategia recibió—, pero no toda implementación de Strategy en un sistema real se ve como el diagrama de un libro.</p>
+<p><strong>State</strong> permite que un objeto cambie su comportamiento cuando cambia su estado interno, de forma que parezca que el objeto cambió de clase — cada estado se modela como su propia clase, con su propia implementación de las operaciones que varían (Gamma et al., 1994). No todo atributo de estado necesita este patrón: un <code>enum</code> con una validación simple (<code>if estado != REGISTRADA</code>) resuelve el mismo problema cuando hay pocos estados y poco comportamiento que varíe. El patrón completo se justifica cuando los estados son varios <strong>y</strong> el comportamiento difiere de forma sustancial entre ellos, no solo en una condición.</p>
+<p><strong>Figura 13. State mínimo: la estructura completa que <code>Venta</code> <em>no</em> necesita (todavía)</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class Venta {
+        -EstadoVentaPattern estado
+        +anular()
+    }
+    class EstadoVentaPattern {
+        &lt;&lt;interfaz, patron State completo, no implementado&gt;&gt;
+        +anular(Venta venta)*
+    }
+    class EstadoRegistrada {
+        +anular(venta)
+    }
+    class EstadoAnulada {
+        +anular(venta)
+    }
+    Venta --&gt; EstadoVentaPattern
+    EstadoVentaPattern &lt;|.. EstadoRegistrada
+    EstadoVentaPattern &lt;|.. EstadoAnulada</code></pre>
+<p><strong>Figura 14. El ciclo de vida real de <code>Venta</code>, como <code>enum</code> con validación</strong></p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; REGISTRADA : crear()
+    REGISTRADA --&gt; ANULADA : anular() [LP2, S9]
+    ANULADA --&gt; [*]</code></pre>
+<p>Las Figuras 13 y 14 son la misma realidad vista dos veces: la Figura 13 es la estructura que el patrón State <em>exigiría</em> (una clase por estado); la Figura 14 es la que <code>Venta</code> tiene de verdad hoy, un solo atributo <code>EstadoVenta</code> con dos valores y una validación. 3.3 aplica la Tabla 7 para justificar, con criterio, por qué la Figura 14 sigue siendo suficiente.</p>
+<p><strong>Tabla 7. Cuándo State (clases) y cuándo un <code>enum</code> con validación basta</strong></p>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>¿Justifica el patrón State completo?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dos o tres estados, con una sola regla de transición cada uno</td>
+<td>No — un <code>enum</code> + una validación por método alcanza.</td>
+</tr>
+<tr>
+<td>Cinco o más estados, cada uno habilitando o prohibiendo operaciones distintas</td>
+<td>Sí — una clase por estado evita que un único método acumule un <code>switch</code> gigante.</td>
+</tr>
+<tr>
+<td>Las transiciones válidas cambian seguido (nuevas reglas de negocio agregan estados con frecuencia)</td>
+<td>Sí — agregar una clase de estado nueva no obliga a tocar las demás.</td>
+</tr>
+</tbody>
+</table>
+<p>3.3 aplica esta tabla al <code>EstadoVenta</code> real de BomERP, que hoy ya tiene sus dos valores implementados (<code>REGISTRADA</code> y <code>ANULADA</code>, cerrado en LP2 S9) — y decide, con este criterio, si eso justifica el patrón completo o si el <code>enum</code> con validación (como el que LP2 S9 ya implementó) sigue siendo la opción correcta.</p>
+<p><strong>Chain of Responsibility</strong> evita que un objeto que envía una petición conozca de antemano cuál objeto la va a manejar: la petición pasa de un manejador a otro, en una cadena, hasta que uno la resuelve (Gamma et al., 1994). Es, de los patrones de comportamiento, el más reconocible en cualquier ERP: <strong>cualquier flujo de aprobación por niveles</strong> (una compra, un descuento, un reembolso) es, estructuralmente, este patrón. <code>ventas</code> no lo tiene implementado todavía, pero es un diseño natural y previsto para una regla de negocio real: una venta de monto alto no debería aprobarse automáticamente.</p>
+<p><strong>Figura 15. Chain of Responsibility: autorización de una venta por monto (previsto)</strong></p>
+<pre class="mermaid"><code>flowchart LR
+    V[Venta nueva] --&gt; A{"Autorizador&lt;br/&gt;Vendedor"}
+    A -- "total &lt;= S/500" --&gt; OK1([Autorizada])
+    A -- "total &gt; S/500" --&gt; B{"Autorizador&lt;br/&gt;Supervisor"}
+    B -- "total &lt;= S/5000" --&gt; OK2([Autorizada])
+    B -- "total &gt; S/5000" --&gt; C{"Autorizador&lt;br/&gt;Admin"}
+    C --&gt; OK3([Autorizada])</code></pre>
+<div class="highlight"><pre><span></span><code>// AutorizadorVenta.java — interfaz de la cadena, pseudocodigo
+interface AutorizadorVenta:
+    establecerSiguiente(AutorizadorVenta siguiente)
+    autorizar(Venta venta)
+
+// AutorizadorVendedor.java — primer eslabon
+autorizar(venta):
+    si venta.total &lt;= 500:
+        devolver AUTORIZADA
+    sino si siguiente != null:
+        devolver siguiente.autorizar(venta)
+    sino:
+        devolver RECHAZADA
+</code></pre></div>
+<p>Cada autorizador solo sabe dos cosas: su propia regla, y a quién pasarle la petición si no le corresponde a él. <code>AutorizadorVendedor</code> no conoce a <code>AutorizadorAdmin</code> directamente —ni cuántos eslabones hay en total—; si BomERP agrega un cuarto nivel de aprobación mañana, ningún autorizador existente cambia una sola línea.</p>
+<p><strong>Error frecuente</strong>: implementar esto como un único método con <code>if total &lt;= 500 ... else if total &lt;= 5000 ... else ...</code>. Funciona igual de bien con pocos niveles, pero cada nivel nuevo obliga a tocar el mismo método gigante — exactamente lo que Chain of Responsibility evita, separando cada regla en su propio eslabón.</p>
+<p><strong>Figura 16. Chain of Responsibility mínimo: la interfaz compartida y sus tres eslabones</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class AutorizadorVenta {
+        &lt;&lt;interfaz, Handler&gt;&gt;
+        +establecerSiguiente(AutorizadorVenta)
+        +autorizar(Venta) ResultadoAutorizacion
+    }
+    class AutorizadorVendedor {
+        -AutorizadorVenta siguiente
+        +autorizar(Venta) ResultadoAutorizacion
+    }
+    class AutorizadorSupervisor {
+        -AutorizadorVenta siguiente
+        +autorizar(Venta) ResultadoAutorizacion
+    }
+    class AutorizadorAdmin {
+        +autorizar(Venta) ResultadoAutorizacion
+    }
+    AutorizadorVenta &lt;|.. AutorizadorVendedor
+    AutorizadorVenta &lt;|.. AutorizadorSupervisor
+    AutorizadorVenta &lt;|.. AutorizadorAdmin
+    AutorizadorVendedor --&gt; AutorizadorVenta : siguiente
+    AutorizadorSupervisor --&gt; AutorizadorVenta : siguiente</code></pre>
+<p><strong>Figura 17. Chain of Responsibility en el tiempo: una venta de S/2000 recorriendo la cadena</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as VentaServiceImpl
+    participant V as AutorizadorVendedor
+    participant Sup as AutorizadorSupervisor
+    S-&gt;&gt;V: autorizar(venta total=S/2000)
+    V-&gt;&gt;V: total &gt; 500? si
+    V-&gt;&gt;Sup: autorizar(venta)
+    Sup-&gt;&gt;Sup: total &lt;= 5000? si
+    Sup--&gt;&gt;V: AUTORIZADA
+    V--&gt;&gt;S: AUTORIZADA</code></pre>
+<p>La Figura 16 muestra la estructura (quién implementa qué); la Figura 17 muestra lo que la estructura por sí sola no deja ver: que <code>AutorizadorAdmin</code> ni siquiera participa en este caso concreto, porque <code>AutorizadorSupervisor</code> ya resolvió la petición — la cadena avanza solo hasta donde hace falta.</p>
+<p><strong>Observer</strong> define una dependencia de uno-a-muchos entre objetos, de forma que cuando uno cambia de estado, todos sus dependientes son notificados automáticamente, sin que el primero los conozca por nombre (Gamma et al., 1994). La publicación de eventos de dominio es Observer aplicado a nivel de módulos: <code>ventas</code> (el <em>sujeto</em>) no conoce a sus suscriptores (los <em>observadores</em>), y puede tener cero, uno o varios al mismo tiempo. Hoy, en esta sesión, es un concepto; S11 lo formaliza con <code>VentaRegistrada</code> y <code>@ApplicationModuleListener</code> de Spring Modulith — el mismo patrón, con nombre e implementación concretos.</p>
+<p><strong>Figura 18. Observer mínimo: <code>ventas</code> publica, sin conocer a sus observadores (previsto)</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaServiceImpl {
+        &lt;&lt;Subject&gt;&gt;
+    }
+    class VentaRegistrada {
+        &lt;&lt;evento de dominio, previsto&gt;&gt;
+        -Long ventaId
+        -BigDecimal total
+    }
+    class NotificacionListener {
+        &lt;&lt;Observer, previsto en S11&gt;&gt;
+        +on(VentaRegistrada)
+    }
+    class AuditoriaListener {
+        &lt;&lt;Observer, previsto en S11&gt;&gt;
+        +on(VentaRegistrada)
+    }
+    VentaServiceImpl ..&gt; VentaRegistrada : publica
+    NotificacionListener ..&gt; VentaRegistrada : escucha
+    AuditoriaListener ..&gt; VentaRegistrada : escucha</code></pre>
+<p><strong>Figura 19. Observer en el tiempo: publicar no espera a que los observadores respondan</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as VentaServiceImpl
+    participant E as VentaRegistrada (evento)
+    participant N as NotificacionListener
+    participant Au as AuditoriaListener
+    S-&gt;&gt;E: publicar(venta)
+    E--&gt;&gt;N: notificar
+    E--&gt;&gt;Au: notificar
+    Note over S: VentaServiceImpl no conoce&lt;br/&gt;a N ni a Au por nombre,&lt;br/&gt;ni espera su respuesta</code></pre>
+<p>Cero, uno o varios observadores pueden escuchar <code>VentaRegistrada</code> sin que <code>VentaServiceImpl</code> cambie una sola línea — la Figura 19 es la razón por la que Observer se considera bajo acoplamiento temporal, no solo estructural.</p>
+<h3 id="25-grasp-asignacion-de-responsabilidades-information-expert-creator-controller">2.5 GRASP — asignación de responsabilidades: Information Expert, Creator, Controller<a class="headerlink" href="#25-grasp-asignacion-de-responsabilidades-information-expert-creator-controller" title="Permanent link">&para;</a></h3>
+<p>Tres de los nueve patrones GRASP (Larman, 2004) responden la misma pregunta de fondo —¿a qué clase le corresponde esta responsabilidad?— desde tres ángulos distintos.</p>
+<p><strong>Information Expert</strong>: asigna una responsabilidad a la clase que tiene la información necesaria para cumplirla. Es el patrón que el caso de 1.6 dejó planteado: <code>Venta</code> tiene sus propios <code>detalles</code>, así que es la experta en calcular su propio <code>total</code> — no <code>VentaServiceImpl</code>, que solo coordina. 3.5 aplica este criterio a <code>Venta</code> y <code>Producto</code>.</p>
+<p><strong>Figura 20. Information Expert mínimo: <code>Venta</code> tiene la información para calcular su propio total (objetivo del refactor de 3.5, no en el código real hoy)</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class Venta {
+        &lt;&lt;calcularTotal no existe aun en el codigo real&gt;&gt;
+        -List~DetalleVenta~ detalles
+        -BigDecimal total
+        +calcularTotal() BigDecimal
+    }
+    class DetalleVenta {
+        -BigDecimal subtotal
+    }
+    Venta "1" *-- "muchos" DetalleVenta</code></pre>
+<p><strong>Creator</strong>: asigna la responsabilidad de crear una instancia de una clase A a la clase B, si B agrega o contiene a A, registra instancias de A, las usa íntimamente, o tiene los datos de inicialización que A necesita (Larman, 2004). <code>Venta</code> <strong>contiene</strong> (compone) a <code>DetalleVenta</code> — por Creator, <code>Venta</code> debería ser quien cree sus propios objetos <code>DetalleVenta</code>. Hoy no lo es (<code>VentaMapper.toDetalle(...)</code> los crea); 3.1 resuelve este hueco con un Factory Method dentro de <code>Venta</code>, matando dos pájaros —GRASP Creator y GoF Factory Method— con el mismo refactor.</p>
+<p><strong>Figura 21. Creator mínimo: la misma composición que justifica quién crea a quién (hueco real, resuelto en 3.1)</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class Venta {
+        &lt;&lt;agregarDetalle no existe aun en el codigo real&gt;&gt;
+        +agregarDetalle(...) DetalleVenta
+    }
+    class DetalleVenta
+    Venta ..&gt; DetalleVenta : crea (Creator)
+    Venta "1" *-- "muchos" DetalleVenta : contiene</code></pre>
+<p>La Figura 20 y la Figura 21 comparten la misma composición (<code>Venta</code> contiene <code>DetalleVenta</code>) porque, en este caso, son la misma clase la que tiene la información <strong>y</strong> la que debería crear — no siempre coinciden, pero cuando lo hacen, como aquí, es una señal fuerte de que el diseño está bien encaminado. Es, de hecho, el mismo diagrama que la Figura 3 (2.2, Factory Method) — GRASP Creator y GoF Factory Method resolviendo, desde dos catálogos distintos, el mismo problema.</p>
+<p><strong>Controller</strong>: ya presentado en S8 (2.3) y verificado en S9 — asigna la responsabilidad de recibir un evento del sistema a una clase que no es la interfaz de usuario ni el dominio. <code>VentaController</code> lo aplica: recibe la petición HTTP (<em>HyperText Transfer Protocol</em>), delega en <code>VentaService</code>, no decide ninguna regla de negocio.</p>
+<p><strong>Figura 22. Controller mínimo (versión completa en S8, Figura 6, y S9)</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaController {
+        &lt;&lt;Controller&gt;&gt;
+        +crear(VentaRequest) ResponseEntity
+    }
+    class VentaService {
+        &lt;&lt;interfaz&gt;&gt;
+    }
+    VentaController ..&gt; VentaService : delega</code></pre>
+<h3 id="26-grasp-acoplamiento-y-cohesion-low-coupling-high-cohesion-polymorphism">2.6 GRASP — acoplamiento y cohesión: Low Coupling, High Cohesion, Polymorphism<a class="headerlink" href="#26-grasp-acoplamiento-y-cohesion-low-coupling-high-cohesion-polymorphism" title="Permanent link">&para;</a></h3>
+<p><strong>Low Coupling</strong>: asigna responsabilidades de forma que la dependencia entre clases se mantenga baja, para que un cambio en una no obligue a cambiar muchas otras (Larman, 2004). El DTO (<em>Data Transfer Object</em>, S8) es la aplicación más directa en <code>ventas</code>: <code>VentaController</code> depende de <code>VentaRequest</code>/<code>VentaResponse</code>, nunca de la entidad <code>Venta</code> — si <code>Venta</code> cambia sus columnas internas, el contrato HTTP no tiene por qué cambiar.</p>
+<p><strong>High Cohesion</strong>: asigna responsabilidades de forma que las de una clase estén fuertemente relacionadas y enfocadas (Larman, 2004). <code>VentaMapper</code> solo traduce; <code>VentaRepository</code> solo persiste y consulta — ninguna de las dos mezcla responsabilidades que no le correspondan.</p>
+<p><strong>Figura 23. Low Coupling y High Cohesion mínimos, en las mismas clases de <code>ventas</code></strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaController {
+        +crear(VentaRequest) VentaResponse
+    }
+    class VentaRequest
+    class VentaResponse
+    class Venta {
+        &lt;&lt;entidad&gt;&gt;
+    }
+    class VentaMapper {
+        +toResponse(Venta) VentaResponse
+    }
+    class VentaRepository
+    VentaController ..&gt; VentaRequest : Low Coupling
+    VentaController ..&gt; VentaResponse : Low Coupling
+    VentaMapper ..&gt; Venta : High Cohesion
+    VentaMapper ..&gt; VentaResponse : High Cohesion
+    VentaRepository ..&gt; Venta : High Cohesion</code></pre>
+<p><code>VentaController</code> no aparece conectado a <code>Venta</code> en este diagrama — y esa ausencia <strong>es</strong> Low Coupling aplicado. <code>VentaMapper</code> y <code>VentaRepository</code>, en cambio, sí dependen de <code>Venta</code>, pero cada una con un propósito único y enfocado — esa es High Cohesion.</p>
+<p><strong>Polymorphism</strong>: cuando el comportamiento varía según el tipo de un objeto, esa variación se asigna con operaciones polimórficas definidas en cada tipo, en vez de condicionales que pregunten de qué tipo es cada objeto (Larman, 2004). BomERP todavía no implementa <code>Cliente</code>, pero S7 ya diseñó la jerarquía (<code>Cliente</code> abstracta, <code>ClientePersonaNatural</code>, <code>ClienteEmpresa</code>) — el candidato natural para aplicar Polymorphism hoy, en diseño.</p>
+<p><strong>Figura 24. Polymorphism aplicado a la jerarquía prevista de <code>Cliente</code></strong></p>
+<pre class="mermaid"><code>classDiagram
+    class Cliente {
+        &lt;&lt;abstracta, prevista&gt;&gt;
+        #Long id
+        #String nombreORazonSocial
+        +obtenerIdentificadorFiscal()* String
+    }
+    class ClientePersonaNatural {
+        -String dni
+        +obtenerIdentificadorFiscal() String
+    }
+    class ClienteEmpresa {
+        -String ruc
+        +obtenerIdentificadorFiscal() String
+    }
+    Cliente &lt;|-- ClientePersonaNatural
+    Cliente &lt;|-- ClienteEmpresa</code></pre>
+<div class="highlight"><pre><span></span><code>// Sin Polymorphism (lo que GRASP pide evitar)
+si cliente instanceof ClientePersonaNatural:
+    identificador = cliente.getDni()
+sino si cliente instanceof ClienteEmpresa:
+    identificador = cliente.getRuc()
+
+// Con Polymorphism (lo que la Figura 24 disena)
+identificador = cliente.obtenerIdentificadorFiscal()
+</code></pre></div>
+<p><strong>Polymorphism no es lo mismo que una interfaz con una sola implementación.</strong> En UML, la línea de <code>Cliente &lt;|-- ClientePersonaNatural</code> (generalización, <strong>línea sólida</strong>) no es la única forma de dibujar polimorfismo — una interfaz implementada por una clase (<code>VentaService &lt;|.. VentaServiceImpl</code>, realización, <strong>línea punteada</strong>) también lo es, como mecanismo de lenguaje. La diferencia que importa para GRASP no es la notación, es si <strong>hay variación real que resolver</strong>:</p>
+<p><strong>Tabla 8. Polymorphism frente a Indirection/Protected Variations: la misma notación <code>implements</code>/<code>extends</code>, dos patrones distintos</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>Cliente</code> → <code>ClientePersonaNatural</code>/<code>ClienteEmpresa</code></th>
+<th><code>VentaService</code> → <code>VentaServiceImpl</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Cuántas implementaciones hay?</td>
+<td>Dos, con comportamiento genuinamente distinto (DNI frente a RUC).</td>
+<td>Una sola, hoy.</td>
+</tr>
+<tr>
+<td>¿Hay variación que el código cliente deba ignorar?</td>
+<td>Sí — <code>obtenerIdentificadorFiscal()</code> resuelve esa variación en tiempo de ejecución.</td>
+<td>No hay nada que variar todavía; la interfaz protege un punto de cambio <em>futuro</em>, no uno que ya exista.</td>
+</tr>
+<tr>
+<td>Patrón GRASP correcto</td>
+<td><strong>Polymorphism</strong></td>
+<td><strong>Indirection</strong> / <strong>Protected Variations</strong> (2.7)</td>
+</tr>
+</tbody>
+</table>
+<p>Una interfaz con una sola implementación no es polimorfismo aplicado — es protección contra un cambio que todavía no ocurrió.</p>
+<h3 id="27-grasp-patrones-de-proteccion-pure-fabrication-indirection-protected-variations">2.7 GRASP — patrones de protección: Pure Fabrication, Indirection, Protected Variations<a class="headerlink" href="#27-grasp-patrones-de-proteccion-pure-fabrication-indirection-protected-variations" title="Permanent link">&para;</a></h3>
+<p><strong>Pure Fabrication</strong>: una clase inventada, que no representa ningún concepto del dominio del negocio, creada exclusivamente para lograr bajo acoplamiento y alta cohesión (Larman, 2004). <code>VentaMapper</code> y <code>VentaRepository</code> son Pure Fabrication — ningún experto del negocio describe "un mapeador" o "un repositorio" como parte de cómo funciona una venta.</p>
+<p><strong>Figura 25. Pure Fabrication mínimo: clases sin concepto de negocio, inventadas por diseño</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class Venta {
+        &lt;&lt;concepto del negocio&gt;&gt;
+    }
+    class VentaMapper {
+        &lt;&lt;Pure Fabrication&gt;&gt;
+        +toResponse(Venta) VentaResponse
+    }
+    class VentaRepository {
+        &lt;&lt;Pure Fabrication&gt;&gt;
+    }
+    VentaMapper ..&gt; Venta
+    VentaRepository ..&gt; Venta</code></pre>
+<p><strong>Indirection</strong>: asigna la responsabilidad a un objeto intermediario, para mediar entre otros componentes o servicios y evitar que se acoplen directamente (Larman, 2004). La interfaz <code>ProductoService</code> es ese intermediario: <code>VentaServiceImpl</code> nunca habla con <code>ProductoRepository</code> ni con <code>ProductoServiceImpl</code> directamente.</p>
+<p><strong>Protected Variations</strong>: identifica puntos de variación probable y les pone alrededor una interfaz estable, para que el resto del sistema quede protegido de esos cambios (Larman, 2004). La anotación real <code>@NamedInterface("producto-service")</code> sobre el paquete <code>catalogo.producto.service</code> (Spring Modulith) es la forma concreta en que LP2 declara ese punto protegido en código.</p>
+<p><strong>Figura 26. Indirection y Protected Variations mínimos: la misma interfaz, dos lecturas</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaServiceImpl {
+        &lt;&lt;cliente&gt;&gt;
+    }
+    class ProductoService {
+        &lt;&lt;interfaz, Indirection + Protected Variations&gt;&gt;
+    }
+    class ProductoServiceImpl {
+        &lt;&lt;implementacion real&gt;&gt;
+    }
+    VentaServiceImpl ..&gt; ProductoService : solo conoce la interfaz
+    ProductoService &lt;|.. ProductoServiceImpl</code></pre>
+<p><strong>Tabla 9. La misma clase, dos patrones — por qué no es un error</strong></p>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Indirection (el mecanismo)</th>
+<th>Protected Variations (el propósito)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ProductoService</code></td>
+<td>Es el objeto intermediario entre <code>ventas</code> y la implementación real de <code>catalogo</code>.</td>
+<td>Protege a <code>ventas</code> de que <code>ProductoServiceImpl</code> cambie su lógica interna.</td>
+</tr>
+</tbody>
+</table>
+<p>Indirection describe <strong>cómo</strong> se logra (un intermediario); Protected Variations describe <strong>para qué</strong> (proteger un punto de variación). La misma clase puede —y en este caso debe— cumplir los dos a la vez.</p>
+<h3 id="28-dependency-injection">2.8 Dependency Injection<a class="headerlink" href="#28-dependency-injection" title="Permanent link">&para;</a></h3>
+<p><strong>Dependency Injection</strong> (inyección de dependencias) es el patrón donde un objeto recibe sus colaboradores desde afuera —por constructor, en el caso de Spring con <code>@RequiredArgsConstructor</code>— en vez de crearlos él mismo con <code>new</code> (Fowler, 2004). <code>VentaServiceImpl</code> ya lo aplica: recibe <code>VentaRepository</code>, <code>ProductoService</code> y <code>VentaMapper</code> como parámetros de su constructor, generado por Lombok.</p>
+<p><strong>Figura 27. Dependency Injection mínimo: <code>VentaServiceImpl</code> recibe, no construye</strong></p>
+<pre class="mermaid"><code>classDiagram
+    class VentaServiceImpl {
+        -VentaRepository ventaRepository
+        -ProductoService productoService
+        -VentaMapper ventaMapper
+        +VentaServiceImpl(VentaRepository, ProductoService, VentaMapper)
+    }
+    class VentaRepository
+    class ProductoService
+    class VentaMapper
+    VentaServiceImpl --&gt; VentaRepository : inyectado por constructor
+    VentaServiceImpl --&gt; ProductoService : inyectado por constructor
+    VentaServiceImpl --&gt; VentaMapper : inyectado por constructor</code></pre>
+<p>Ninguna de las tres flechas sale de un <code>new</code> dentro de <code>VentaServiceImpl</code> — las tres llegan desde afuera, resueltas por el contenedor de Spring al momento de levantar la aplicación, no cuando <code>VentaServiceImpl</code> las necesita.</p>
+<p><strong>Error frecuente</strong>: confundir "usar Spring" con "aplicar Dependency Injection". El contenedor de Spring es el <em>mecanismo</em> que resuelve las dependencias automáticamente; el <em>patrón</em> es la decisión de diseño de que una clase nunca construya sus propios colaboradores.</p>
+<h2 id="3-aplica-actividad-practica-guiada">3. Aplica: actividad práctica guiada<a class="headerlink" href="#3-aplica-actividad-practica-guiada" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 115 min.</p>
+<p><strong>Actividad:</strong> reconocimiento y aplicación de los patrones GoF y GRASP más usados en sistemas empresariales sobre el módulo <code>ventas</code>, resolviendo dos huecos reales (Creator/Factory Method, Information Expert) y diseñando tres decisiones previstas (State, Chain of Responsibility, Polymorphism).</p>
+<p><strong>Propósito de la actividad:</strong> salir de la sesión sabiendo reconocer estos patrones en cualquier sistema, no solo en <code>ventas</code> — por eso cada paso empieza por decidir <strong>si</strong> el patrón aplica, antes de aplicarlo.</p>
+<p><strong>Orientaciones metodológicas:</strong> en el laboratorio, el docente aplica cada patrón a <code>ventas</code> paso a paso frente a la clase; los estudiantes repiten cada paso sobre su propio módulo de S8 (ver sección 4).</p>
+<p><strong>Actividades para realizar:</strong></p>
+<ul>
+<li><strong>3.1</strong> Resolver el hueco de Creator con un Factory Method.</li>
+<li><strong>3.2</strong> Reconocer Proxy, Singleton, Abstract Factory y Adapter en el código real.</li>
+<li><strong>3.3</strong> Decidir si <code>Venta</code> necesita el patrón State completo.</li>
+<li><strong>3.4</strong> Diseñar la cadena de autorización de ventas (Chain of Responsibility).</li>
+<li><strong>3.5</strong> Diagnosticar y refactorizar con Information Expert.</li>
+<li><strong>3.6</strong> Diseñar el polimorfismo de <code>Cliente</code>.</li>
+<li><strong>3.7</strong> Catalogar acoplamiento/cohesión y verificar los patrones de protección y Dependency Injection.</li>
+</ul>
+<h3 id="31-resolver-el-hueco-de-creator-con-un-factory-method">3.1 Resolver el hueco de Creator con un Factory Method<a class="headerlink" href="#31-resolver-el-hueco-de-creator-con-un-factory-method" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> el método de fábrica dentro de <code>Venta</code>, que la convierte en la creadora de sus propios <code>DetalleVenta</code> (2.2, 2.5).</p>
+<div class="highlight"><pre><span></span><code>// Venta.java — pseudocodigo, Factory Method que resuelve el hueco de Creator
+agregarDetalle(productoId, cantidad, nombreProducto, precioUnitario):
+    detalle = nuevo DetalleVenta(
+        venta: este,
+        productoId: productoId,
+        cantidad: cantidad,
+        nombreProducto: nombreProducto,
+        precioUnitario: precioUnitario,
+        subtotal: precioUnitario * cantidad
+    )
+    detalles.agregar(detalle)
+    devolver detalle
+</code></pre></div>
+<p><code>VentaServiceImpl.crear</code> deja de pedirle a <code>VentaMapper</code> que construya el <code>DetalleVenta</code> — pide los datos del producto (a <code>ProductoService</code>, como ya hace hoy) y se los pasa a <code>venta.agregarDetalle(...)</code>, que es ahora quien construye y agrega el objeto. <code>VentaMapper</code> conserva su trabajo de <strong>traducir</strong> <code>Venta</code> a <code>VentaResponse</code> (2.3, Adapter) — construir y traducir son responsabilidades distintas, y este refactor las separa en la clase que corresponde a cada una.</p>
+<h3 id="32-reconocer-proxy-singleton-abstract-factory-y-adapter-en-el-codigo-real">3.2 Reconocer Proxy, Singleton, Abstract Factory y Adapter en el código real<a class="headerlink" href="#32-reconocer-proxy-singleton-abstract-factory-y-adapter-en-el-codigo-real" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> evidencia de los dos <em>Proxy</em> de la Tabla 6 (2.3), del Singleton y el Abstract Factory de la Tabla 5 (2.2), y del Adapter de 2.3, verificados contra el código y el comportamiento real.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Producto.java — codigo real, S3</span>
+<span class="nd">@ManyToOne</span><span class="p">(</span><span class="n">fetch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FetchType</span><span class="p">.</span><span class="na">LAZY</span><span class="p">)</span>
+<span class="nd">@JoinColumn</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ID_CATEGORIA"</span><span class="p">,</span><span class="w"> </span><span class="n">nullable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<span class="kd">private</span><span class="w"> </span><span class="n">Categoria</span><span class="w"> </span><span class="n">categoria</span><span class="p">;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// VentaServiceImpl.java — codigo real, S8</span>
+<span class="nd">@Transactional</span>
+<span class="kd">public</span><span class="w"> </span><span class="n">VentaResponse</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="n">VentaRequest</span><span class="w"> </span><span class="n">request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Ninguna de las dos líneas menciona la palabra "Proxy" — y esa es la evidencia de que el patrón está aplicado correctamente: Hibernate y Spring lo aplican automáticamente, a partir de una anotación, sin que el código de <code>ventas</code> tenga que escribir ninguna clase intermediaria a mano.</p>
+<p><strong>Error frecuente</strong>: serializar una entidad con una relación <code>LAZY</code> fuera de una transacción activa (por ejemplo, devolver la entidad directamente desde un controlador). El <em>proxy</em> de Hibernate lanza <code>LazyInitializationException</code> porque ya no hay transacción para resolver la carga real — es exactamente la razón por la que S8 (2.4) exige exponer siempre un DTO, nunca la entidad directamente.</p>
+<p>Singleton se verifica igual de simple: ningún <code>@Service</code> o <code>@Repository</code> de <code>ventas</code> tiene constructor privado ni método <code>getInstance()</code> — <strong>y no hace falta</strong>, porque el <code>scope</code> por defecto de todo bean de Spring ya es <code>singleton</code> (Figura 5). Basta con inyectar <code>VentaServiceImpl</code> en dos clases distintas (por ejemplo <code>VentaController</code> y un futuro <code>ReporteController</code>) e imprimir su <code>hashCode()</code> para comprobar que ambas reciben el mismo objeto.</p>
+<p><strong>Error frecuente</strong>: declarar un <code>@Service</code> con campos mutables sin pensar en que una sola instancia los comparte entre <strong>todas</strong> las peticiones concurrentes. Si <code>VentaServiceImpl</code> guardara estado en un atributo de instancia (no en parámetros ni en la base de datos), dos usuarios distintos podrían pisarse datos sin saberlo — exactamente el riesgo que el Singleton de framework introduce si la clase no se diseña <em>stateless</em>.</p>
+<p>Abstract Factory se reconoce igual: ningún código de <code>ventas</code> ni de <code>catalogo</code> importa una clase de Hibernate directamente — toda persistencia pasa por las abstracciones de Spring Data, que internamente usan la familia de objetos que <code>EntityManagerFactory</code> fabrica (Figura 6). Adapter se verifica leyendo la firma real de <code>VentaMapper.toResponse(Venta venta) : VentaResponse</code>: recibe <code>Venta</code> y devuelve <code>VentaResponse</code>, sin que ninguna de las dos clases conozca a la otra directamente.</p>
+<h3 id="33-decidir-si-venta-necesita-el-patron-state-completo">3.3 Decidir si <code>Venta</code> necesita el patrón State completo<a class="headerlink" href="#33-decidir-si-venta-necesita-el-patron-state-completo" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> una decisión explícita, aplicando la Tabla 7 (2.4) al <code>EstadoVenta</code> real de BomERP.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">enum</span><span class="w"> </span><span class="n">EstadoVenta</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">REGISTRADA</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ANULADA</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Tabla 10. Tabla 7 aplicada a <code>EstadoVenta</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>¿Se cumple en <code>Venta</code> hoy?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dos o tres estados, con una sola regla de transición cada uno</td>
+<td>Sí — <code>REGISTRADA</code> y <code>ANULADA</code>, con una sola precondición cada una (ADS S9, Tabla 8; implementado en LP2 S9).</td>
+</tr>
+<tr>
+<td>Cinco o más estados con comportamiento muy distinto</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Las transiciones cambian seguido</td>
+<td>No hay evidencia de esto en el sílabo ni en el proyecto.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisión:</strong> el <code>enum</code> con validación, ya implementado en LP2 S9 (<code>Venta.anular()</code> comprobando <code>estado == REGISTRADA</code> antes de transicionar) — el patrón State completo (una clase <code>EstadoRegistrada</code>, una clase <code>EstadoAnulada</code>, cada una con su propia implementación de <code>anular()</code>) sería sobreingeniería para dos estados con una sola regla. Si en el futuro BomERP agregara una devolución con varios pasos (<code>ANULADA_PARCIAL</code>, <code>EN_REVISION</code>, <code>DEVUELTA</code>, cada una habilitando operaciones distintas), ese sería el momento de migrar a State — no antes.</p>
+<h3 id="34-disenar-la-cadena-de-autorizacion-de-ventas-chain-of-responsibility">3.4 Diseñar la cadena de autorización de ventas (Chain of Responsibility)<a class="headerlink" href="#34-disenar-la-cadena-de-autorizacion-de-ventas-chain-of-responsibility" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> la cadena de autorizadores de la Figura 15 (2.4), con sus tres eslabones y el criterio de monto de cada uno.</p>
+<div class="highlight"><pre><span></span><code>// AutorizadorVendedor.java, AutorizadorSupervisor.java, AutorizadorAdmin.java — pseudocodigo
+interface AutorizadorVenta:
+    establecerSiguiente(AutorizadorVenta siguiente)
+    autorizar(Venta venta) ResultadoAutorizacion
+
+class AutorizadorVendedor implements AutorizadorVenta:
+    autorizar(venta):
+        si venta.total &lt;= 500: devolver AUTORIZADA
+        sino: devolver siguiente.autorizar(venta)
+
+class AutorizadorSupervisor implements AutorizadorVenta:
+    autorizar(venta):
+        si venta.total &lt;= 5000: devolver AUTORIZADA
+        sino: devolver siguiente.autorizar(venta)
+
+class AutorizadorAdmin implements AutorizadorVenta:
+    autorizar(venta):
+        devolver AUTORIZADA  // ultimo eslabon: siempre resuelve
+
+// Construccion de la cadena (una sola vez, al iniciar la aplicacion)
+vendedor.establecerSiguiente(supervisor)
+supervisor.establecerSiguiente(admin)
+</code></pre></div>
+<p>Cada clase implementa la misma interfaz <code>AutorizadorVenta</code> (GRASP Polymorphism, 2.6, aplicado aquí también: las tres variantes se tratan de forma uniforme desde fuera de la cadena) y GRASP Low Coupling (2.6): <code>VentaServiceImpl.crear</code> solo necesita conocer el primer eslabón (<code>vendedor</code>), nunca a los otros dos.</p>
+<p><strong>Error frecuente</strong>: olvidar el caso del último eslabón (<code>AutorizadorAdmin</code>). Si ningún eslabón resuelve la petición y la cadena termina sin un caso por defecto, la autorización queda indefinida — el último eslabón de toda cadena de responsabilidad debe resolver siempre, nunca volver a delegar.</p>
+<h3 id="35-diagnosticar-y-refactorizar-con-information-expert">3.5 Diagnosticar y refactorizar con Information Expert<a class="headerlink" href="#35-diagnosticar-y-refactorizar-con-information-expert" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> el estado real de <code>Venta</code> y <code>Producto</code> frente al diseño de S7, y el refactor que Information Expert exige.</p>
+<p><strong>Tabla 11. Diagnóstico de Information Expert, operación por operación</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operación (diseñada en S7)</th>
+<th>¿Quién tiene la información?</th>
+<th>¿Dónde vive hoy?</th>
+<th>¿Information Expert aplicado?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Venta.calcularTotal()</code></td>
+<td><code>Venta</code>, a través de sus propios <code>detalles</code></td>
+<td><code>VentaServiceImpl.crear</code> (brecha ya anotada en S8, Tabla 20)</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td><code>Producto.descontarStock(cantidad)</code></td>
+<td><code>Producto</code>, a través de su propio <code>stock</code></td>
+<td><code>ProductoServiceImpl.descontarStock</code></td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>// Venta.java — pseudocodigo del refactor
+calcularTotal():
+    total = suma de detalle.subtotal para cada detalle en detalles
+    este.total = total
+    devolver total
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>// Producto.java — pseudocodigo del refactor
+descontarStock(cantidad):
+    si stock &lt; cantidad:
+        lanzar StockInsuficienteException(...)
+    stock = stock - cantidad
+</code></pre></div>
+<p><code>VentaServiceImpl.crear</code> deja de calcular el total a mano — llama a <code>venta.calcularTotal()</code> después de agregar los detalles (3.1). <code>ProductoServiceImpl.descontarStock</code> deja de comparar <code>stock &lt; cantidad</code> él mismo — llama a <code>producto.descontarStock(cantidad)</code>.</p>
+<p><strong>Error frecuente</strong>: mover <code>calcularTotal()</code> a <code>Venta</code> pero dejar una copia del cálculo en el servicio "por si acaso". Si la regla vive en dos lugares, Information Expert no se aplicó — solo se duplicó el problema.</p>
+<h3 id="36-disenar-el-polimorfismo-de-cliente">3.6 Diseñar el polimorfismo de <code>Cliente</code><a class="headerlink" href="#36-disenar-el-polimorfismo-de-cliente" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> el método polimórfico de <code>Cliente</code> (2.6, Figura 24), documentado como parte del catálogo.</p>
+<p>Ya diseñado en 2.6 — este paso consiste en agregarlo al catálogo final (3.7) con su justificación: <code>Cliente.obtenerIdentificadorFiscal()</code> evita condicionales <code>instanceof</code> para decidir si leer <code>dni</code> o <code>ruc</code>, y el código cliente no cambia si BomERP agrega un tercer tipo de cliente.</p>
+<h3 id="37-catalogar-acoplamientocohesion-y-verificar-los-patrones-de-proteccion-y-dependency-injection">3.7 Catalogar acoplamiento/cohesión y verificar los patrones de protección y Dependency Injection<a class="headerlink" href="#37-catalogar-acoplamientocohesion-y-verificar-los-patrones-de-proteccion-y-dependency-injection" title="Permanent link">&para;</a></h3>
+<p><strong>Producto del paso:</strong> el catálogo completo de la sesión, y la verificación de que Pure Fabrication, Indirection, Protected Variations y Dependency Injection ya existen en el código real.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// package-info.java de catalogo.producto.service — código real de LP2</span>
+<span class="nd">@org.springframework.modulith.NamedInterface</span><span class="p">(</span><span class="s">"producto-service"</span><span class="p">)</span>
+<span class="kn">package</span><span class="w"> </span><span class="nn">pe.edu.upeu.bomerp.catalogo.producto.service</span><span class="p">;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// VentaServiceImpl.java — constructor generado por @RequiredArgsConstructor, código real</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">VentaRepository</span><span class="w"> </span><span class="n">ventaRepository</span><span class="p">;</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ProductoService</span><span class="w"> </span><span class="n">productoService</span><span class="p">;</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">VentaMapper</span><span class="w"> </span><span class="n">ventaMapper</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Tabla 12. Catálogo completo de patrones de <code>ventas</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Clase o decisión</th>
+<th>Patrón(es)</th>
+<th>Catálogo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Venta.agregarDetalle(...)</code> (3.1)</td>
+<td>Factory Method; Creator</td>
+<td>GoF; GRASP</td>
+</tr>
+<tr>
+<td><code>VentaResponse</code>/<code>DetalleVentaResponse</code></td>
+<td>Builder</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>VentaServiceImpl</code>, <code>ProductoServiceImpl</code>, <code>VentaRepository</code>, <code>VentaMapper</code> (beans de Spring)</td>
+<td>Singleton</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>EntityManagerFactory</code> (JPA, configurado por Spring Boot)</td>
+<td>Abstract Factory</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>ProductoService</code></td>
+<td>Facade; Indirection; Protected Variations</td>
+<td>GoF; GRASP</td>
+</tr>
+<tr>
+<td><code>Producto.categoria</code> (<code>LAZY</code>)</td>
+<td>Proxy</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>VentaServiceImpl</code> (<code>@Transactional</code>)</td>
+<td>Proxy (de framework)</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>VentaMapper.toResponse(...)</code></td>
+<td>Adapter</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>Reporte</code>/<code>FormatoSalida</code> (previsto, no implementado)</td>
+<td>Bridge</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>Sort</code> en <code>VentaServiceImpl.buscar</code></td>
+<td>Strategy</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>EstadoVenta</code> (decisión de 3.3)</td>
+<td><code>enum</code> + validación — State completo descartado por sobreingeniería</td>
+<td>GoF (evaluado y descartado)</td>
+</tr>
+<tr>
+<td><code>AutorizadorVendedor</code>/<code>Supervisor</code>/<code>Admin</code> (3.4)</td>
+<td>Chain of Responsibility; también Polymorphism (misma interfaz, tres implementaciones)</td>
+<td>GoF; GRASP</td>
+</tr>
+<tr>
+<td><code>VentaRegistrada</code> (previsto, formalizado en S11)</td>
+<td>Observer</td>
+<td>GoF</td>
+</tr>
+<tr>
+<td><code>Venta.calcularTotal()</code>, <code>Producto.descontarStock()</code> (3.5)</td>
+<td>Information Expert</td>
+<td>GRASP</td>
+</tr>
+<tr>
+<td><code>VentaController</code></td>
+<td>Controller</td>
+<td>GRASP</td>
+</tr>
+<tr>
+<td><code>VentaRequest</code>/<code>VentaResponse</code> (DTO)</td>
+<td>Low Coupling</td>
+<td>GRASP</td>
+</tr>
+<tr>
+<td><code>VentaMapper</code>, <code>VentaRepository</code></td>
+<td>High Cohesion; Pure Fabrication</td>
+<td>GRASP</td>
+</tr>
+<tr>
+<td><code>Cliente.obtenerIdentificadorFiscal()</code> (3.6)</td>
+<td>Polymorphism</td>
+<td>GRASP</td>
+</tr>
+<tr>
+<td>Constructor de <code>VentaServiceImpl</code></td>
+<td>Dependency Injection</td>
+<td>Empresarial (Fowler, 2004)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidencia de aprendizaje:</strong></p>
+<ul>
+<li>Factory Method diseñado en <code>Venta</code>, resolviendo el hueco de Creator.</li>
+<li>Los dos <em>Proxy</em>, el Singleton y el Abstract Factory reales de LP2 reconocidos y explicados (no solo nombrados).</li>
+<li>Adapter (<code>VentaMapper</code>) identificado, y Bridge diseñado como previsto para reportes multi-formato.</li>
+<li>Decisión justificada sobre State completo frente a <code>enum</code> con validación.</li>
+<li>Cadena de autorización de ventas diseñada (Chain of Responsibility), con sus tres eslabones.</li>
+<li>Evento de dominio identificado como Observer, con su formalización prevista en S11.</li>
+<li>Diagnóstico de Information Expert sobre <code>Venta</code> y <code>Producto</code>, con el refactor diseñado.</li>
+<li>Polimorfismo de <code>Cliente</code> diseñado.</li>
+<li>Catálogo completo (Tabla 12), con los nueve patrones GRASP y los doce patrones GoF seleccionados.</li>
+</ul>
+<h2 id="4-crea-actividad-autonoma">4. Crea: actividad autónoma<a class="headerlink" href="#4-crea-actividad-autonoma" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 2h fuera del aula.</p>
+<h3 id="41-actividad">4.1 Actividad<a class="headerlink" href="#41-actividad" title="Permanent link">&para;</a></h3>
+<p>Reconocimiento y aplicación de patrones GoF y GRASP del módulo del proyecto propio del equipo ya diseñado en S8, documentado en evidencia individual.</p>
+<p>Completa y evidencia estas tareas:</p>
+<ol>
+<li>Identificar, en tu propio módulo, al menos un ejemplo real (o un hueco real, o un diseño previsto) de Factory Method/Creator, Facade, Proxy, Singleton, Abstract Factory, Adapter, Bridge, Strategy, Chain of Responsibility y Observer, y decidir con la Tabla 7 si State completo o un <code>enum</code> simple es lo correcto para tu caso.</li>
+<li>Catalogar, como la Tabla 12, los nueve patrones GRASP en tu propio módulo — si alguno no aparece todavía, documenta dónde debería aplicarse y por qué no está.</li>
+<li>Diagnosticar con Information Expert si tus entidades son anémicas o ricas, y diseñar el refactor de al menos una operación que el diagnóstico exija mover al dominio.</li>
+<li>Si tu dominio tiene (o prevé) una jerarquía de herencia con comportamiento que varía por tipo, diseñar su aplicación de Polymorphism.</li>
+<li>Verificar que tu propio módulo aplica Dependency Injection y, si colabora con otro módulo, Indirection/Protected Variations — con la evidencia real de tu código.</li>
+</ol>
+<h3 id="42-proposito">4.2 Propósito<a class="headerlink" href="#42-proposito" title="Permanent link">&para;</a></h3>
+<p>Que cada estudiante demuestre, de forma individual y fuera del aula, que puede reconocer y aplicar los patrones GoF y GRASP más usados en sistemas empresariales sobre su propio módulo, con criterio para decidir cuándo un patrón resuelve un problema real y cuándo es sobreingeniería.</p>
+<h3 id="43-indicaciones">4.3 Indicaciones<a class="headerlink" href="#43-indicaciones" title="Permanent link">&para;</a></h3>
+<p>Entrega un PDF con el siguiente nombre:</p>
+<div class="highlight"><pre><span></span><code>S10_ADS_Equipo##_ApellidoNombre.pdf
+</code></pre></div>
+<p>Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del sistema (fecha y hora) y tu usuario o foto de perfil (Windows, VS Code o navegador) visibles en pantalla — es lo que permite verificar que la evidencia es tuya y que corresponde al momento real de tu trabajo.</p>
+<h4 id="431-estructura-del-informe">4.3.1 Estructura del informe<a class="headerlink" href="#431-estructura-del-informe" title="Permanent link">&para;</a></h4>
+<p><strong>Datos del estudiante</strong></p>
+<ul>
+<li>Nombre:</li>
+<li>Equipo:</li>
+<li>Sesión: S10 - Patrones de Diseño GoF y GRASP</li>
+<li>Rol o aporte realizado:</li>
+<li>Link de GitHub:</li>
+</ul>
+<p><strong>Evidencia técnica</strong></p>
+<p>Incluye capturas o extractos con una breve explicación debajo de cada uno, organizados en los mismos 4 bloques de la rúbrica (4.6):</p>
+<ol>
+<li><em>Patrones GoF reconocidos o aplicados</em><ul>
+<li>Factory Method/Creator, Facade, Proxy, Singleton, Abstract Factory, Adapter, Bridge, Strategy, Chain of Responsibility, Observer y la decisión sobre State, cada uno con su justificación.</li>
+</ul>
+</li>
+<li><em>Catálogo GRASP e Information Expert</em><ul>
+<li>Los nueve patrones identificados, y el diagnóstico de Information Expert con su decisión.</li>
+</ul>
+</li>
+<li><em>Refactor y Polymorphism</em><ul>
+<li>El refactor diseñado según el diagnóstico, y el diseño de Polymorphism si tu dominio tiene una jerarquía aplicable.</li>
+</ul>
+</li>
+<li><em>Dependency Injection y patrones de protección</em><ul>
+<li>Evidencia real de tu código de Dependency Injection e Indirection/Protected Variations.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Error o hallazgo</strong></p>
+<p>Describe un error real: un patrón que al principio catalogaste mal, una decisión de State que reconsideraste después de aplicar la Tabla 7, una operación que el diagnóstico de Information Expert dijo que debía moverse y generó una duplicación que tuviste que limpiar, o un <em>Proxy</em> de framework que no habías notado hasta esta sesión.</p>
+<p><strong>Reflexión técnica breve</strong></p>
+<p>Responde en 5 a 8 líneas:</p>
+<div class="highlight"><pre><span></span><code>¿Qué patrón de esta sesión reconociste en tu propio proyecto sin
+haberlo diseñado a propósito (como los Proxy de framework)? ¿Y qué
+operación diagnosticaste con Information Expert? Relaciona tu
+respuesta con el caso de Fowler (1.6).
+</code></pre></div>
+<h3 id="44-criterios-minimos-de-aceptacion">4.4 Criterios mínimos de aceptación<a class="headerlink" href="#44-criterios-minimos-de-aceptacion" title="Permanent link">&para;</a></h3>
+<ul>
+<li>El archivo respeta el nombre solicitado.</li>
+<li>Factory Method/Creator, Facade, Proxy, Singleton, Abstract Factory, Adapter, Bridge, Strategy, Chain of Responsibility y Observer están identificados (reales o diseñados) en el módulo propio, con justificación.</li>
+<li>La decisión sobre State aplica el criterio de la Tabla 7, no una preferencia sin justificar.</li>
+<li>El catálogo GRASP cubre los nueve patrones, cada uno con su clase o diseño correspondiente.</li>
+<li>El diagnóstico de Information Expert evalúa al menos dos operaciones, con una decisión justificada.</li>
+<li>El refactor diseñado mueve lógica genuinamente propia de la entidad (la que tiene la información), sin duplicarla en el servicio.</li>
+<li>Si aplica, el diseño de Polymorphism reemplaza condicionales <code>instanceof</code> por un método polimórfico.</li>
+<li>La verificación de Dependency Injection e Indirection/Protected Variations usa código real del proyecto propio, no un ejemplo genérico.</li>
+<li>Cada captura de la evidencia técnica muestra el reloj del sistema y el usuario/perfil visible, sin recortar.</li>
+<li>Las fechas y horas de las capturas son coherentes con el historial de commits de su repositorio en GitHub.</li>
+<li>Incluye un error o hallazgo técnico diagnosticado.</li>
+<li>Incluye la reflexión técnica breve solicitada.</li>
+</ul>
+<h3 id="45-preguntas-de-defensa">4.5 Preguntas de defensa<a class="headerlink" href="#45-preguntas-de-defensa" title="Permanent link">&para;</a></h3>
+<ol>
+<li>¿Qué patrón de framework (Proxy) identificaste en tu propio proyecto sin haberlo escrito tú?</li>
+<li>¿Por qué Information Expert dice que una entidad debe calcular su propio total, y no el servicio?</li>
+<li>¿Bajo qué condición tu propio dominio justificaría el patrón State completo, y por qué hoy no lo justifica (o sí)?</li>
+<li>¿Qué diferencia hay entre Indirection y Protected Variations, si ambos pueden aplicarse a la misma clase?</li>
+<li>¿Por qué Creator predeciría que una clase que compone a otra debería crearla, y qué pasa si en tu código la crea una tercera clase?</li>
+<li>En tu cadena de Chain of Responsibility (o la que diseñaste), ¿qué pasaría si el último eslabón no resolviera siempre la petición?</li>
+<li>¿Por qué un evento de dominio (Observer) no debería obligar a quien lo publica a esperar la respuesta de sus suscriptores?</li>
+<li>Relaciona el caso de Fowler (1.6) con una regla de tu propio proyecto que hoy vive en el lugar equivocado.</li>
+<li>¿Qué riesgo introduce declarar un campo mutable en un <code>@Service</code> de Spring, sabiendo que es Singleton y que una sola instancia atiende a todas las peticiones concurrentes?</li>
+</ol>
+<h3 id="46-rubrica-de-evaluacion">4.6 Rúbrica de evaluación<a class="headerlink" href="#46-rubrica-de-evaluacion" title="Permanent link">&para;</a></h3>
+<p><strong>Tabla 13. Rúbrica de evaluación</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Peso (%)</th>
+<th>A (20 pts)</th>
+<th>B (15 pts)</th>
+<th>C (10 pts)</th>
+<th>D (5 pts)</th>
+<th style="text-align: right;">Nivel obtenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Patrones GoF reconocidos o aplicados*</td>
+<td style="text-align: right;">25</td>
+<td>Factory Method/Creator, Facade, Proxy, Singleton, Abstract Factory, Adapter, Bridge, Strategy, Chain of Responsibility y Observer identificados y justificados; decisión sobre State justificada con el criterio de la Tabla 7.</td>
+<td>Los diez presentes, con alguna justificación imprecisa o la decisión de State sin criterio claro.</td>
+<td>Falta más de uno de los diez patrones, o la decisión de State es solo una preferencia.</td>
+<td>No presenta patrones GoF reconocidos.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>2. Catálogo GRASP e Information Expert*</td>
+<td style="text-align: right;">25</td>
+<td>Los nueve patrones identificados; diagnóstico de Information Expert con decisión justificada en al menos dos operaciones.</td>
+<td>Catálogo casi completo, diagnóstico presente con alguna justificación débil.</td>
+<td>Catálogo incompleto, o diagnóstico sin aplicar el criterio de Information Expert.</td>
+<td>No presenta catálogo GRASP ni diagnóstico.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>3. Refactor y Polymorphism*</td>
+<td style="text-align: right;">25</td>
+<td>Refactor que mueve correctamente la lógica a la entidad experta, sin duplicación; Polymorphism bien diseñado si aplica.</td>
+<td>Refactor correcto con alguna duplicación menor, o Polymorphism incompleto.</td>
+<td>Refactor que mueve lógica que no le corresponde a la entidad, o Polymorphism mal aplicado.</td>
+<td>No presenta refactor ni diseño de Polymorphism.</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>4. Dependency Injection y patrones de protección*</td>
+<td style="text-align: right;">25</td>
+<td>DI e Indirection/Protected Variations verificados con código real propio, bien distinguidos entre sí.</td>
+<td>Ambos presentes, con alguna confusión entre los patrones.</td>
+<td>Solo uno de los dos verificado correctamente.</td>
+<td>No presenta verificación de ninguno.</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>* Agregado manual.</p>
+<p>Nota final = suma de (<code>Peso</code> / 100 × <code>Puntos del nivel obtenido</code>) = ____ / 20.</p>
+<p>Para usar la rúbrica con IA (inteligencia artificial), solicita:</p>
+<div class="highlight"><pre><span></span><code>Evalúa el PDF usando la rúbrica de la sesión.
+Para cada criterio selecciona el nivel obtenido usando la escala A=20, B=15, C=10, D=5 puntos.
+Justifica brevemente cada nivel asignado.
+Verifica que cada captura muestre reloj del sistema y usuario/perfil visible, y que las fechas sean coherentes con el historial de commits de GitHub. Si falta esta evidencia o hay inconsistencias, indícalo explícitamente antes de calificar.
+Calcula la nota final con la fórmula: suma de (Peso/100 × Puntos del nivel obtenido), directamente sobre 20.
+Indica 2 fortalezas y 2 recomendaciones.
+</code></pre></div>
+<h2 id="5-cierre">5. Cierre<a class="headerlink" href="#5-cierre" title="Permanent link">&para;</a></h2>
+<p>Tiempo: 5 min.</p>
+<p><strong>Resumen breve:</strong> hoy no se intentó cubrir los 32 patrones de GoF y GRASP — se reconocieron los doce GoF más frecuentes en sistemas empresariales (Factory Method, Builder, Singleton, Abstract Factory, Facade, Proxy, Adapter, Bridge, Strategy, State —evaluado y descartado por ahora—, Chain of Responsibility y Observer) y los nueve GRASP completos, con la profundidad suficiente para reconocerlos en cualquier proyecto futuro, no solo en <code>ventas</code>. Tres diseños concretos cerraron huecos reales o previstos: Creator/Factory Method (<code>Venta.agregarDetalle</code>), Information Expert (<code>calcularTotal()</code>, <code>descontarStock()</code>) y la cadena de autorización de ventas (Chain of Responsibility); y dos decisiones quedaron documentadas con su criterio: Polymorphism para <code>Cliente</code>, y por qué State completo todavía no se justifica para <code>Venta</code>.</p>
+<p><strong>Dinámica participativa:</strong> en una ronda rápida, cada estudiante comparte en una frase qué patrón de framework (Proxy, Singleton o Abstract Factory) descubrió en su propio proyecto sin haberlo escrito a propósito.</p>
+<p><strong>Metacognición:</strong> ¿qué te costó más entender hoy: reconocer un patrón que el framework ya aplica solo (Proxy, Singleton, Abstract Factory), o decidir con un criterio explícito si tu dominio justifica el patrón State completo o una cadena de Chain of Responsibility?</p>
+<p><strong>Proyección:</strong> S11 extiende el mismo criterio de responsabilidades a la frontera completa de la empresa: APIs externas, servicios de terceros y eventos de dominio — donde el <em>Observer</em> de hoy se formaliza como el mecanismo central de integración.</p>
+<h2 id="bibliografia">Bibliografía<a class="headerlink" href="#bibliografia" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Fowler, M. (2003). <em>AnemicDomainModel</em>. martinfowler.com. https://martinfowler.com/bliki/AnemicDomainModel.html</li>
+<li>Gamma, E., Helm, R., Johnson, R., &amp; Vlissides, J. (1994). <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>. Addison-Wesley.</li>
+<li>Larman, C. (2004). <em>Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development</em> (3rd ed.). Prentice Hall.</li>
+<li>Larman, C. (2001). <em>Protected Variation: The Importance of Being Closed</em>. IEEE Software, 18(3), 89-91. https://martinfowler.com/ieeeSoftware/protectedVariation.pdf</li>
+<li>Fowler, M. (2004). <em>Inversion of Control Containers and the Dependency Injection pattern</em>. martinfowler.com. https://martinfowler.com/articles/injection.html</li>
+<li>Liskov, B. (1987). Keynote address - data abstraction and hierarchy. <em>ACM SIGPLAN Notices</em>, 23(5), 17-34.</li>
+<li>Meyer, B. (1988). <em>Object-Oriented Software Construction</em>. Prentice Hall.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Angel Sullon @asullom - UPeU 2026
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.top", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
