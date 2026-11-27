@@ -1,101 +1,101 @@
 # Cómo ejecutar BomERP en cualquier PC
 
-Guía de arranque completo: base de datos Oracle, Keycloak, backend Spring Boot y
-frontend Angular.
+Guía completa para clonar, configurar y arrancar el Sistema de Gestión de Prácticas Profesionales (BomERP) en otra computadora: base de datos Oracle, Keycloak, backend Spring Boot y frontend Angular.
 
-> Cada bloque de comandos asume que abres una terminal nueva en la raíz del
-> repositorio (`bomerp/`). Si ya cambiaste de carpeta, vuelve a la raíz antes
-> de continuar.
+> **Importante:** Cada bloque de comandos asume que abres una terminal en la raíz del repositorio clonado (`bombep-2/` o la carpeta donde lo descargues).
 
 ---
 
-## 1. Requisitos
+## 1. Requisitos previos
 
-| Herramienta | Versión | Verificar con |
+Instala estos programas en la nueva PC antes de comenzar:
+
+| Herramienta | Versión recomendada | Verificar en terminal |
 |---|---|---|
-| Git | cualquiera reciente | `git --version` |
-| Docker Desktop | con Docker Compose v2 | `docker --version` y `docker compose version` |
-| Java JDK | **21** | `java -version` |
-| Node.js | **22 LTS** (o 20.19+) | `node -v` |
-| npm | incluido con Node | `npm -v` |
+| **Git** | Cualquiera reciente | `git --version` |
+| **Docker Desktop** | Con soporte Docker Compose v2 y WSL2 (en Windows) | `docker --version` y `docker compose version` |
+| **Java JDK** | **Java 21 LTS** | `java -version` |
+| **Node.js** | **v20.x o v22.x LTS** | `node -v` |
+| **npm** | Incluido con Node.js (v10+) | `npm -v` |
 
-En Windows, Docker Desktop debe estar iniciado y con WSL2 habilitado.
+> [!IMPORTANT]
+> En Windows, asegúrate de que **Docker Desktop** esté iniciado y con el icono en verde antes de ejecutar cualquier comando de contenedores.
 
 ---
 
-## 2. Puertos que usa el proyecto
+## 2. Puertos de red que utiliza el sistema
 
-| Servicio | URL / puerto |
-|---|---|
-| Frontend Angular | http://localhost:4200 |
-| Backend Spring Boot | http://localhost:8080 |
-| Keycloak | http://localhost:38080 |
-| Oracle | localhost:1522 |
-| PostgreSQL seguridad | localhost:5431 |
-| PostgreSQL Keycloak | localhost:35432 |
-| Oracle EM Express (opcional) | http://localhost:5500 |
+Asegúrate de que no haya otros servicios ocupando estos puertos:
 
-Verifica que estén libres antes de empezar.
+| Servicio | URL / Puerto | Descripción |
+|---|---|---|
+| **Frontend Angular** | `http://localhost:4200` | Interfaz web de usuario |
+| **Backend Spring Boot** | `http://localhost:8080` | API REST |
+| **Swagger UI** | `http://localhost:8080/swagger-ui.html` | Documentación interactiva de la API |
+| **Keycloak** | `http://localhost:38080` | Servidor IAM / OAuth2 / OpenID Connect |
+| **Oracle Database** | `localhost:1522` | Base de datos principal (Oracle Free 23c) |
+| **PostgreSQL Keycloak**| `localhost:35432` | Base de datos interna de Keycloak |
+| **PostgreSQL Seguridad**| `localhost:5431` | Base de datos de soporte seguridad |
 
 ---
 
 ## 3. Clonar el repositorio
 
+Abre una terminal (PowerShell, CMD o Bash) en la carpeta donde deseas guardar el proyecto:
+
 ```bash
-git clone https://github.com/262ciclo4/bomerp.git
-cd bomerp
+git clone https://github.com/Darkrubick/bombep-2.git
+cd bombep-2
 ```
 
 ---
 
-## 4. Levantar la infraestructura con Docker
+## 4. Levantar la infraestructura (Docker)
+
+Desde la raíz del proyecto clonado:
 
 ```bash
 cd lp2/bomerp-backend
 docker compose -f compose-dev.yml up -d
 ```
 
-Esto levanta:
+Este comando descargará las imágenes y levantará los 4 contenedores necesarios:
+1. `bomerp-oracle`: Oracle Database Free 23c.
+2. `bomerp-keycloak`: Servidor Keycloak 26 configurado con el realm `bomerp`.
+3. `bomerp-keycloak-db`: Base de datos PostgreSQL para Keycloak.
+4. `bomerp-seguridad-db`: Base de datos de seguridad.
 
-- `bomerp-oracle` → Oracle Free 23 (puerto 1522)
-- `bomerp-keycloak` → Keycloak 26.8 (puerto 38080, importa el realm `bomerp`)
-- `bomerp-keycloak-db` → PostgreSQL de Keycloak
-- `bomerp-seguridad-db` → PostgreSQL de seguridad
-
-La primera vez descarga imágenes y Oracle puede tardar 1–2 minutos en quedar
-listo. Verifica el estado:
+### Verificar que Oracle esté listo
+La primera vez, Oracle puede tardar entre 1 y 2 minutos en inicializarse. Comprueba su estado con:
 
 ```bash
 docker compose -f compose-dev.yml ps
 ```
-
-Espera a que `bomerp-oracle` aparezca como `healthy`. También puedes revisar:
-
-```bash
-docker inspect --format="{{.State.Health.Status}}" bomerp-oracle
-```
+Espera hasta que el contenedor `bomerp-oracle` muestre el estado `(healthy)`.
 
 ---
 
-## 5. Inicializar la base de datos Oracle (solo la primera vez)
+## 5. Inicializar la base de datos Oracle (Solo la primera vez)
 
-Ejecuta los scripts **en este orden** con `sqlplus` dentro del contenedor.
-Esto crea los esquemas, tablas, permisos y datos de prueba.
+Una vez que Oracle esté `healthy`, debes cargar el esquema y las tablas de prácticas, docentes, asistencias y expedientes.
 
-### Windows (PowerShell)
+Ejecuta el siguiente bloque de comandos según tu sistema operativo:
+
+### En Windows (PowerShell)
+Abre PowerShell en `lp2\bomerp-backend` y corre:
 
 ```powershell
-cd lp2\bomerp-backend
-
+# 1. Esquema base y catálogo inicial
 Get-Content sql\init.sql | docker exec -i bomerp-oracle sqlplus -s "sys/123456@localhost:1521/FREEPDB1 as sysdba"
 
-# Ajuste del esquema de asistencias al estado actual del backend
+# 2. Ajuste de foto en asistencias
 @"
 ALTER TABLE BOM_CATALOGO.ASISTENCIAS MODIFY (FOTO BLOB NULL);
 ALTER TABLE BOM_CATALOGO.ASISTENCIAS ADD (FOTO_NOMBRE VARCHAR2(80 CHAR));
 EXIT;
 "@ | docker exec -i bomerp-oracle sqlplus -s "sys/123456@localhost:1521/FREEPDB1 as sysdba"
 
+# 3. Módulos de docentes, asistencias, prácticas y Keycloak
 $scripts = @(
   'docentes.sql',
   'empresas-ampliar.sql',
@@ -105,164 +105,123 @@ $scripts = @(
   'keycloak-user-id.sql'
 )
 foreach ($s in $scripts) {
+  Write-Host "Ejecutando $s..."
   Get-Content "sql\$s" | docker exec -i bomerp-oracle sqlplus -s "sys/123456@localhost:1521/FREEPDB1 as sysdba"
 }
 ```
 
-### macOS / Linux (bash)
+### En Linux / macOS (Bash)
+Abre la terminal en `lp2/bomerp-backend` y corre:
 
 ```bash
-cd lp2/bomerp-backend
-
+# 1. Esquema base
 docker exec -i bomerp-oracle sqlplus -s "sys/123456@localhost:1521/FREEPDB1 as sysdba" < sql/init.sql
 
+# 2. Ajuste de foto en asistencias
 docker exec -i bomerp-oracle sqlplus -s "sys/123456@localhost:1521/FREEPDB1 as sysdba" <<'SQL'
 ALTER TABLE BOM_CATALOGO.ASISTENCIAS MODIFY (FOTO BLOB NULL);
 ALTER TABLE BOM_CATALOGO.ASISTENCIAS ADD (FOTO_NOMBRE VARCHAR2(80 CHAR));
 EXIT;
 SQL
 
+# 3. Módulos de docentes, asistencias, prácticas y Keycloak
 for s in docentes.sql empresas-ampliar.sql asistencias-aprobacion.sql \
          justificaciones.sql practicas-docente.sql keycloak-user-id.sql; do
+  echo "Ejecutando $s..."
   docker exec -i bomerp-oracle sqlplus -s "sys/123456@localhost:1521/FREEPDB1 as sysdba" < "sql/$s"
 done
 ```
 
-> Si el volumen de Oracle ya existía de una ejecución anterior, **no repitas**
-> estos scripts (fallarían por tablas/columnas duplicadas). Para empezar de cero
-> usa el paso 9.
+> [!NOTE]
+> Los datos persistirán automáticamente en volúmenes de Docker, por lo que **no** tendrás que volver a ejecutar este paso en futuros arranques.
 
 ---
 
-## 6. Ejecutar el backend
+## 6. Arrancar el Backend (Spring Boot)
 
-Abre una terminal nueva:
+Abre una **nueva terminal**, sitúate en la carpeta del backend y arráncalo:
 
 ```bash
 cd lp2/bomerp-backend
 
-# Windows
+# En Windows:
 .\mvnw.cmd spring-boot:run
 
-# macOS / Linux
+# En Linux o macOS:
 ./mvnw spring-boot:run
 ```
 
-La primera ejecución descarga Maven y las dependencias. Espera el mensaje
-`Started BomerpBackendApplication`.
-
-Comprueba que responde:
-
-- Swagger UI: http://localhost:8080/swagger-ui.html
-- Health: http://localhost:8080/actuator/health
+*La primera vez descargará dependencias de Maven. Cuando veas `Started BomerpBackendApplication`, el backend estará listo y escuchando en el puerto 8080.*
 
 ---
 
-## 7. Ejecutar el frontend
+## 7. Arrancar el Frontend (Angular)
 
-Abre otra terminal nueva:
+Abre otra **nueva terminal** para el frontend:
 
 ```bash
 cd lp2/bomerp-frontend
+
+# 1. Instalar dependencias de Node.js (solo la primera vez)
 npm install
+
+# 2. Iniciar servidor de desarrollo
 npm start
 ```
 
-Abre http://localhost:4200 en el navegador. Te redirigirá a Keycloak para
-iniciar sesión.
+Ingresa desde tu navegador a:
+👉 **`http://localhost:4200`**
+
+El sistema te redirigirá automáticamente a Keycloak para autenticarte.
 
 ---
 
-## 8. Credenciales de prueba
+## 8. Usuarios y Credenciales de prueba
 
-| Rol | Usuario | Contraseña |
-|---|---|---|
-| ADMIN | `admin` | `admin123` |
-| DOCENTE | `docente1` | `docente123` |
-| ESTUDIANTE | `EST-001` | `estudiante123` |
-| ESTUDIANTE | `estudiante` | `estudiante123` |
+| Rol en el sistema | Usuario (Username) | Contraseña | ¿Qué puede hacer? |
+|---|---|---|---|
+| **ADMIN** | `admin` | `admin123` | Gestión completa: catálogo de empresas, convocatorias, asignación de docentes, expedientes y reportes. |
+| **DOCENTE** | `docente1` | `docente123` | Panel docente: Mis Practicantes asignados, Aprobación de asistencias y justificaciones, Evaluaciones y Actas PDF. |
+| **ESTUDIANTE** | `EST-001` | `estudiante123` | Portal estudiante: Registrar asistencia con geolocalización y foto, Justificaciones, Ver expediente y Carta de presentación. |
+| **ESTUDIANTE** | `estudiante` | `estudiante123` | Cuenta secundaria de estudiante para pruebas. |
 
-Keycloak Admin Console: http://localhost:38080 (`admin` / `admin123`).
-
-Cada rol entra a su propio panel:
-
-- **ADMIN** → panel completo de gestión.
-- **DOCENTE** → `/docente`: Inicio, Asistencias, Aprobar, Reporte, Seguimiento y Documentación.
-- **ESTUDIANTE** → `/estudiante`: Inicio, Registrar asistencia, Historial y Justificaciones.
+- Consola de administración de Keycloak: `http://localhost:38080` (Usuario: `admin` / Contraseña: `admin123`).
 
 ---
 
-## 9. Detener el proyecto
+## 9. Detener el sistema
 
-```bash
-cd lp2/bomerp-backend
-docker compose -f compose-dev.yml down
-```
+Cuando termines tu sesión de trabajo:
 
-Los datos se conservan en los volúmenes de Docker.
+1. Presiona `Ctrl + C` en la terminal del Frontend.
+2. Presiona `Ctrl + C` en la terminal del Backend.
+3. Para apagar los contenedores de Docker (conservando todos los datos):
+   ```bash
+   cd lp2/bomerp-backend
+   docker compose -f compose-dev.yml down
+   ```
 
-Para borrar también la base de datos y empezar de cero:
-
+*(Opcional)* Si alguna vez deseas **reiniciar todo desde cero y borrar la base de datos**, ejecuta:
 ```bash
 docker compose -f compose-dev.yml down -v
 ```
-
-Después vuelve a ejecutar desde el paso 4.
-
----
-
-## 10. Solución de problemas
-
-**Un puerto está ocupado**
-Cambia el puerto en `compose-dev.yml` y actualiza `application-dev.yml` o
-`src/app/core/auth/keycloak.ts` según corresponda.
-
-**Oracle tarda o no arranca**
-```bash
-docker logs bomerp-oracle --tail 100
-```
-
-**Keycloak no importó el realm `bomerp`**
-Recrea los volúmenes de Keycloak:
-```bash
-docker compose -f compose-dev.yml stop keycloak keycloak-db
-docker compose -f compose-dev.yml rm -f keycloak keycloak-db
-docker volume rm bomerp-backend-dev_keycloak-data bomerp-backend-dev_keycloak-db-data
-docker compose -f compose-dev.yml up -d keycloak-db keycloak
-```
-
-**El backend falla al arrancar por tablas o columnas**
-Revisa que ejecutaste todos los scripts del paso 5 en el orden indicado.
-
-**El login redirige en bucle o da error de CORS**
-Usa siempre `http://localhost:4200` (no `127.0.0.1` ni otra IP). El realm y el
-backend están configurados para `localhost`.
-
-**Quiero acceder desde otro dispositivo de la red**
-Revisa la sección "Asistencias por Wi-Fi en DEV" de
-`lp2/bomerp-backend/README.md`; requiere ajustar la IP en `application-dev.yml`,
-Keycloak y el proxy móvil.
+*(Luego vuelve a seguir los pasos desde el 4 en adelante).*
 
 ---
 
-## Resumen rápido
+## 10. Preguntas frecuentes y Solución de problemas
 
-```bash
-# 1. Infraestructura (desde la raíz)
-cd lp2/bomerp-backend
-docker compose -f compose-dev.yml up -d
-
-# 2. Base de datos (solo la primera vez; ver comandos del paso 5)
-
-# 3. Backend (terminal 1, desde la raíz)
-cd lp2/bomerp-backend
-.\mvnw.cmd spring-boot:run        # Windows
-./mvnw spring-boot:run            # macOS/Linux
-
-# 4. Frontend (terminal 2, desde la raíz)
-cd lp2/bomerp-frontend
-npm install
-npm start
-```
-
-Frontend: http://localhost:4200
+- **Error al clonar o hacer push por permisos:**
+  Asegúrate de haber configurado tu cuenta de GitHub autorizada o generado un Personal Access Token.
+- **Error "Port 8080 / 4200 / 1522 is already in use":**
+  Verifica que no tengas otra instancia de Tomcat, Node u Oracle abierta en segundo plano.
+- **Error de CORS o redirección continua en el login:**
+  Ingresa siempre utilizando `http://localhost:4200`. No utilices `http://127.0.0.1:4200` porque Keycloak está registrado para el hostname `localhost`.
+- **Keycloak no importó los usuarios ni el realm `bomerp`:**
+  Ejecuta:
+  ```bash
+  cd lp2/bomerp-backend
+  docker compose -f compose-dev.yml down -v
+  docker compose -f compose-dev.yml up -d
+  ```
+  Y vuelve a ejecutar los scripts de base de datos del paso 5.
